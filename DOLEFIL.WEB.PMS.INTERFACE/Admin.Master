@@ -1,0 +1,191 @@
+﻿<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="Admin.master.vb" Inherits="DOLEFIL.WEB.PMS.INTERFACE.Admin" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PMR </title>
+
+    <style>
+        body {
+            font: 90%/1.45em "Helvetica Neue", HelveticaNeue, Verdana, Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #fff;
+        }
+
+        .navbar a {
+            display: block;
+            color: black;
+            text-align: center;
+        }
+
+        .dropdown-toggle {
+            font-size: 13px;
+        }
+
+            .dropdown-toggle:hover {
+                color: black;
+            }
+
+        .container {
+            width: 100%;
+            white-space: nowrap;
+        }
+
+        .dropdown {
+            width: 180px;
+            font-size: 10px;
+        }
+
+        .dropdown-menu > li > a {
+            color: black;
+        }
+
+        .dropdown ul.dropdown-menu {
+            border-radius: 4px;
+            box-shadow: none;
+            margin-top: 20px;
+            width: 180px;
+        }
+
+            .dropdown ul.dropdown-menu:before {
+                content: "";
+                border-bottom: 10px solid #fff;
+                border-right: 10px solid transparent;
+                border-left: 10px solid transparent;
+                position: absolute;
+                top: -10px;
+                right: 16px;
+                z-index: 10;
+            }
+
+            .dropdown ul.dropdown-menu:after {
+                content: "";
+                border-bottom: 12px solid #ccc;
+                border-right: 12px solid transparent;
+                border-left: 12px solid transparent;
+                position: absolute;
+                top: -12px;
+                right: 14px;
+                z-index: 9;
+            }
+
+        .menu-collapsed {
+            color: black;
+        }
+
+        .disabled {
+            pointer-events: none;
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
+
+    <!-- My Plugins -->
+    <script src="/Plugins/jQuery%203.2.1/jquery-3.2.1.js"></script>
+    <script src="/Plugins/Popper%20v1/popper.js"></script>
+    <script src="/Plugins/Bootstrap%204.0.0/js/bootstrap.js"></script>
+
+    <link href="/Plugins/Bootstrap%204.0.0/css/bootstrap.css" rel="stylesheet" />
+    <link href="/Plugins/jquery-confirm/dist/jquery-confirm.min.css" rel="stylesheet" />
+    <link href="/Plugins/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="/Plugins/jquery-ui-1.12.1/jquery-ui.css" rel="stylesheet" />
+    <link href="/Plugins/Bootstrap-Switch/CSS/bootstrap-switch.min.css" rel="stylesheet" />
+    <link href="/Plugins/SweetAlert/sweetalert2.css" rel="stylesheet" />
+    <link href="/Plugins/Animate/animate.css" rel="stylesheet" />
+    <link href="/Plugins/DataTables/DataTables-1.10.16/css/dataTables.bootstrap4.min.css" rel="stylesheet" />
+    <link href="/Plugins/DataTables/Buttons-1.4.2/css/buttons.bootstrap4.min.css" rel="stylesheet" />
+    <link href="/Plugins/DataTables/Buttons-1.4.2/css/buttons.dataTables.min.css" rel="stylesheet" />
+</head>
+<body>
+
+    <form runat="server">
+        <!-- Bootstrap NavBar -->
+        <div class="container-fluid" style="margin-bottom: 1.5cm;">
+            <nav class="navbar navbar-expand-md navbar-dark bg-dark fixed-top" style="background-image: url(/../Images/doleshine.png); background-repeat: no-repeat; background-size: cover; height: 50px; width: 100%;">
+                <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <a class="navbar-brand" href="#">
+                    <img src="/Images/DoleLogo.png" width="80" height="40" class="d-inline-block align-top" alt="" />
+                    <span class="menu-collapsed" id="PMRTitle">Performance Management Review</span>
+                </a>
+                <div class="collapse navbar-collapse" id="navbarNavDropdown">
+
+                    <ul class="navbar-nav ml-auto">
+                        <li class="dropdown" id="cbxAdmin">
+                            <div id="AdminMenu">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false" style="font-size: 11px">Admin</a>
+                                <ul class="dropdown-menu dropdown-menu-right" role="menu" style="font-size: 10px;">
+                                    <li><a href="admuser.aspx">User Maintenance</a></li>
+                                    <li>
+                                        <div class="dropdown-divider"></div>
+                                    </li>
+                                    <li><a href="admusergroup.aspx">User Group Maintenance</a></li>
+                                    <li>
+                                        <div class="dropdown-divider"></div>
+                                    </li>
+                                    <li><a href="admmodulesecurity.aspx">Module Security Maintenance</a></li>
+                                    <li>
+                                        <div class="dropdown-divider"></div>
+                                    </li>
+                                    <li><a href="admmodules.aspx">Modules Maintenance</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="dropdown">
+                            <div id="UserMenu">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false" id="cbxMenu" style="font-size: 11px"><span><i class="fa fa-user" aria-hidden="true"></i></span>User</a>
+                                <ul class="dropdown-menu dropdown-menu-right" role="menu" style="font-size: 10px;">
+                                    <li><a id="btnLogout" href="#">Log-out</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+        <!-- NavBar END -->
+
+        <!-- MAIN -->
+        <div class="container-fluid">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+        <!-- Main Col END -->
+
+        <!-- body-row END -->
+    </form>
+    <!-- plugin scripts -->
+    <script src="/Plugins/jquery-ui-1.12.1/jquery-ui.js"></script>
+
+    <script src="/Plugins/MomentJs/moment.js"></script>
+    <script src="/Plugins/SweetAlert/core.js"></script>
+    <script src="/Plugins/Bootstrap-Switch/JS/bootstrap-switch.min.js"></script>
+    <script src="/Plugins/SweetAlert/sweetalert2.js"></script>
+    <script src="/Plugins/DataTables/DataTables-1.10.16/js/jquery.dataTables.min.js"></script>
+    <script src="/Plugins/DataTables/DataTables-1.10.16/js/dataTables.bootstrap4.min.js"></script>
+    <script src="/Plugins/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
+    <script src="/Plugins/Keyboard-Delimeter/JS/keyboard-delimiter.min.js"></script>
+    <script src="/Plugins/jquery-confirm/dist/jquery-confirm.min.js"></script>
+    <script src="/Plugins/DataTables/DataTables-1.10.16/js/jquery.dataTables.min.js"></script>
+    <script src="/Plugins/DataTables/Buttons-1.4.2/js/dataTables.buttons.min.js"></script>
+    <script src="/Plugins/DataTables/DataTables-1.10.16/js/dataTables.bootstrap4.min.js"></script>
+    <script src="/Plugins/DataTables/Buttons-1.4.2/js/buttons.bootstrap4.min.js"></script>
+    <script src="/Plugins/DataTables/Buttons-1.4.2/js/buttons.jqueryui.min.js"></script>
+    <script src="/Plugins/DataTables/JSZip-2.5.0/jszip.min.js"></script>
+    <script src="/Plugins/DataTables/pdfmake-0.1.32/pdfmake.min.js"></script>
+    <script src="/Plugins/DataTables/pdfmake-0.1.32/vfs_fonts.js"></script>
+    <script src="/Plugins/DataTables/Buttons-1.4.2/js/buttons.html5.min.js"></script>
+    <script src="/Plugins/DataTables/Buttons-1.4.2/js/buttons.print.min.js"></script>
+    <script src="/Plugins/DataTables/Buttons-1.4.2/js/buttons.colVis.min.js"></script>
+    <script src="/Scripts/CLSecurity.min.js"></script>
+
+    <script src="/Scripts/AdminMaster.min.js"></script>
+</body>
+</html>

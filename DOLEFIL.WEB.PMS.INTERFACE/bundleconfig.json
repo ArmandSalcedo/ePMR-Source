@@ -1,0 +1,134 @@
+[
+  {
+    "outputFileName": "Scripts/AccessDenied.min.js",
+    "inputFiles": [
+      "Scripts/AccessDenied.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/AccessDenied1.min.js",
+    "inputFiles": [
+      "Scripts/AccessDenied1.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/AdmIndex.min.js",
+    "inputFiles": [
+      "Scripts/AdmIndex.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/AdminMaster.min.js",
+    "inputFiles": [
+      "Scripts/AdminMaster.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/admmodules.min.js",
+    "inputFiles": [
+      "Scripts/admmodules.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/admmodulesecurity.min.js",
+    "inputFiles": [
+      "Scripts/admmodulesecurity.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/admuser.min.js",
+    "inputFiles": [
+      "Scripts/admuser.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/admusergroup.min.js",
+    "inputFiles": [
+      "Scripts/admusergroup.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/CLSecurity.min.js",
+    "inputFiles": [
+      "Scripts/CLSecurity.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/CompetencyModules.min.js",
+    "inputFiles": [
+      "Scripts/CompetencyModules.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/CYreview.min.js",
+    "inputFiles": [
+      "Scripts/CYreview.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/EmployeeDetailsUpdate.min.js",
+    "inputFiles": [
+      "Scripts/EmployeeDetailsUpdate.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/Index.min.js",
+    "inputFiles": [
+      "Scripts/Index.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/MidYear.min.js",
+    "inputFiles": [
+      "Scripts/MidYear.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/MYReview.min.js",
+    "inputFiles": [
+      "Scripts/MYReview.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/NewYear.min.js",
+    "inputFiles": [
+      "Scripts/NewYear.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/NYReview.min.js",
+    "inputFiles": [
+      "Scripts/NYReview.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/pmrcontrol.min.js",
+    "inputFiles": [
+      "Scripts/pmrcontrol.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/Reports.min.js",
+    "inputFiles": [
+      "Scripts/Reports.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/RetrievePMR.min.js",
+    "inputFiles": [
+      "Scripts/RetrievePMR.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/Section1.min.js",
+    "inputFiles": [
+      "Scripts/Section1.js"
+    ]
+  },
+  {
+    "outputFileName": "Scripts/SiteMaster.min.js",
+    "inputFiles": [
+      "Scripts/SiteMaster.js"
+    ]
+  }
+]

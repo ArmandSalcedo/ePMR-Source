@@ -1,0 +1,1490 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>
+    </SchemaVersion>
+    <ProjectGuid>{7AE7619D-1180-4F26-BE46-3E96AAFC69D1}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{F184B08F-C81C-45F6-A57F-5ABD9991F28F}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <RootNamespace>DOLEFIL.WEB.PMS.INTERFACE</RootNamespace>
+    <AssemblyName>DOLEFIL.WEB.PMS.INTERFACE</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MyType>Custom</MyType>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <TargetFrameworkProfile />
+    <Use64BitIISExpress />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\</OutputPath>
+    <DocumentationFile>DOLEFIL.WEB.PMS.INTERFACE.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DocumentationFile>DOLEFIL.WEB.PMS.INTERFACE.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ActiveDirectoryUtils, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\ActiveDirectoryUtils.dll</HintPath>
+    </Reference>
+    <Reference Include="Base64Url, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Base64Url.1.0.2\lib\net45\Base64Url.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EPPlus, Version=7.1.2.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.7.1.2\lib\net35\EPPlus.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EPPlus.Interfaces, Version=6.1.1.0, Culture=neutral, PublicKeyToken=a694d7f3b0907a61, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.Interfaces.6.1.1\lib\net35\EPPlus.Interfaces.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EPPlus.System.Drawing, Version=6.1.1.0, Culture=neutral, PublicKeyToken=2308d35469c9bac0, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.System.Drawing.6.1.1\lib\net35\EPPlus.System.Drawing.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="HtmlAgilityPack, Version=1.7.0.0, Culture=neutral, PublicKeyToken=bd319b19eaf3b43a, processorArchitecture=MSIL">
+      <HintPath>..\packages\HtmlAgilityPack.1.7.0\lib\Net45\HtmlAgilityPack.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13\lib\itextsharp.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="itextsharp.xmlworker, Version=5.5.13.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itextsharp.xmlworker.5.5.13\lib\itextsharp.xmlworker.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="NUglify, Version=1.5.9.0, Culture=neutral, PublicKeyToken=15bc7810aec21b5e, processorArchitecture=MSIL">
+      <HintPath>..\packages\NUglify.1.5.9\lib\net40\NUglify.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="StaticWebHelper, Version=1.0.6.0, Culture=neutral, PublicKeyToken=7f95665cf9f78967, processorArchitecture=MSIL">
+      <HintPath>..\packages\StaticWebHelper.1.1.0\lib\net40\StaticWebHelper.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.DataVisualization" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WebMarkupMin.Core, Version=0.9.8.0, Culture=neutral, PublicKeyToken=99472178d266584b, processorArchitecture=MSIL">
+      <HintPath>..\packages\StaticWebHelper.1.1.0\lib\net40\WebMarkupMin.Core.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Collections.Specialized" />
+    <Import Include="System.Configuration" />
+    <Import Include="System.Text" />
+    <Import Include="System.Text.RegularExpressions" />
+    <Import Include="System.Web" />
+    <Import Include="System.Web.Caching" />
+    <Import Include="System.Web.SessionState" />
+    <Import Include="System.Web.Security" />
+    <Import Include="System.Web.Profile" />
+    <Import Include="System.Web.UI" />
+    <Import Include="System.Web.UI.WebControls" />
+    <Import Include="System.Web.UI.WebControls.WebParts" />
+    <Import Include="System.Web.UI.HtmlControls" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Admin.aspx" />
+    <Content Include="Forms\AccessDenied.aspx" />
+    <Content Include="Forms\AccessDenied1.aspx" />
+    <Content Include="Forms\admModules.aspx" />
+    <Content Include="Forms\admUser.aspx" />
+    <Content Include="Forms\admModuleSecurity.aspx" />
+    <Content Include="Forms\admUserGroup.aspx" />
+    <Content Include="Forms\CompetencyModules.aspx" />
+    <Content Include="Forms\EmployeeDetailsUpdate.aspx" />
+    <Content Include="Forms\itsecurity.aspx" />
+    <Content Include="Forms\MidYear.aspx" />
+    <Content Include="Forms\MYReview.aspx" />
+    <Content Include="Forms\NewYear.aspx" />
+    <Content Include="Forms\NYReview.aspx" />
+    <Content Include="Forms\PMRControl.aspx" />
+    <Content Include="Forms\Reports.aspx" />
+    <Content Include="Forms\RetrievePMR.aspx" />
+    <Content Include="Images\accessDenied.png" />
+    <Content Include="Images\DoleLogo.png" />
+    <Content Include="Images\if_sign-info_299086.png" />
+    <Content Include="Index.aspx" />
+    <Content Include="Forms\CYReview.aspx" />
+    <Content Include="Forms\ClosingYear.aspx" />
+    <Content Include="Images\3d.png" />
+    <Content Include="Images\dole1.png" />
+    <Content Include="Images\doleshine.png" />
+    <Content Include="Images\Double Ring.gif" />
+    <Content Include="Images\info.png" />
+    <Content Include="Images\sky_background-wallpaper-1920x1440.jpg" />
+    <Content Include="Images\Spinner.gif" />
+    <Content Include="itindex.aspx" />
+    <Content Include="Plugins\Animate\animate.css" />
+    <Content Include="Plugins\Bootstrap 3.3.7\9c5b6db6-5245-11e6-800b-b1e5008b1179\bootstrap-3.3.7-dist\css\bootstrap-theme.css" />
+    <Content Include="Plugins\Bootstrap 3.3.7\9c5b6db6-5245-11e6-800b-b1e5008b1179\bootstrap-3.3.7-dist\css\bootstrap-theme.min.css" />
+    <Content Include="Plugins\Bootstrap 3.3.7\9c5b6db6-5245-11e6-800b-b1e5008b1179\bootstrap-3.3.7-dist\css\bootstrap.css" />
+    <Content Include="Plugins\Bootstrap 3.3.7\9c5b6db6-5245-11e6-800b-b1e5008b1179\bootstrap-3.3.7-dist\css\bootstrap.min.css" />
+    <Content Include="Plugins\Bootstrap 3.3.7\9c5b6db6-5245-11e6-800b-b1e5008b1179\bootstrap-3.3.7-dist\fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Plugins\Bootstrap 3.3.7\9c5b6db6-5245-11e6-800b-b1e5008b1179\bootstrap-3.3.7-dist\js\bootstrap.js" />
+    <Content Include="Plugins\Bootstrap 3.3.7\9c5b6db6-5245-11e6-800b-b1e5008b1179\bootstrap-3.3.7-dist\js\bootstrap.min.js" />
+    <Content Include="Plugins\Bootstrap 3.3.7\9c5b6db6-5245-11e6-800b-b1e5008b1179\bootstrap-3.3.7-dist\js\npm.js" />
+    <Content Include="Plugins\Bootstrap 4.0.0\bootstrap-materia.min.css" />
+    <Content Include="Plugins\Bootstrap 4.0.0\bootstrap-yeti.min.css" />
+    <Content Include="Plugins\Bootstrap 4.0.0\css\bootstrap-grid.css" />
+    <Content Include="Plugins\Bootstrap 4.0.0\css\bootstrap-grid.min.css" />
+    <Content Include="Plugins\Bootstrap 4.0.0\css\bootstrap-reboot.css" />
+    <Content Include="Plugins\Bootstrap 4.0.0\css\bootstrap-reboot.min.css" />
+    <Content Include="Plugins\Bootstrap 4.0.0\css\bootstrap.css" />
+    <Content Include="Plugins\Bootstrap 4.0.0\css\bootstrap.min.css" />
+    <Content Include="Plugins\Bootstrap 4.0.0\js\bootstrap.js" />
+    <Content Include="Plugins\Bootstrap 4.0.0\js\bootstrap.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\css\bootstrap-select.css" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\css\bootstrap-select.min.css" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\bootstrap-select.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\bootstrap-select.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-ar_AR.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-ar_AR.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-bg_BG.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-bg_BG.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-cro_CRO.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-cro_CRO.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-cs_CZ.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-cs_CZ.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-da_DK.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-da_DK.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-de_DE.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-de_DE.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-en_US.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-en_US.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-es_CL.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-es_CL.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-es_ES.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-es_ES.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-et_EE.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-et_EE.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-eu.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-eu.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-fa_IR.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-fa_IR.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-fi_FI.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-fi_FI.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-fr_FR.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-fr_FR.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-hu_HU.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-hu_HU.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-id_ID.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-id_ID.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-it_IT.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-it_IT.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-ja_JP.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-ja_JP.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-kh_KM.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-kh_KM.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-ko_KR.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-ko_KR.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-lt_LT.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-lt_LT.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-nb_NO.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-nb_NO.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-nl_NL.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-nl_NL.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-pl_PL.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-pl_PL.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-pt_BR.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-pt_BR.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-pt_PT.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-pt_PT.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-ro_RO.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-ro_RO.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-ru_RU.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-ru_RU.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-sk_SK.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-sk_SK.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-sl_SI.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-sl_SI.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-sv_SE.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-sv_SE.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-tr_TR.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-tr_TR.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-ua_UA.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-ua_UA.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-vi_VN.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-vi_VN.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-zh_CN.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-zh_CN.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-zh_TW.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\i18n\defaults-zh_TW.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\custom_theme\base.html" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\custom_theme\css\base.css" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\custom_theme\img\logos\convertizer.png" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\custom_theme\img\logos\estimateit.png" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\custom_theme\img\logos\membermeister.png" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\custom_theme\img\logos\snapappointments.png" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\custom_theme\img\logos\solveforall.png" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\custom_theme\img\logos\thermofisher.png" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\custom_theme\js\base.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\custom_theme\nav.html" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\custom_theme\toc.html" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\css\custom.css" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\css\bootstrap-select.css" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\css\bootstrap-select.min.css" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\bootstrap-select.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\bootstrap-select.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-ar_AR.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-ar_AR.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-bg_BG.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-bg_BG.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-cro_CRO.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-cro_CRO.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-cs_CZ.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-cs_CZ.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-da_DK.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-da_DK.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-de_DE.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-de_DE.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-en_US.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-en_US.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-es_CL.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-es_CL.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-es_ES.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-es_ES.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-et_EE.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-et_EE.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-eu.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-eu.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-fa_IR.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-fa_IR.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-fi_FI.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-fi_FI.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-fr_FR.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-fr_FR.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-hu_HU.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-hu_HU.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-id_ID.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-id_ID.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-it_IT.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-it_IT.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-ja_JP.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-ja_JP.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-kh_KM.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-kh_KM.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-ko_KR.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-ko_KR.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-lt_LT.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-lt_LT.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-nb_NO.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-nb_NO.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-nl_NL.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-nl_NL.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-pl_PL.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-pl_PL.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-pt_BR.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-pt_BR.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-pt_PT.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-pt_PT.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-ro_RO.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-ro_RO.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-ru_RU.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-ru_RU.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-sk_SK.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-sk_SK.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-sl_SI.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-sl_SI.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-sv_SE.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-sv_SE.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-tr_TR.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-tr_TR.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-ua_UA.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-ua_UA.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-vi_VN.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-vi_VN.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-zh_CN.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-zh_CN.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-zh_TW.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\i18n\defaults-zh_TW.min.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\playground\index.html" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\playground\plnkrOpener.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\playground\test.html" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\Gruntfile.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\bootstrap-select.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-ar_AR.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-bg_BG.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-cro_CRO.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-cs_CZ.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-da_DK.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-de_DE.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-en_US.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-es_CL.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-es_ES.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-et_EE.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-eu.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-fa_IR.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-fi_FI.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-fr_FR.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-hu_HU.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-id_ID.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-it_IT.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-ja_JP.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-kh_KM.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-ko_KR.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-lt_LT.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-nb_NO.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-nl_NL.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-pl_PL.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-pt_BR.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-pt_PT.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-ro_RO.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-ru_RU.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-sk_SK.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-sl_SI.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-sv_SE.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-tr_TR.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-ua_UA.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-vi_VN.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-zh_CN.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\i18n\defaults-zh_TW.js" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\test.html" />
+    <Content Include="Plugins\Bootstrap Toggle\bootstrap-toggle.min.css" />
+    <Content Include="Plugins\Bootstrap Toggle\bootstrap-toggle.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\css\bootstrap-select.css" />
+    <Content Include="Plugins\bootstrap-select\dist\css\bootstrap-select.min.css" />
+    <Content Include="Plugins\bootstrap-select\dist\js\bootstrap-select.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\bootstrap-select.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-ar_AR.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-ar_AR.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-bg_BG.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-bg_BG.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-cro_CRO.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-cro_CRO.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-cs_CZ.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-cs_CZ.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-da_DK.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-da_DK.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-de_DE.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-de_DE.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-en_US.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-en_US.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-es_CL.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-es_CL.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-es_ES.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-es_ES.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-et_EE.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-et_EE.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-eu.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-eu.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-fa_IR.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-fa_IR.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-fi_FI.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-fi_FI.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-fr_FR.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-fr_FR.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-hu_HU.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-hu_HU.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-id_ID.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-id_ID.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-it_IT.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-it_IT.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-ja_JP.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-ja_JP.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-kh_KM.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-kh_KM.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-ko_KR.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-ko_KR.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-lt_LT.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-lt_LT.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-nb_NO.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-nb_NO.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-nl_NL.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-nl_NL.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-pl_PL.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-pl_PL.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-pt_BR.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-pt_BR.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-pt_PT.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-pt_PT.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-ro_RO.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-ro_RO.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-ru_RU.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-ru_RU.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-sk_SK.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-sk_SK.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-sl_SI.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-sl_SI.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-sv_SE.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-sv_SE.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-tr_TR.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-tr_TR.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-ua_UA.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-ua_UA.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-vi_VN.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-vi_VN.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-zh_CN.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-zh_CN.min.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-zh_TW.js" />
+    <Content Include="Plugins\bootstrap-select\dist\js\i18n\defaults-zh_TW.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\custom_theme\base.html" />
+    <Content Include="Plugins\bootstrap-select\docs\custom_theme\css\base.css" />
+    <Content Include="Plugins\bootstrap-select\docs\custom_theme\img\logos\convertizer.png" />
+    <Content Include="Plugins\bootstrap-select\docs\custom_theme\img\logos\estimateit.png" />
+    <Content Include="Plugins\bootstrap-select\docs\custom_theme\img\logos\membermeister.png" />
+    <Content Include="Plugins\bootstrap-select\docs\custom_theme\img\logos\snapappointments.png" />
+    <Content Include="Plugins\bootstrap-select\docs\custom_theme\img\logos\solveforall.png" />
+    <Content Include="Plugins\bootstrap-select\docs\custom_theme\img\logos\thermofisher.png" />
+    <Content Include="Plugins\bootstrap-select\docs\custom_theme\js\base.js" />
+    <Content Include="Plugins\bootstrap-select\docs\custom_theme\nav.html" />
+    <Content Include="Plugins\bootstrap-select\docs\custom_theme\toc.html" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\css\custom.css" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\css\bootstrap-select.css" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\css\bootstrap-select.min.css" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\bootstrap-select.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\bootstrap-select.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-ar_AR.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-ar_AR.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-bg_BG.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-bg_BG.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-cro_CRO.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-cro_CRO.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-cs_CZ.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-cs_CZ.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-da_DK.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-da_DK.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-de_DE.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-de_DE.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-en_US.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-en_US.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-es_CL.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-es_CL.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-es_ES.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-es_ES.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-et_EE.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-et_EE.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-eu.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-eu.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-fa_IR.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-fa_IR.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-fi_FI.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-fi_FI.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-fr_FR.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-fr_FR.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-hu_HU.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-hu_HU.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-id_ID.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-id_ID.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-it_IT.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-it_IT.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-ja_JP.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-ja_JP.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-kh_KM.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-kh_KM.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-ko_KR.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-ko_KR.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-lt_LT.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-lt_LT.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-nb_NO.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-nb_NO.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-nl_NL.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-nl_NL.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-pl_PL.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-pl_PL.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-pt_BR.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-pt_BR.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-pt_PT.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-pt_PT.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-ro_RO.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-ro_RO.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-ru_RU.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-ru_RU.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-sk_SK.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-sk_SK.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-sl_SI.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-sl_SI.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-sv_SE.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-sv_SE.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-tr_TR.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-tr_TR.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-ua_UA.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-ua_UA.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-vi_VN.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-vi_VN.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-zh_CN.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-zh_CN.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-zh_TW.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\i18n\defaults-zh_TW.min.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\playground\index.html" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\playground\plnkrOpener.js" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\playground\test.html" />
+    <Content Include="Plugins\bootstrap-select\Gruntfile.js" />
+    <Content Include="Plugins\bootstrap-select\js\bootstrap-select.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-ar_AR.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-bg_BG.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-cro_CRO.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-cs_CZ.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-da_DK.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-de_DE.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-en_US.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-es_CL.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-es_ES.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-et_EE.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-eu.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-fa_IR.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-fi_FI.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-fr_FR.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-hu_HU.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-id_ID.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-it_IT.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-ja_JP.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-kh_KM.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-ko_KR.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-lt_LT.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-nb_NO.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-nl_NL.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-pl_PL.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-pt_BR.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-pt_PT.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-ro_RO.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-ru_RU.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-sk_SK.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-sl_SI.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-sv_SE.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-tr_TR.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-ua_UA.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-vi_VN.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-zh_CN.js" />
+    <Content Include="Plugins\bootstrap-select\js\i18n\defaults-zh_TW.js" />
+    <Content Include="Plugins\bootstrap-select\test.html" />
+    <Content Include="Plugins\Bootstrap-Switch\CSS\bootstrap-switch.css" />
+    <Content Include="Plugins\Bootstrap-Switch\CSS\bootstrap-switch.min.css" />
+    <Content Include="Plugins\Bootstrap-Switch\JS\bootstrap-switch.js" />
+    <Content Include="Plugins\Bootstrap-Switch\JS\bootstrap-switch.min.js" />
+    <Content Include="Plugins\chikoy.css" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\css\buttons.bootstrap.css" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\css\buttons.bootstrap.min.css" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\css\buttons.bootstrap4.css" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\css\buttons.bootstrap4.min.css" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\css\buttons.dataTables.css" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\css\buttons.dataTables.min.css" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\css\buttons.foundation.css" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\css\buttons.foundation.min.css" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\css\buttons.jqueryui.css" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\css\buttons.jqueryui.min.css" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\css\buttons.semanticui.css" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\css\buttons.semanticui.min.css" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\buttons.bootstrap.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\buttons.bootstrap.min.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\buttons.bootstrap4.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\buttons.bootstrap4.min.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\buttons.colVis.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\buttons.colVis.min.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\buttons.flash.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\buttons.flash.min.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\buttons.foundation.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\buttons.foundation.min.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\buttons.html5.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\buttons.html5.min.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\buttons.jqueryui.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\buttons.jqueryui.min.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\buttons.print.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\buttons.print.min.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\buttons.semanticui.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\buttons.semanticui.min.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\dataTables.buttons.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\js\dataTables.buttons.min.js" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\swf\flashExport.swf" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\css\dataTables.bootstrap.css" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\css\dataTables.bootstrap.min.css" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\css\dataTables.bootstrap4.css" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\css\dataTables.bootstrap4.min.css" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\css\dataTables.foundation.css" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\css\dataTables.foundation.min.css" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\css\dataTables.jqueryui.css" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\css\dataTables.jqueryui.min.css" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\css\dataTables.semanticui.css" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\css\dataTables.semanticui.min.css" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\css\jquery.dataTables.css" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\css\jquery.dataTables.min.css" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\images\sort_asc.png" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\images\sort_asc_disabled.png" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\images\sort_both.png" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\images\sort_desc.png" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\images\sort_desc_disabled.png" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\js\dataTables.bootstrap.js" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\js\dataTables.bootstrap.min.js" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\js\dataTables.bootstrap4.js" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\js\dataTables.bootstrap4.min.js" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\js\dataTables.foundation.js" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\js\dataTables.foundation.min.js" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\js\dataTables.jqueryui.js" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\js\dataTables.jqueryui.min.js" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\js\dataTables.semanticui.js" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\js\dataTables.semanticui.min.js" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\js\jquery.dataTables.js" />
+    <Content Include="Plugins\DataTables\DataTables-1.10.16\js\jquery.dataTables.min.js" />
+    <Content Include="Plugins\DataTables\datatables.css" />
+    <Content Include="Plugins\DataTables\datatables.js" />
+    <Content Include="Plugins\DataTables\datatables.min.css" />
+    <Content Include="Plugins\DataTables\datatables.min.js" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\css\editor.bootstrap.css" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\css\editor.bootstrap.min.css" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\css\editor.bootstrap4.css" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\css\editor.bootstrap4.min.css" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\css\editor.dataTables.css" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\css\editor.dataTables.min.css" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\css\editor.foundation.css" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\css\editor.foundation.min.css" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\css\editor.jqueryui.css" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\css\editor.jqueryui.min.css" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\css\editor.semanticui.css" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\css\editor.semanticui.min.css" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\js\dataTables.editor.js" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\js\dataTables.editor.min.js" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\js\editor.bootstrap.js" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\js\editor.bootstrap.min.js" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\js\editor.bootstrap4.js" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\js\editor.bootstrap4.min.js" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\js\editor.foundation.js" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\js\editor.foundation.min.js" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\js\editor.jqueryui.js" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\js\editor.jqueryui.min.js" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\js\editor.semanticui.js" />
+    <Content Include="Plugins\DataTables\Editor-2017-12-01-1.6.5\js\editor.semanticui.min.js" />
+    <Content Include="Plugins\DataTables\FixedColumns-3.2.3\css\fixedColumns.bootstrap.css" />
+    <Content Include="Plugins\DataTables\FixedColumns-3.2.3\css\fixedColumns.bootstrap.min.css" />
+    <Content Include="Plugins\DataTables\FixedColumns-3.2.3\css\fixedColumns.bootstrap4.css" />
+    <Content Include="Plugins\DataTables\FixedColumns-3.2.3\css\fixedColumns.bootstrap4.min.css" />
+    <Content Include="Plugins\DataTables\FixedColumns-3.2.3\css\fixedColumns.dataTables.css" />
+    <Content Include="Plugins\DataTables\FixedColumns-3.2.3\css\fixedColumns.dataTables.min.css" />
+    <Content Include="Plugins\DataTables\FixedColumns-3.2.3\css\fixedColumns.foundation.css" />
+    <Content Include="Plugins\DataTables\FixedColumns-3.2.3\css\fixedColumns.foundation.min.css" />
+    <Content Include="Plugins\DataTables\FixedColumns-3.2.3\css\fixedColumns.jqueryui.css" />
+    <Content Include="Plugins\DataTables\FixedColumns-3.2.3\css\fixedColumns.jqueryui.min.css" />
+    <Content Include="Plugins\DataTables\FixedColumns-3.2.3\css\fixedColumns.semanticui.css" />
+    <Content Include="Plugins\DataTables\FixedColumns-3.2.3\css\fixedColumns.semanticui.min.css" />
+    <Content Include="Plugins\DataTables\FixedColumns-3.2.3\js\dataTables.fixedColumns.js" />
+    <Content Include="Plugins\DataTables\FixedColumns-3.2.3\js\dataTables.fixedColumns.min.js" />
+    <Content Include="Plugins\DataTables\FixedHeader-3.1.3\css\fixedHeader.bootstrap.css" />
+    <Content Include="Plugins\DataTables\FixedHeader-3.1.3\css\fixedHeader.bootstrap.min.css" />
+    <Content Include="Plugins\DataTables\FixedHeader-3.1.3\css\fixedHeader.bootstrap4.css" />
+    <Content Include="Plugins\DataTables\FixedHeader-3.1.3\css\fixedHeader.bootstrap4.min.css" />
+    <Content Include="Plugins\DataTables\FixedHeader-3.1.3\css\fixedHeader.dataTables.css" />
+    <Content Include="Plugins\DataTables\FixedHeader-3.1.3\css\fixedHeader.dataTables.min.css" />
+    <Content Include="Plugins\DataTables\FixedHeader-3.1.3\css\fixedHeader.foundation.css" />
+    <Content Include="Plugins\DataTables\FixedHeader-3.1.3\css\fixedHeader.foundation.min.css" />
+    <Content Include="Plugins\DataTables\FixedHeader-3.1.3\css\fixedHeader.jqueryui.css" />
+    <Content Include="Plugins\DataTables\FixedHeader-3.1.3\css\fixedHeader.jqueryui.min.css" />
+    <Content Include="Plugins\DataTables\FixedHeader-3.1.3\css\fixedHeader.semanticui.css" />
+    <Content Include="Plugins\DataTables\FixedHeader-3.1.3\css\fixedHeader.semanticui.min.css" />
+    <Content Include="Plugins\DataTables\FixedHeader-3.1.3\js\dataTables.fixedHeader.js" />
+    <Content Include="Plugins\DataTables\FixedHeader-3.1.3\js\dataTables.fixedHeader.min.js" />
+    <Content Include="Plugins\DataTables\JSZip-2.5.0\jszip.js" />
+    <Content Include="Plugins\DataTables\JSZip-2.5.0\jszip.min.js" />
+    <Content Include="Plugins\DataTables\KeyTable-2.3.2\css\keyTable.bootstrap.css" />
+    <Content Include="Plugins\DataTables\KeyTable-2.3.2\css\keyTable.bootstrap.min.css" />
+    <Content Include="Plugins\DataTables\KeyTable-2.3.2\css\keyTable.bootstrap4.css" />
+    <Content Include="Plugins\DataTables\KeyTable-2.3.2\css\keyTable.bootstrap4.min.css" />
+    <Content Include="Plugins\DataTables\KeyTable-2.3.2\css\keyTable.dataTables.css" />
+    <Content Include="Plugins\DataTables\KeyTable-2.3.2\css\keyTable.dataTables.min.css" />
+    <Content Include="Plugins\DataTables\KeyTable-2.3.2\css\keyTable.foundation.css" />
+    <Content Include="Plugins\DataTables\KeyTable-2.3.2\css\keyTable.foundation.min.css" />
+    <Content Include="Plugins\DataTables\KeyTable-2.3.2\css\keyTable.jqueryui.css" />
+    <Content Include="Plugins\DataTables\KeyTable-2.3.2\css\keyTable.jqueryui.min.css" />
+    <Content Include="Plugins\DataTables\KeyTable-2.3.2\css\keyTable.semanticui.css" />
+    <Content Include="Plugins\DataTables\KeyTable-2.3.2\css\keyTable.semanticui.min.css" />
+    <Content Include="Plugins\DataTables\KeyTable-2.3.2\js\dataTables.keyTable.js" />
+    <Content Include="Plugins\DataTables\KeyTable-2.3.2\js\dataTables.keyTable.min.js" />
+    <Content Include="Plugins\DataTables\pdfmake-0.1.32\pdfmake.js" />
+    <Content Include="Plugins\DataTables\pdfmake-0.1.32\pdfmake.min.js" />
+    <Content Include="Plugins\DataTables\pdfmake-0.1.32\vfs_fonts.js" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\css\responsive.bootstrap.css" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\css\responsive.bootstrap.min.css" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\css\responsive.bootstrap4.css" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\css\responsive.bootstrap4.min.css" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\css\responsive.dataTables.css" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\css\responsive.dataTables.min.css" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\css\responsive.foundation.css" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\css\responsive.foundation.min.css" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\css\responsive.jqueryui.css" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\css\responsive.jqueryui.min.css" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\css\responsive.semanticui.css" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\css\responsive.semanticui.min.css" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\js\dataTables.responsive.js" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\js\dataTables.responsive.min.js" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\js\responsive.bootstrap.js" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\js\responsive.bootstrap.min.js" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\js\responsive.bootstrap4.js" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\js\responsive.bootstrap4.min.js" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\js\responsive.foundation.js" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\js\responsive.foundation.min.js" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\js\responsive.jqueryui.js" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\js\responsive.jqueryui.min.js" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\js\responsive.semanticui.js" />
+    <Content Include="Plugins\DataTables\Responsive-2.2.0\js\responsive.semanticui.min.js" />
+    <Content Include="Plugins\DataTables\RowGroup-1.0.2\css\rowGroup.bootstrap.css" />
+    <Content Include="Plugins\DataTables\RowGroup-1.0.2\css\rowGroup.bootstrap.min.css" />
+    <Content Include="Plugins\DataTables\RowGroup-1.0.2\css\rowGroup.bootstrap4.css" />
+    <Content Include="Plugins\DataTables\RowGroup-1.0.2\css\rowGroup.bootstrap4.min.css" />
+    <Content Include="Plugins\DataTables\RowGroup-1.0.2\css\rowGroup.dataTables.css" />
+    <Content Include="Plugins\DataTables\RowGroup-1.0.2\css\rowGroup.dataTables.min.css" />
+    <Content Include="Plugins\DataTables\RowGroup-1.0.2\css\rowGroup.foundation.css" />
+    <Content Include="Plugins\DataTables\RowGroup-1.0.2\css\rowGroup.foundation.min.css" />
+    <Content Include="Plugins\DataTables\RowGroup-1.0.2\css\rowGroup.jqueryui.css" />
+    <Content Include="Plugins\DataTables\RowGroup-1.0.2\css\rowGroup.jqueryui.min.css" />
+    <Content Include="Plugins\DataTables\RowGroup-1.0.2\css\rowGroup.semanticui.css" />
+    <Content Include="Plugins\DataTables\RowGroup-1.0.2\css\rowGroup.semanticui.min.css" />
+    <Content Include="Plugins\DataTables\RowGroup-1.0.2\js\dataTables.rowGroup.js" />
+    <Content Include="Plugins\DataTables\RowGroup-1.0.2\js\dataTables.rowGroup.min.js" />
+    <Content Include="Plugins\DataTables\RowReorder-1.2.3\css\rowReorder.bootstrap.css" />
+    <Content Include="Plugins\DataTables\RowReorder-1.2.3\css\rowReorder.bootstrap.min.css" />
+    <Content Include="Plugins\DataTables\RowReorder-1.2.3\css\rowReorder.bootstrap4.css" />
+    <Content Include="Plugins\DataTables\RowReorder-1.2.3\css\rowReorder.bootstrap4.min.css" />
+    <Content Include="Plugins\DataTables\RowReorder-1.2.3\css\rowReorder.dataTables.css" />
+    <Content Include="Plugins\DataTables\RowReorder-1.2.3\css\rowReorder.dataTables.min.css" />
+    <Content Include="Plugins\DataTables\RowReorder-1.2.3\css\rowReorder.foundation.css" />
+    <Content Include="Plugins\DataTables\RowReorder-1.2.3\css\rowReorder.foundation.min.css" />
+    <Content Include="Plugins\DataTables\RowReorder-1.2.3\css\rowReorder.jqueryui.css" />
+    <Content Include="Plugins\DataTables\RowReorder-1.2.3\css\rowReorder.jqueryui.min.css" />
+    <Content Include="Plugins\DataTables\RowReorder-1.2.3\css\rowReorder.semanticui.css" />
+    <Content Include="Plugins\DataTables\RowReorder-1.2.3\css\rowReorder.semanticui.min.css" />
+    <Content Include="Plugins\DataTables\RowReorder-1.2.3\js\dataTables.rowReorder.js" />
+    <Content Include="Plugins\DataTables\RowReorder-1.2.3\js\dataTables.rowReorder.min.js" />
+    <Content Include="Plugins\DataTables\Scroller-1.4.3\css\scroller.bootstrap.css" />
+    <Content Include="Plugins\DataTables\Scroller-1.4.3\css\scroller.bootstrap.min.css" />
+    <Content Include="Plugins\DataTables\Scroller-1.4.3\css\scroller.bootstrap4.css" />
+    <Content Include="Plugins\DataTables\Scroller-1.4.3\css\scroller.bootstrap4.min.css" />
+    <Content Include="Plugins\DataTables\Scroller-1.4.3\css\scroller.dataTables.css" />
+    <Content Include="Plugins\DataTables\Scroller-1.4.3\css\scroller.dataTables.min.css" />
+    <Content Include="Plugins\DataTables\Scroller-1.4.3\css\scroller.foundation.css" />
+    <Content Include="Plugins\DataTables\Scroller-1.4.3\css\scroller.foundation.min.css" />
+    <Content Include="Plugins\DataTables\Scroller-1.4.3\css\scroller.jqueryui.css" />
+    <Content Include="Plugins\DataTables\Scroller-1.4.3\css\scroller.jqueryui.min.css" />
+    <Content Include="Plugins\DataTables\Scroller-1.4.3\css\scroller.semanticui.css" />
+    <Content Include="Plugins\DataTables\Scroller-1.4.3\css\scroller.semanticui.min.css" />
+    <Content Include="Plugins\DataTables\Scroller-1.4.3\js\dataTables.scroller.js" />
+    <Content Include="Plugins\DataTables\Scroller-1.4.3\js\dataTables.scroller.min.js" />
+    <Content Include="Plugins\DataTables\Select-1.2.3\css\select.bootstrap.css" />
+    <Content Include="Plugins\DataTables\Select-1.2.3\css\select.bootstrap.min.css" />
+    <Content Include="Plugins\DataTables\Select-1.2.3\css\select.bootstrap4.css" />
+    <Content Include="Plugins\DataTables\Select-1.2.3\css\select.bootstrap4.min.css" />
+    <Content Include="Plugins\DataTables\Select-1.2.3\css\select.dataTables.css" />
+    <Content Include="Plugins\DataTables\Select-1.2.3\css\select.dataTables.min.css" />
+    <Content Include="Plugins\DataTables\Select-1.2.3\css\select.foundation.css" />
+    <Content Include="Plugins\DataTables\Select-1.2.3\css\select.foundation.min.css" />
+    <Content Include="Plugins\DataTables\Select-1.2.3\css\select.jqueryui.css" />
+    <Content Include="Plugins\DataTables\Select-1.2.3\css\select.jqueryui.min.css" />
+    <Content Include="Plugins\DataTables\Select-1.2.3\css\select.semanticui.css" />
+    <Content Include="Plugins\DataTables\Select-1.2.3\css\select.semanticui.min.css" />
+    <Content Include="Plugins\DataTables\Select-1.2.3\js\dataTables.select.js" />
+    <Content Include="Plugins\DataTables\Select-1.2.3\js\dataTables.select.min.js" />
+    <Content Include="Plugins\font-awesome-4.7.0\css\font-awesome.css" />
+    <Content Include="Plugins\font-awesome-4.7.0\css\font-awesome.min.css" />
+    <Content Include="Plugins\font-awesome-4.7.0\fonts\fontawesome-webfont.svg" />
+    <Content Include="Plugins\font-awesome-4.7.0\HELP-US-OUT.txt" />
+    <Content Include="Plugins\html2canvas\canvas2image.min.js" />
+    <Content Include="Plugins\html2canvas\html2canvas.js" />
+    <Content Include="Plugins\html2canvas\html2canvas.min.js" />
+    <Content Include="Plugins\jQuery 3.2.1\jquery-3.2.1.js" />
+    <Content Include="Plugins\jquery-confirm\animations.html" />
+    <Content Include="Plugins\jquery-confirm\callback.html" />
+    <Content Include="Plugins\jquery-confirm\css\jquery-confirm.css" />
+    <Content Include="Plugins\jquery-confirm\demo\demo.css" />
+    <Content Include="Plugins\jquery-confirm\demo\demo.js" />
+    <Content Include="Plugins\jquery-confirm\demo\libs\bundled.css" />
+    <Content Include="Plugins\jquery-confirm\demo\libs\bundled.js" />
+    <Content Include="Plugins\jquery-confirm\demo\libs\fonts\fontawesome-webfont.svg" />
+    <Content Include="Plugins\jquery-confirm\demo\logo-name.svg" />
+    <Content Include="Plugins\jquery-confirm\dist\jquery-confirm.min.css" />
+    <Content Include="Plugins\jquery-confirm\dist\jquery-confirm.min.js" />
+    <Content Include="Plugins\jquery-confirm\form.html" />
+    <Content Include="Plugins\jquery-confirm\index.html" />
+    <Content Include="Plugins\jquery-confirm\jquery-confirm.png" />
+    <Content Include="Plugins\jquery-confirm\js\jquery-confirm.js" />
+    <Content Include="Plugins\jquery-confirm\table.html" />
+    <Content Include="Plugins\jquery-confirm\text.txt" />
+    <Content Include="Plugins\jquery-confirm\themelayout.png" />
+    <Content Include="Plugins\jquery-confirm\themes.html" />
+    <Content Include="Plugins\jQuery-Notify-Js\Simple-Flexible-jQuery-Alert-Notification-Plugin-notify-js\css\notify.css" />
+    <Content Include="Plugins\jQuery-Notify-Js\Simple-Flexible-jQuery-Alert-Notification-Plugin-notify-js\css\prettify.css" />
+    <Content Include="Plugins\jQuery-Notify-Js\Simple-Flexible-jQuery-Alert-Notification-Plugin-notify-js\index.html" />
+    <Content Include="Plugins\jQuery-Notify-Js\Simple-Flexible-jQuery-Alert-Notification-Plugin-notify-js\js\notify.js" />
+    <Content Include="Plugins\jQuery-Notify-Js\Simple-Flexible-jQuery-Alert-Notification-Plugin-notify-js\js\prettify.js" />
+    <Content Include="Plugins\jquery-scrollbar\css\jquery.scrollbar.css" />
+    <Content Include="Plugins\jquery-scrollbar\js\jquery.scrollbar.js" />
+    <Content Include="Plugins\jquery-ui-1.12.1.custom\jquery-ui-1.12.1.custom\AUTHORS.txt" />
+    <Content Include="Plugins\jquery-ui-1.12.1.custom\jquery-ui-1.12.1.custom\external\jquery\jquery.js" />
+    <Content Include="Plugins\jquery-ui-1.12.1.custom\jquery-ui-1.12.1.custom\images\ui-icons_444444_256x240.png" />
+    <Content Include="Plugins\jquery-ui-1.12.1.custom\jquery-ui-1.12.1.custom\images\ui-icons_555555_256x240.png" />
+    <Content Include="Plugins\jquery-ui-1.12.1.custom\jquery-ui-1.12.1.custom\images\ui-icons_777620_256x240.png" />
+    <Content Include="Plugins\jquery-ui-1.12.1.custom\jquery-ui-1.12.1.custom\images\ui-icons_777777_256x240.png" />
+    <Content Include="Plugins\jquery-ui-1.12.1.custom\jquery-ui-1.12.1.custom\images\ui-icons_cc0000_256x240.png" />
+    <Content Include="Plugins\jquery-ui-1.12.1.custom\jquery-ui-1.12.1.custom\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="Plugins\jquery-ui-1.12.1.custom\jquery-ui-1.12.1.custom\index.html" />
+    <Content Include="Plugins\jquery-ui-1.12.1.custom\jquery-ui-1.12.1.custom\jquery-ui.css" />
+    <Content Include="Plugins\jquery-ui-1.12.1.custom\jquery-ui-1.12.1.custom\jquery-ui.js" />
+    <Content Include="Plugins\jquery-ui-1.12.1.custom\jquery-ui-1.12.1.custom\jquery-ui.min.css" />
+    <Content Include="Plugins\jquery-ui-1.12.1.custom\jquery-ui-1.12.1.custom\jquery-ui.min.js" />
+    <Content Include="Plugins\jquery-ui-1.12.1.custom\jquery-ui-1.12.1.custom\jquery-ui.structure.css" />
+    <Content Include="Plugins\jquery-ui-1.12.1.custom\jquery-ui-1.12.1.custom\jquery-ui.structure.min.css" />
+    <Content Include="Plugins\jquery-ui-1.12.1.custom\jquery-ui-1.12.1.custom\jquery-ui.theme.css" />
+    <Content Include="Plugins\jquery-ui-1.12.1.custom\jquery-ui-1.12.1.custom\jquery-ui.theme.min.css" />
+    <Content Include="Plugins\jquery-ui-1.12.1.custom\jquery-ui-1.12.1.custom\LICENSE.txt" />
+    <Content Include="Plugins\jquery-ui-1.12.1\AUTHORS.txt" />
+    <Content Include="Plugins\jquery-ui-1.12.1\external\jquery\jquery.js" />
+    <Content Include="Plugins\jquery-ui-1.12.1\images\ui-icons_444444_256x240.png" />
+    <Content Include="Plugins\jquery-ui-1.12.1\images\ui-icons_555555_256x240.png" />
+    <Content Include="Plugins\jquery-ui-1.12.1\images\ui-icons_777620_256x240.png" />
+    <Content Include="Plugins\jquery-ui-1.12.1\images\ui-icons_777777_256x240.png" />
+    <Content Include="Plugins\jquery-ui-1.12.1\images\ui-icons_cc0000_256x240.png" />
+    <Content Include="Plugins\jquery-ui-1.12.1\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="Plugins\jquery-ui-1.12.1\index.html" />
+    <Content Include="Plugins\jquery-ui-1.12.1\jquery-ui.css" />
+    <Content Include="Plugins\jquery-ui-1.12.1\jquery-ui.js" />
+    <Content Include="Plugins\jquery-ui-1.12.1\jquery-ui.min.css" />
+    <Content Include="Plugins\jquery-ui-1.12.1\jquery-ui.min.js" />
+    <Content Include="Plugins\jquery-ui-1.12.1\jquery-ui.structure.css" />
+    <Content Include="Plugins\jquery-ui-1.12.1\jquery-ui.structure.min.css" />
+    <Content Include="Plugins\jquery-ui-1.12.1\jquery-ui.theme.css" />
+    <Content Include="Plugins\jquery-ui-1.12.1\jquery-ui.theme.min.css" />
+    <Content Include="Plugins\jquery-ui-1.12.1\LICENSE.txt" />
+    <Content Include="Plugins\jsPDF\jspdf.debug.js" />
+    <Content Include="Plugins\jsPDF\jspdf.min.js" />
+    <Content Include="Plugins\Keyboard-Delimeter\JS\keyboard-delimiter.min.js" />
+    <Content Include="Plugins\MDB-Free\css\bootstrap.css" />
+    <Content Include="Plugins\MDB-Free\css\bootstrap.min.css" />
+    <Content Include="Plugins\MDB-Free\css\compiled.min.css" />
+    <Content Include="Plugins\MDB-Free\css\mdb.css" />
+    <Content Include="Plugins\MDB-Free\css\mdb.min.css" />
+    <Content Include="Plugins\MDB-Free\css\style.css" />
+    <Content Include="Plugins\MDB-Free\img\lightbox\default-skin.png" />
+    <Content Include="Plugins\MDB-Free\img\lightbox\default-skin.svg" />
+    <Content Include="Plugins\MDB-Free\img\lightbox\preloader.gif" />
+    <Content Include="Plugins\MDB-Free\img\overlays\01.png" />
+    <Content Include="Plugins\MDB-Free\img\overlays\02.png" />
+    <Content Include="Plugins\MDB-Free\img\overlays\03.png" />
+    <Content Include="Plugins\MDB-Free\img\overlays\04.png" />
+    <Content Include="Plugins\MDB-Free\img\overlays\05.png" />
+    <Content Include="Plugins\MDB-Free\img\overlays\06.png" />
+    <Content Include="Plugins\MDB-Free\img\overlays\07.png" />
+    <Content Include="Plugins\MDB-Free\img\overlays\08.png" />
+    <Content Include="Plugins\MDB-Free\img\overlays\09.png" />
+    <Content Include="Plugins\MDB-Free\img\svg\arrow_left.svg" />
+    <Content Include="Plugins\MDB-Free\img\svg\arrow_right.svg" />
+    <Content Include="Plugins\MDB-Free\index.html" />
+    <Content Include="Plugins\MDB-Free\js\bootstrap.js" />
+    <Content Include="Plugins\MDB-Free\js\bootstrap.min.js" />
+    <Content Include="Plugins\MDB-Free\js\compiled.js" />
+    <Content Include="Plugins\MDB-Free\js\jquery-2.2.3.js" />
+    <Content Include="Plugins\MDB-Free\js\jquery-2.2.3.min.js" />
+    <Content Include="Plugins\MDB-Free\js\jquery-3.1.1.js" />
+    <Content Include="Plugins\MDB-Free\js\jquery-3.1.1.min.js" />
+    <Content Include="Plugins\MDB-Free\js\mdb.js" />
+    <Content Include="Plugins\MDB-Free\js\mdb.min.js" />
+    <Content Include="Plugins\MDB-Free\js\tether.js" />
+    <Content Include="Plugins\MDB-Free\js\tether.min.js" />
+    <Content Include="Plugins\MDB-Free\README.txt" />
+    <Content Include="Plugins\MDB-Free\sass\README.txt" />
+    <Content Include="Plugins\MDB-Free\Site.css" />
+    <Content Include="Plugins\MomentJs\moment.js" />
+    <Content Include="Plugins\Notify\notify.js" />
+    <Content Include="Plugins\Popper v1\popper.js" />
+    <Content Include="Plugins\printJs\print.min.css" />
+    <Content Include="Plugins\printJs\print.min.js" />
+    <Content Include="Plugins\se6-promise\es6-promise.js" />
+    <Content Include="Plugins\Select-Picker\bootstrap-select.css" />
+    <Content Include="Plugins\Select-Picker\bootstrap-select.js" />
+    <Content Include="Plugins\SweetAlert\core.js" />
+    <Content Include="Plugins\SweetAlert\sweetalert2.css" />
+    <Content Include="Plugins\SweetAlert\sweetalert2.js" />
+    <Content Include="Scripts\AccessDenied.js" />
+    <Content Include="Scripts\AccessDenied.min.js">
+      <DependentUpon>AccessDenied.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\AccessDenied1.js" />
+    <Content Include="Scripts\AccessDenied1.min.js">
+      <DependentUpon>AccessDenied1.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\AdmIndex.js" />
+    <Content Include="Scripts\AdmIndex.min.js">
+      <DependentUpon>AdmIndex.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\AdminMaster.js" />
+    <Content Include="Scripts\AdminMaster.min.js">
+      <DependentUpon>AdminMaster.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\admmodules.js" />
+    <Content Include="Scripts\admmodules.min.js">
+      <DependentUpon>admmodules.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\admmodulesecurity.js" />
+    <Content Include="Scripts\admmodulesecurity.min.js">
+      <DependentUpon>admmodulesecurity.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\admuser.js" />
+    <Content Include="Scripts\admuser.min.js">
+      <DependentUpon>admuser.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\admusergroup.js" />
+    <Content Include="Scripts\admusergroup.min.js">
+      <DependentUpon>admusergroup.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\CLSecurity.js" />
+    <Content Include="Scripts\CLSecurity.min.js">
+      <DependentUpon>CLSecurity.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\CompetencyModules.js" />
+    <Content Include="Scripts\CompetencyModules.min.js">
+      <DependentUpon>CompetencyModules.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\CYreview.js" />
+    <Content Include="Scripts\CYreview.min.js">
+      <DependentUpon>CYreview.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\EmployeeDetailsUpdate.js" />
+    <Content Include="Scripts\EmployeeDetailsUpdate.min.js">
+      <DependentUpon>EmployeeDetailsUpdate.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\excellib.min.js" />
+    <Content Include="Scripts\Index.js" />
+    <Content Include="Plugins\jquery-confirm\.github\ISSUE_TEMPLATE.md" />
+    <Content Include="Plugins\jquery-confirm\.gitignore" />
+    <Content Include="Plugins\jquery-confirm\bower.json" />
+    <Content Include="Plugins\jquery-confirm\css\jquery-confirm.less" />
+    <Content Include="Plugins\jquery-confirm\demo\libs\fonts\fontawesome-webfont.eot" />
+    <Content Include="Plugins\jquery-confirm\demo\libs\fonts\fontawesome-webfont.ttf" />
+    <Content Include="Plugins\jquery-confirm\demo\libs\fonts\fontawesome-webfont.woff" />
+    <Content Include="Plugins\jquery-confirm\demo\libs\fonts\fontawesome-webfont.woff2" />
+    <Content Include="Plugins\jquery-confirm\demo\libs\fonts\FontAwesome.otf" />
+    <Content Include="Plugins\jquery-confirm\LICENSE" />
+    <Content Include="Plugins\jquery-confirm\package.json" />
+    <Content Include="Plugins\jquery-confirm\README.md" />
+    <Content Include="packages.config" />
+    <Content Include="Admin.Master" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\css\common.scss" />
+    <Content Include="Plugins\DataTables\Buttons-1.4.2\css\mixins.scss" />
+    <Content Include="Plugins\jquery-ui-1.12.1.custom\jquery-ui-1.12.1.custom\package.json" />
+    <Content Include="Scripts\Index.min.js">
+      <DependentUpon>Index.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\MidYear.js" />
+    <Content Include="Scripts\MidYear.min.js">
+      <DependentUpon>MidYear.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\MYReview.js" />
+    <Content Include="Scripts\MYReview.min.js">
+      <DependentUpon>MYReview.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\NewYear.js" />
+    <Content Include="Scripts\NewYear.min.js">
+      <DependentUpon>NewYear.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\NYReview.js" />
+    <Content Include="Scripts\NYReview.min.js">
+      <DependentUpon>NYReview.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\pmrcontrol.js" />
+    <Content Include="Scripts\pmrcontrol.min.js">
+      <DependentUpon>pmrcontrol.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\Reports.js" />
+    <Content Include="Scripts\Reports.min.js">
+      <DependentUpon>Reports.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\RetrievePMR.js" />
+    <Content Include="Scripts\RetrievePMR.min.js">
+      <DependentUpon>RetrievePMR.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\Section1.js" />
+    <Content Include="Scripts\Section1.min.js">
+      <DependentUpon>Section1.js</DependentUpon>
+    </Content>
+    <Content Include="Scripts\SiteMaster.js" />
+    <Content Include="Scripts\SiteMaster.min.js">
+      <DependentUpon>SiteMaster.js</DependentUpon>
+    </Content>
+    <Content Include="Service\Portal.asmx" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Admin.aspx.designer.vb">
+      <DependentUpon>Admin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin.aspx.vb">
+      <DependentUpon>Admin.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Admin.Master.designer.vb">
+      <DependentUpon>Admin.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Admin.Master.vb">
+      <DependentUpon>Admin.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Forms\AccessDenied.aspx.designer.vb">
+      <DependentUpon>AccessDenied.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AccessDenied.aspx.vb">
+      <DependentUpon>AccessDenied.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Forms\AccessDenied1.aspx.designer.vb">
+      <DependentUpon>AccessDenied1.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AccessDenied1.aspx.vb">
+      <DependentUpon>AccessDenied1.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Forms\admModules.aspx.designer.vb">
+      <DependentUpon>admModules.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\admModules.aspx.vb">
+      <DependentUpon>admModules.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Forms\admUser.aspx.designer.vb">
+      <DependentUpon>admUser.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\admUser.aspx.vb">
+      <DependentUpon>admUser.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Forms\admModuleSecurity.aspx.designer.vb">
+      <DependentUpon>admModuleSecurity.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\admModuleSecurity.aspx.vb">
+      <DependentUpon>admModuleSecurity.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Forms\admUserGroup.aspx.designer.vb">
+      <DependentUpon>admUserGroup.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\admUserGroup.aspx.vb">
+      <DependentUpon>admUserGroup.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Forms\CompetencyModules.aspx.designer.vb">
+      <DependentUpon>CompetencyModules.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CompetencyModules.aspx.vb">
+      <DependentUpon>CompetencyModules.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Forms\EmployeeDetailsUpdate.aspx.designer.vb">
+      <DependentUpon>EmployeeDetailsUpdate.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\EmployeeDetailsUpdate.aspx.vb">
+      <DependentUpon>EmployeeDetailsUpdate.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Forms\itsecurity.aspx.designer.vb">
+      <DependentUpon>itsecurity.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\itsecurity.aspx.vb">
+      <DependentUpon>itsecurity.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Forms\MidYear.aspx.designer.vb">
+      <DependentUpon>MidYear.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\MidYear.aspx.vb">
+      <DependentUpon>MidYear.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Forms\MYReview.aspx.designer.vb">
+      <DependentUpon>MYReview.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\MYReview.aspx.vb">
+      <DependentUpon>MYReview.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Forms\NewYear.aspx.designer.vb">
+      <DependentUpon>NewYear.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\NewYear.aspx.vb">
+      <DependentUpon>NewYear.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Forms\NYReview.aspx.designer.vb">
+      <DependentUpon>NYReview.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\NYReview.aspx.vb">
+      <DependentUpon>NYReview.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Forms\PMRControl.aspx.designer.vb">
+      <DependentUpon>PMRControl.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PMRControl.aspx.vb">
+      <DependentUpon>PMRControl.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Forms\Reports.aspx.designer.vb">
+      <DependentUpon>Reports.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reports.aspx.vb">
+      <DependentUpon>Reports.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Forms\RetrievePMR.aspx.designer.vb">
+      <DependentUpon>RetrievePMR.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\RetrievePMR.aspx.vb">
+      <DependentUpon>RetrievePMR.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Index.aspx.designer.vb">
+      <DependentUpon>Index.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Index.aspx.vb">
+      <DependentUpon>Index.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Forms\CYReview.aspx.designer.vb">
+      <DependentUpon>CYReview.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CYReview.aspx.vb">
+      <DependentUpon>CYReview.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Forms\ClosingYear.aspx.designer.vb">
+      <DependentUpon>ClosingYear.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ClosingYear.aspx.vb">
+      <DependentUpon>ClosingYear.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="itindex.aspx.designer.vb">
+      <DependentUpon>itindex.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="itindex.aspx.vb">
+      <DependentUpon>itindex.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="My Project\MyExtensions\MyWebExtension.vb">
+      <VBMyExtensionTemplateID>Microsoft.VisualBasic.Web.MyExtension</VBMyExtensionTemplateID>
+      <VBMyExtensionTemplateVersion>1.0.0.0</VBMyExtensionTemplateVersion>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Service\Portal.asmx.vb">
+      <DependentUpon>Portal.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="SiteMaster1.Master.designer.vb">
+      <DependentUpon>SiteMaster1.Master</DependentUpon>
+    </Compile>
+    <Compile Include="SiteMaster1.Master.vb">
+      <DependentUpon>SiteMaster1.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="bundleconfig.json" />
+    <Content Include="excelTemplate\Section1.xlsx" />
+    <Content Include="excelTemplate\Section4.xlsx" />
+    <Content Include="excelTemplate\Section2.xlsx" />
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\PublishProfiles\ePMR.pubxml" />
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <Content Include="Plugins\Bootstrap 3.3.7\9c5b6db6-5245-11e6-800b-b1e5008b1179\bootstrap-3.3.7-dist\css\bootstrap-theme.css.map" />
+    <Content Include="Plugins\Bootstrap 3.3.7\9c5b6db6-5245-11e6-800b-b1e5008b1179\bootstrap-3.3.7-dist\css\bootstrap-theme.min.css.map" />
+    <Content Include="Plugins\Bootstrap 3.3.7\9c5b6db6-5245-11e6-800b-b1e5008b1179\bootstrap-3.3.7-dist\css\bootstrap.css.map" />
+    <Content Include="Plugins\Bootstrap 3.3.7\9c5b6db6-5245-11e6-800b-b1e5008b1179\bootstrap-3.3.7-dist\css\bootstrap.min.css.map" />
+    <Content Include="Plugins\Bootstrap 3.3.7\9c5b6db6-5245-11e6-800b-b1e5008b1179\bootstrap-3.3.7-dist\fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Plugins\Bootstrap 3.3.7\9c5b6db6-5245-11e6-800b-b1e5008b1179\bootstrap-3.3.7-dist\fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="Plugins\Bootstrap 3.3.7\9c5b6db6-5245-11e6-800b-b1e5008b1179\bootstrap-3.3.7-dist\fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="Plugins\Bootstrap 3.3.7\9c5b6db6-5245-11e6-800b-b1e5008b1179\bootstrap-3.3.7-dist\fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="Plugins\Bootstrap 4.0.0\css\bootstrap-grid.css.map" />
+    <Content Include="Plugins\Bootstrap 4.0.0\css\bootstrap-grid.min.css.map" />
+    <Content Include="Plugins\Bootstrap 4.0.0\css\bootstrap-reboot.css.map" />
+    <Content Include="Plugins\Bootstrap 4.0.0\css\bootstrap-reboot.min.css.map" />
+    <Content Include="Plugins\Bootstrap 4.0.0\css\bootstrap.css.map" />
+    <Content Include="Plugins\Bootstrap 4.0.0\css\bootstrap.min.css.map" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\.github\ISSUE_TEMPLATE.md" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\.gitignore" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\bower.json" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\CHANGELOG.md" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\composer.json" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\CONTRIBUTING.md" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\css\bootstrap-select.css.map" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\dist\js\bootstrap-select.js.map" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\css\bootstrap-select.css.map" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\dist\js\bootstrap-select.js.map" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\examples.md" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\index.md" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\methods.md" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\docs\options.md" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\docs\mkdocs.yml" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\js\.jshintrc" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\less\bootstrap-select.less" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\less\variables.less" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\LICENSE" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\nuget\bootstrap-select.nuspec" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\nuget\MyGet.ps1" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\package.json" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\README.md" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\sass\bootstrap-select.scss" />
+    <Content Include="Plugins\Bootstrap Select\bootstrap-select-1.12.4\sass\variables.scss" />
+    <Content Include="Plugins\font-awesome-4.7.0\fonts\fontawesome-webfont.eot" />
+    <Content Include="Plugins\font-awesome-4.7.0\fonts\fontawesome-webfont.ttf" />
+    <Content Include="Plugins\font-awesome-4.7.0\fonts\fontawesome-webfont.woff" />
+    <Content Include="Plugins\font-awesome-4.7.0\fonts\fontawesome-webfont.woff2" />
+    <Content Include="Plugins\font-awesome-4.7.0\fonts\FontAwesome.otf" />
+    <Content Include="Plugins\font-awesome-4.7.0\less\animated.less" />
+    <Content Include="Plugins\font-awesome-4.7.0\less\bordered-pulled.less" />
+    <Content Include="Plugins\font-awesome-4.7.0\less\core.less" />
+    <Content Include="Plugins\font-awesome-4.7.0\less\fixed-width.less" />
+    <Content Include="Plugins\font-awesome-4.7.0\less\font-awesome.less" />
+    <Content Include="Plugins\font-awesome-4.7.0\less\icons.less" />
+    <Content Include="Plugins\font-awesome-4.7.0\less\larger.less" />
+    <Content Include="Plugins\font-awesome-4.7.0\less\list.less" />
+    <Content Include="Plugins\font-awesome-4.7.0\less\mixins.less" />
+    <Content Include="Plugins\font-awesome-4.7.0\less\path.less" />
+    <Content Include="Plugins\font-awesome-4.7.0\less\rotated-flipped.less" />
+    <Content Include="Plugins\font-awesome-4.7.0\less\screen-reader.less" />
+    <Content Include="Plugins\font-awesome-4.7.0\less\stacked.less" />
+    <Content Include="Plugins\font-awesome-4.7.0\less\variables.less" />
+    <Content Include="Plugins\font-awesome-4.7.0\scss\font-awesome.scss" />
+    <Content Include="Plugins\font-awesome-4.7.0\scss\_animated.scss" />
+    <Content Include="Plugins\font-awesome-4.7.0\scss\_bordered-pulled.scss" />
+    <Content Include="Plugins\font-awesome-4.7.0\scss\_core.scss" />
+    <Content Include="Plugins\font-awesome-4.7.0\scss\_fixed-width.scss" />
+    <Content Include="Plugins\font-awesome-4.7.0\scss\_icons.scss" />
+    <Content Include="Plugins\font-awesome-4.7.0\scss\_larger.scss" />
+    <Content Include="Plugins\font-awesome-4.7.0\scss\_list.scss" />
+    <Content Include="Plugins\font-awesome-4.7.0\scss\_mixins.scss" />
+    <Content Include="Plugins\font-awesome-4.7.0\scss\_path.scss" />
+    <Content Include="Plugins\font-awesome-4.7.0\scss\_rotated-flipped.scss" />
+    <Content Include="Plugins\font-awesome-4.7.0\scss\_screen-reader.scss" />
+    <Content Include="Plugins\font-awesome-4.7.0\scss\_stacked.scss" />
+    <Content Include="Plugins\font-awesome-4.7.0\scss\_variables.scss" />
+    <Content Include="Plugins\jQuery-Notify-Js\Simple-Flexible-jQuery-Alert-Notification-Plugin-notify-js\LICENSE" />
+    <Content Include="Plugins\jQuery-Notify-Js\Simple-Flexible-jQuery-Alert-Notification-Plugin-notify-js\README.md" />
+    <Content Include="SiteMaster1.Master" />
+    <Content Include="Plugins\jquery-ui-1.12.1\package.json" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Bold.eot" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Bold.ttf" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Bold.woff" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Bold.woff2" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Light.eot" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Light.ttf" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Light.woff" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Light.woff2" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Medium.eot" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Medium.ttf" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Medium.woff" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Medium.woff2" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Regular.eot" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Regular.ttf" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Regular.woff" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Regular.woff2" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Thin.eot" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Thin.ttf" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Thin.woff" />
+    <Content Include="Plugins\MDB-Free\font\roboto\Roboto-Thin.woff2" />
+    <Content Include="Plugins\MDB-Free\License.pdf" />
+    <Content Include="Plugins\MDB-Free\sass\mdb.scss" />
+    <Content Include="Plugins\MDB-Free\sass\mdb\free\data\_colors.scss" />
+    <Content Include="Plugins\MDB-Free\sass\mdb\free\data\_mixins.scss" />
+    <Content Include="Plugins\MDB-Free\sass\mdb\free\data\_prefixer.scss" />
+    <Content Include="Plugins\MDB-Free\sass\mdb\free\data\_variables-b4.scss" />
+    <Content Include="Plugins\MDB-Free\sass\mdb\free\data\_variables.scss" />
+    <Content Include="Plugins\MDB-Free\sass\mdb\free\_animations.scss" />
+    <Content Include="Plugins\MDB-Free\sass\mdb\free\_buttons.scss" />
+    <Content Include="Plugins\MDB-Free\sass\mdb\free\_cards-basic.scss" />
+    <Content Include="Plugins\MDB-Free\sass\mdb\free\_carousels-basic.scss" />
+    <Content Include="Plugins\MDB-Free\sass\mdb\free\_footer.scss" />
+    <Content Include="Plugins\MDB-Free\sass\mdb\free\_forms-basic.scss" />
+    <Content Include="Plugins\MDB-Free\sass\mdb\free\_global.scss" />
+    <Content Include="Plugins\MDB-Free\sass\mdb\free\_helpers.scss" />
+    <Content Include="Plugins\MDB-Free\sass\mdb\free\_hover-effects.scss" />
+    <Content Include="Plugins\MDB-Free\sass\mdb\free\_modals.scss" />
+    <Content Include="Plugins\MDB-Free\sass\mdb\free\_navbars.scss" />
+    <Content Include="Plugins\MDB-Free\sass\mdb\free\_roboto.scss" />
+    <Content Include="Plugins\MDB-Free\sass\mdb\free\_typography.scss" />
+    <Content Include="Plugins\MDB-Free\sass\mdb\free\_waves.scss" />
+    <Content Include="Plugins\bootstrap-select\.github\ISSUE_TEMPLATE.md" />
+    <Content Include="Plugins\bootstrap-select\.gitignore" />
+    <Content Include="Plugins\bootstrap-select\bower.json" />
+    <Content Include="Plugins\bootstrap-select\CHANGELOG.md" />
+    <Content Include="Plugins\bootstrap-select\composer.json" />
+    <Content Include="Plugins\bootstrap-select\CONTRIBUTING.md" />
+    <Content Include="Plugins\bootstrap-select\dist\css\bootstrap-select.css.map" />
+    <Content Include="Plugins\bootstrap-select\dist\js\bootstrap-select.js.map" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\css\bootstrap-select.css.map" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\dist\js\bootstrap-select.js.map" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\examples.md" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\index.md" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\methods.md" />
+    <Content Include="Plugins\bootstrap-select\docs\docs\options.md" />
+    <Content Include="Plugins\bootstrap-select\docs\mkdocs.yml" />
+    <Content Include="Plugins\bootstrap-select\js\.jshintrc" />
+    <Content Include="Plugins\bootstrap-select\less\bootstrap-select.less" />
+    <Content Include="Plugins\bootstrap-select\less\variables.less" />
+    <Content Include="Plugins\bootstrap-select\LICENSE" />
+    <Content Include="Plugins\bootstrap-select\nuget\bootstrap-select.nuspec" />
+    <Content Include="Plugins\bootstrap-select\nuget\MyGet.ps1" />
+    <Content Include="Plugins\bootstrap-select\package.json" />
+    <Content Include="Plugins\bootstrap-select\README.md" />
+    <Content Include="Plugins\bootstrap-select\sass\bootstrap-select.scss" />
+    <Content Include="Plugins\bootstrap-select\sass\variables.scss" />
+    <Content Include="Plugins\font\roboto\Roboto-Bold.eot" />
+    <Content Include="Plugins\font\roboto\Roboto-Bold.ttf" />
+    <Content Include="Plugins\font\roboto\Roboto-Bold.woff" />
+    <Content Include="Plugins\font\roboto\Roboto-Bold.woff2" />
+    <Content Include="Plugins\font\roboto\Roboto-Light.eot" />
+    <Content Include="Plugins\font\roboto\Roboto-Light.ttf" />
+    <Content Include="Plugins\font\roboto\Roboto-Light.woff" />
+    <Content Include="Plugins\font\roboto\Roboto-Light.woff2" />
+    <Content Include="Plugins\font\roboto\Roboto-Medium.eot" />
+    <Content Include="Plugins\font\roboto\Roboto-Medium.ttf" />
+    <Content Include="Plugins\font\roboto\Roboto-Medium.woff" />
+    <Content Include="Plugins\font\roboto\Roboto-Medium.woff2" />
+    <Content Include="Plugins\font\roboto\Roboto-Regular.eot" />
+    <Content Include="Plugins\font\roboto\Roboto-Regular.ttf" />
+    <Content Include="Plugins\font\roboto\Roboto-Regular.woff" />
+    <Content Include="Plugins\font\roboto\Roboto-Regular.woff2" />
+    <Content Include="Plugins\font\roboto\Roboto-Thin.eot" />
+    <Content Include="Plugins\font\roboto\Roboto-Thin.ttf" />
+    <Content Include="Plugins\font\roboto\Roboto-Thin.woff" />
+    <Content Include="Plugins\font\roboto\Roboto-Thin.woff2" />
+    <Content Include="package.json" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DOLEFIL.WEB.PMS.CORE\DOLEFIL.WEB.PMS.CORE.vbproj">
+      <Project>{151f0a0c-55df-45c5-8520-b758a3cffee7}</Project>
+      <Name>DOLEFIL.WEB.PMS.CORE</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Scripts\Min\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.VisualBasic.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>12180</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:12180/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
