@@ -563,7 +563,7 @@
                                 </div>
                             </div>
                             <div class="col-2">
-                                <table id="tblSection1Guide" class="table table-sm table-bordered table-striped" style="width: 100%; font-size: 9px;">
+<%--                                <table id="tblSection1Guide" class="table table-sm table-bordered table-striped" style="width: 100%; font-size: 9px;">
                                     <thead>
                                         <tr>
                                             <th>Weight
@@ -589,6 +589,38 @@
                                             <td>Ind</td>
                                             <td>
                                                 <label class="lead" id="tdIndGuide" style="font-size: 10px; text-align: center; padding: 0;">0</label></td>
+                                        </tr>
+                                    </tbody>
+                                </table>--%>
+                                <table id="tblSection1Guide" class="table table-sm table-bordered table-striped" style="width: 100%; font-size: 9px;">
+                                    <thead>
+                                        <tr>
+                                            <th>Weight
+                                            </th>
+                                            <th>Distribution
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody style="text-align: center;">
+                                        <tr>
+                                        </tr>
+                                        <tr style="display:none;">
+                                            <td>Corp</td>
+                                            <td>
+                                                <label class="lead" id="tdCorpGuide" style="font-size: 11px; text-align: center; padding: 0;">0</label>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>DivDept</td>
+                                            <td>
+                                                <label class="lead" id="tdDivDeptGuide" style="font-size: 11px; text-align: center; padding: 0;">0</label>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Ind</td>
+                                            <td>
+                                                <label class="lead" id="tdIndGuide" style="font-size: 11px; text-align: center; padding: 0;">0</label>
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>

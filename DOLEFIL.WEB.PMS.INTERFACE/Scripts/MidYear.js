@@ -1903,8 +1903,8 @@ function SavePMS() {
     var errorGoals = 0;
     var errorIDP = 0;
 
-    //$empId = localStorage.getItem("pms_empId");
-    $empId = $("#txtEmpId").text();
+    $empId = localStorage.getItem("pms_empId");
+    //$empId = $("#txtEmpId").text();
     $jobLevel = localStorage.getItem("pms_jobLevel");
 
     idpcheck1 = $('#PerformanceExpectation1').val();
@@ -1916,14 +1916,14 @@ function SavePMS() {
     var JsonGoals = {};
     var strtbl = '';
     tableGoals.rows().every(function (rowIdx, tableLoop, rowLoop) {
-        JsonGoals["EmpID"] = $empId;
+        JsonGoals["EmpID"] = $("#txtEmpId").val();
         JsonGoals["LineNumber"] = 5000 + parseInt(rowIdx + 1);
         JsonGoals["goalType"] = ($('#goalType' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#goalType' + parseInt(rowIdx + 1)).val();
         JsonGoals["GoalDesc"] = ($('#GoalDesc' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#GoalDesc' + parseInt(rowIdx + 1)).val();
         JsonGoals["GoalMeasure"] = ($('#GoalMeasure' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#GoalMeasure' + parseInt(rowIdx + 1)).val();
         JsonGoals["GoalResult"] = ' ';
-        JsonGoals["GoalStatus"] = ' ';
-        JsonGoals["GoalRemarks"] = ' ';
+        JsonGoals["GoalStatus"] = ($('#goalStatus' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#goalStatus' + parseInt(rowIdx + 1)).val();
+        JsonGoals["GoalRemarks"] = ($('#goalRemarks' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#goalRemarks' + parseInt(rowIdx + 1)).val();
         JsonGoals["CompDate"] = ($('#CompDate' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#CompDate' + parseInt(rowIdx + 1)).val();
         JsonGoals["GoalWeight"] = ($('#GoalWeight' + parseInt(rowIdx + 1)).val().length == 0) ? 0 : $('#GoalWeight' + parseInt(rowIdx + 1)).val() / 100;
         JsonGoals["SelfRate"] = 0;
@@ -1939,14 +1939,14 @@ function SavePMS() {
 
 
     tableIDP.rows().every(function (rowIdx, tableLoop, rowLoop) {
-        JsonGoals["EmpID"] = $empId;
+        JsonGoals["EmpID"] = $("#txtEmpId").val();
         JsonGoals["LineNumber"] = 4000 + parseInt(rowIdx + 1);
         JsonGoals["goalType"] = 'IDP';
         JsonGoals["GoalDesc"] = ($('#PerformanceExpectation' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#PerformanceExpectation' + parseInt(rowIdx + 1)).val();
         JsonGoals["GoalMeasure"] = ($('#CompetencyFunctional' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#CompetencyFunctional' + parseInt(rowIdx + 1)).val();
         JsonGoals["GoalResult"] = ($('#DevelopmentalActivity' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#DevelopmentalActivity' + parseInt(rowIdx + 1)).val();
-        JsonGoals["GoalStatus"] = ' ';
-        JsonGoals["GoalRemarks"] = ' ';
+        JsonGoals["GoalStatus"] = ($('#idpStatus' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#idpStatus' + parseInt(rowIdx + 1)).val();
+        JsonGoals["GoalRemarks"] = ($('#idpRemarks' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#idpRemarks' + parseInt(rowIdx + 1)).val();
         JsonGoals["CompDate"] = ($('#ActivityDeadline' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#ActivityDeadline' + parseInt(rowIdx + 1)).val();
         JsonGoals["GoalWeight"] = 0;
         JsonGoals["SelfRate"] = 0;
@@ -2102,44 +2102,102 @@ function AutoSavePMS(empId, pmsStatus, mailTo, mailCcArray, mailBody, mailSubjec
     idpcheck3 = $('#DevelopmentalActivity1').val();
     idpcheck4 = $('#ActivityDeadline1').val();
 
-    if (($prgCorp == $corpGuide && $prgDivDept == $divdeptGuide && $prgInd == $indGuide) && (idpcheck1 != '' && idpcheck2 != '' && idpcheck3 != '' && idpcheck4 != '')) {
-        for (i = 1; i <= rowCountGoals; i++) {
-            if (errorGoals == 0) {
-                $lineNumber = i + 5000;
-                $goalType = $('#goalType' + i).val();
-                $goalDesc = $('#GoalDesc' + i).val();
-                $goalMeasure = $('#GoalMeasure' + i).val();
-                $compDate = $('#CompDate' + i).val();
-                $goalWeight = $('#GoalWeight' + i).val() / 100;
-                $goalStatus = $('#goalStatus' + i).val();
-                $goalRemarks = $('#goalRemarks' + i).val();
+    if (($prgDivDept == $divdeptGuide && $prgInd == $indGuide) && (idpcheck1 != '' && idpcheck2 != '' && idpcheck3 != '' && idpcheck4 != '')) {
+        //for (i = 1; i <= rowCountGoals; i++) {
+        //    if (errorGoals == 0) {
+        //        $lineNumber = i + 5000;
+        //        $goalType = $('#goalType' + i).val();
+        //        $goalDesc = $('#GoalDesc' + i).val();
+        //        $goalMeasure = $('#GoalMeasure' + i).val();
+        //        $compDate = $('#CompDate' + i).val();
+        //        $goalWeight = $('#GoalWeight' + i).val() / 100;
+        //        $goalStatus = $('#goalStatus' + i).val();
+        //        $goalRemarks = $('#goalRemarks' + i).val();
 
-                if ($goalType != 'None') {
-                    errorGoals = SaveGoals($empId, $lineNumber, $jobLevel, $goalType, $goalDesc, $goalMeasure, '', $compDate, $goalWeight, $goalStatus, $goalRemarks, i, rowCountGoals);
-                }
-            }
-            else {
-                errorGoals = 1;
-                break;
-            }
+        //        if ($goalType != 'None') {
+        //            errorGoals = SaveGoals($empId, $lineNumber, $jobLevel, $goalType, $goalDesc, $goalMeasure, '', $compDate, $goalWeight, $goalStatus, $goalRemarks, i, rowCountGoals);
+        //        }
+        //    }
+        //    else {
+        //        errorGoals = 1;
+        //        break;
+        //    }
+        //}
+
+        if (errorGoals == 0) {
+            var jsonstr = '';
+            var JsonGoals = {};
+            var strtbl = '';
+            tableGoals.rows().every(function (rowIdx, tableLoop, rowLoop) {
+                JsonGoals["EmpID"] = $("#txtEmpId").val();
+                JsonGoals["LineNumber"] = 5000 + parseInt(rowIdx + 1);
+                JsonGoals["goalType"] = ($('#goalType' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#goalType' + parseInt(rowIdx + 1)).val();
+                JsonGoals["GoalDesc"] = ($('#GoalDesc' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#GoalDesc' + parseInt(rowIdx + 1)).val();
+                JsonGoals["GoalMeasure"] = ($('#GoalMeasure' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#GoalMeasure' + parseInt(rowIdx + 1)).val();
+                JsonGoals["GoalResult"] = ' ';
+                JsonGoals["GoalStatus"] = ($('#goalStatus' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#goalStatus' + parseInt(rowIdx + 1)).val();
+                JsonGoals["GoalRemarks"] = ($('#goalRemarks' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#goalRemarks' + parseInt(rowIdx + 1)).val();
+                JsonGoals["CompDate"] = ($('#CompDate' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#CompDate' + parseInt(rowIdx + 1)).val();
+                JsonGoals["GoalWeight"] = ($('#GoalWeight' + parseInt(rowIdx + 1)).val().length == 0) ? 0 : $('#GoalWeight' + parseInt(rowIdx + 1)).val() / 100;
+                JsonGoals["SelfRate"] = 0;
+                JsonGoals["MgrRate"] = 0;
+                strtbl += JSON.stringify(JsonGoals) + ',';
+                jsonstr = '[' + strtbl.substring(0, strtbl.length - 1) + ']';
+            });
+            var resultEle = document.getElementById("json-result");
+            resultEle.value = jsonstr;
+            errorGoals = SaveGoalsJSON(resultEle.value);
+            resultEle.style.display = 'none';
+        }
+        else {
+            errorGoals = 1;
         }
 
-        for (i = 1; i <= rowCountIDP; i++) {
-            if (errorIDP == 0) {
-                $lineNumber = i + 4000;
-                $PerformanceExpectation = $('#PerformanceExpectation' + i).val();
-                $CompetencyFunctional = $('#CompetencyFunctional' + i).val();
-                $DevelopmentalActivity = $('#DevelopmentalActivity' + i).val();
-                $ActivityDeadline = $('#ActivityDeadline' + i).val();
-                $idpStatus = $('#idpStatus' + i).val();
-                $idpRemarks = $('#idpRemarks' + i).val();
+        //for (i = 1; i <= rowCountIDP; i++) {
+        //    if (errorIDP == 0) {
+        //        $lineNumber = i + 4000;
+        //        $PerformanceExpectation = $('#PerformanceExpectation' + i).val();
+        //        $CompetencyFunctional = $('#CompetencyFunctional' + i).val();
+        //        $DevelopmentalActivity = $('#DevelopmentalActivity' + i).val();
+        //        $ActivityDeadline = $('#ActivityDeadline' + i).val();
+        //        $idpStatus = $('#idpStatus' + i).val();
+        //        $idpRemarks = $('#idpRemarks' + i).val();
 
-                errorIDP = SaveIDP($empId, $lineNumber, $jobLevel, $PerformanceExpectation, $CompetencyFunctional, $DevelopmentalActivity, $ActivityDeadline, $idpStatus, $idpRemarks);
-            }
-            else {
-                errorIDP = 1;
-                break;
-            }
+        //        errorIDP = SaveIDP($empId, $lineNumber, $jobLevel, $PerformanceExpectation, $CompetencyFunctional, $DevelopmentalActivity, $ActivityDeadline, $idpStatus, $idpRemarks);
+        //    }
+        //    else {
+        //        errorIDP = 1;
+        //        break;
+        //    }
+        //}
+
+        if (errorIDP == 0) {
+            var jsonstr = '';
+            var JsonGoals = {};
+            var strtbl = '';
+            tableIDP.rows().every(function (rowIdx, tableLoop, rowLoop) {
+                JsonGoals["EmpID"] = $("#txtEmpId").val();
+                JsonGoals["LineNumber"] = 4000 + parseInt(rowIdx + 1);
+                JsonGoals["goalType"] = 'IDP';
+                JsonGoals["GoalDesc"] = ($('#PerformanceExpectation' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#PerformanceExpectation' + parseInt(rowIdx + 1)).val();
+                JsonGoals["GoalMeasure"] = ($('#CompetencyFunctional' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#CompetencyFunctional' + parseInt(rowIdx + 1)).val();
+                JsonGoals["GoalResult"] = ($('#DevelopmentalActivity' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#DevelopmentalActivity' + parseInt(rowIdx + 1)).val();
+                JsonGoals["GoalStatus"] = ($('#idpStatus' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#idpStatus' + parseInt(rowIdx + 1)).val();
+                JsonGoals["GoalRemarks"] = ($('#idpRemarks' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#idpRemarks' + parseInt(rowIdx + 1)).val();
+                JsonGoals["CompDate"] = ($('#ActivityDeadline' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#ActivityDeadline' + parseInt(rowIdx + 1)).val();
+                JsonGoals["GoalWeight"] = 0;
+                JsonGoals["SelfRate"] = 0;
+                JsonGoals["MgrRate"] = 0;
+                strtbl += JSON.stringify(JsonGoals) + ',';
+                jsonstr = '[' + strtbl.substring(0, strtbl.length - 1) + ']';
+            });
+            var resultEle = document.getElementById("json-result");
+            resultEle.value = jsonstr;
+            errorIDP = SaveGoalsJSON(resultEle.value);
+            resultEle.style.display = 'none';
+        }
+        else {
+            errorIDP = 1;
         }
 
         if (errorGoals == 0 && errorIDP == 0) {
