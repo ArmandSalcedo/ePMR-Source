@@ -1,0 +1,1668 @@
+﻿<?xml version="1.0"?>
+<doc>
+<assembly>
+<name>
+DOLEFIL.WEB.PMS.CORE
+</name>
+</assembly>
+<members>
+<member name="T:DOLEFIL.WEB.PMS.CORE.My.MyWebExtension">
+ <summary>
+ Module used to define the properties that are available in the My Namespace for Web projects.
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="P:DOLEFIL.WEB.PMS.CORE.My.MyWebExtension.Computer">
+ <summary>
+ Returns information about the host computer.
+ </summary>
+</member>
+<member name="P:DOLEFIL.WEB.PMS.CORE.My.MyWebExtension.User">
+ <summary>
+ Returns information for the current Web user.
+ </summary>
+</member>
+<member name="P:DOLEFIL.WEB.PMS.CORE.My.MyWebExtension.Request">
+ <summary>
+ Returns Request object.
+ </summary>
+</member>
+<member name="P:DOLEFIL.WEB.PMS.CORE.My.MyWebExtension.Response">
+ <summary>
+ Returns Response object.
+ </summary>
+</member>
+<member name="P:DOLEFIL.WEB.PMS.CORE.My.MyWebExtension.Log">
+ <summary>
+ Returns the Asp log object.
+ </summary>
+</member>
+<member name="T:DOLEFIL.WEB.PMS.CORE.My.Resources.Resources">
+<summary>
+  A strongly-typed resource class, for looking up localized strings, etc.
+</summary>
+</member>
+<member name="P:DOLEFIL.WEB.PMS.CORE.My.Resources.Resources.ResourceManager">
+<summary>
+  Returns the cached ResourceManager instance used by this class.
+</summary>
+</member>
+<member name="P:DOLEFIL.WEB.PMS.CORE.My.Resources.Resources.Culture">
+<summary>
+  Overrides the current thread's CurrentUICulture property for all
+  resource lookups using this strongly typed resource class.
+</summary>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.ClearUserGroupModules(System.String)">
+ <summary>
+ Clears modules assigned to a user group
+ </summary>
+ <param name="userGroupId"> User group ID</param>
+ <returns>Clear status 1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.DeleteCompetency(System.String)">
+ <summary>
+ This function deletes a competency
+ </summary>
+ <param name="competencyId">id of the comptency</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.DeleteModule(System.String)">
+ <summary>
+ This function deletes a module
+ </summary>
+ <param name="moduleId">Id of the module</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetEmployees">
+ <summary>
+ This function gets the employee list
+ </summary>
+ <returns>Employee list</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetPMRSeason">
+ <summary>
+ This function gets the records of PMR review period
+ </summary>
+ <returns>Records of PMR Evaluatio</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetReviewDates(System.String,System.String)">
+ <summary>
+ This function gets the review dats of a particular PMR review period
+ </summary>
+ <param name="evalYear">Evaluation year</param>
+ <param name="appYear">AppYear</param>
+ <returns>Review dates</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetModules">
+ <summary>
+ This function gets all the modules
+ </summary>
+ <returns>All the modules</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetApprovalDates(System.String)">
+ <summary>
+ This function gets the approval dates for a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>the approval dates for a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetEmployeesAccess">
+ <summary>
+ This function gets record of employees with their access
+ and other information for use of the admin
+ </summary>
+ <returns>record of employees with their access
+ and other information for use of the admin</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetReviewInfo">
+ <summary>
+ This function gets the review information a particular PMR review period
+ or recently closed review period
+ </summary>
+ <returns>Review information</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetReviewUrl(System.String)">
+ <summary>
+ This function gets the review url for the review period
+ Attached for the email as link for the reviewer.
+ </summary>
+ <param name="appYear">review period</param>
+ <returns>Returns the URL</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetHRAddress">
+ <summary>
+ This function gets the email address of the HR assigned the PMR
+ </summary>
+ <returns>Email address of the HR assigned the PMR</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetPMRMonitoringAddress">
+ <summary>
+ This function gets the monitoring email of PMR
+ </summary>
+ <returns>Monitoring email of PMR</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetLineManagers">
+ <summary>
+ This function gets the list of line managers
+ </summary>
+ <returns>List of line managers</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetDivisions">
+ <summary>
+ This function gets the list of divisions
+ </summary>
+ <returns>List of divisions</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetAllCompetencies">
+ <summary>
+ This functions gets the list of competencies
+ </summary>
+ <returns>List of competencies</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetAllUserGroup">
+ <summary>
+ This function gets the list of user groups
+ </summary>
+ <returns>List of user groups</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetAllModules">
+ <summary>
+ This function gets the list of modules
+ </summary>
+ <returns>List of modules</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetEmployeeNoInfo">
+ <summary>
+ This function gets the list of employees that are not added by the HR yet.
+ </summary>
+ <returns>List of employees that are not added by the HR yet.</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetActivityLogs(System.String,System.String)">
+ <summary>
+ This function gets the activity logs from the specified date
+ </summary>
+ <param name="fromDate">From date</param>
+ <param name="toDate">To date</param>
+ <returns>Activity logs from the specified date</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetActiveModules(System.String)">
+ <summary>
+ This function gets the list of modules of a particular user group
+ </summary>
+ <param name="userGroupId"></param>
+ <returns>List of modules of a particular user group</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetLineManagers(System.String)">
+ <summary>
+ This function gets the list of line managers
+ </summary>
+ <returns>List of line managers</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.CheckAccount(System.String)">
+ <summary>
+ This functions checks if the account exist
+ then returns the information of that particular employee
+ </summary>
+ <param name="adAccount">AD Account</param>
+ <returns>Information of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetPublicModules">
+ <summary>
+ This function gets all the public modules
+ </summary>
+ <returns>Public modules</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetPrivateModules(System.String)">
+ <summary>
+ This function gets all the private modules linked to a particular employee
+ </summary>
+ <param name="SID">SID</param>
+ <returns>private modules linked to a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.CheckEditFlagPerEmp(System.String)">
+ <summary>
+ This function gets if the editflag is 1 or 0
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>gets if the editflag is 1 or 0</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.CheckIsDefaultPassword(System.String)">
+ <summary>
+ This function checks if the non-ad user is using the default password.
+ This function is deprecated non-ad users use an excel alternative.
+ Please do not use. Labyu
+ </summary>
+ <param name="empId"></param>
+ <returns></returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetAd(System.String)">
+ <summary>
+ This function gets the AD of a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>AD of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.CheckPMRHeaderStatus(System.String)">
+ <summary>
+ This function checks the PMR status of a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>PMR status of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.CheckPMSStatus">
+ <summary>
+ This function gets the evaluation year and appyear that is opened
+ </summary>
+ <returns>evaluation year and appyear that is opened</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.CheckIsPMRRecentlyClosed">
+ <summary>
+ This function gets the evaluation year and appyear that is recently closed
+ </summary>
+ <returns>evaluation year and appyear that is recently closed</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.GetWindowsUsername">
+ <summary>
+ This function gets the windows username
+ update: gets ip
+ 2nd update: gets remote username
+ </summary>
+ <returns>IP address of a particular user</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.CompetencyActDeact(System.String,System.String)">
+ <summary>
+ This function activates or deactivates a competency
+ This function is deprecated
+ </summary>
+ <param name="competencyId">Competency ID</param>
+ <param name="competencyStatus">Status 1 or 0</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.OpenPMR(System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function opens an review period
+ </summary>
+ <param name="evalYear">Evaluation Year</param>
+ <param name="appYear">AppYear</param>
+ <param name="reviewDateFrom">Review Date From</param>
+ <param name="reviewDateTo">Review Date To</param>
+ <param name="dueDate">Due Date</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.ClosePMR">
+ <summary>
+ This function closes a review period
+ </summary>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.UpdateHREmail(System.String,System.String)">
+ <summary>
+ This function updates HR Emails
+ </summary>
+ <param name="hr1email">HR Email for DIRECTOR(Miss Julie)</param>
+ <param name="hr2email">HR Email for Supervisor(Ma'am Angel)</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.UpdateEditFlagPerEmp(System.String,System.String)">
+ <summary>
+ This function updates the edit flag of a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <param name="isEditable">1 if to active 0 if not</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.UpdateEditFlagPerDivision(System.String,System.String)">
+ <summary>
+ This function updates the edit flag of a particular division
+ </summary>
+ <param name="division">Division</param>
+ <param name="isEditable">1 if to active 0 if not</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.ChangePasswordNoAD(System.String,System.String,System.String)">
+ <summary>
+ This function changes the password for non-ad users
+ This function is deprecated non-ad users use an excel alternative.
+ </summary>
+ <param name="sid">SID</param>
+ <param name="oldPassword">Old password</param>
+ <param name="newPassword">New password</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.AddTrail(System.String,System.String,System.String)">
+ <summary>
+ This function logs a certain action to activity logs
+ </summary>
+ <param name="action">Action</param>
+ <param name="empId">Employee ID</param>
+ <param name="loginName">Login name</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.InitEmpGoal(System.String,System.String)">
+ <summary>
+ This function initializes employee goals for newly added employees 1 IDP and 1 Goal
+ </summary>
+ <param name="empId">Employee ID</param>
+ <param name="evalYear">Evaluation Year</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.InitNewYearHeader(System.String)">
+ <summary>
+ This function initializes headers for employees of the previous year 
+ to a new evaluation year
+ </summary>
+ <param name="evalYear">Evaluation Year</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.DeleteEmployee(System.String)">
+ <summary>
+ This function deletes the record of a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.IfCompetencyExist(System.String)">
+ <summary>
+ This function checks if the user has competencies already saved for year-end review
+ if not other function initializes the default competencies
+ </summary>
+ <param name="empId"></param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.UpdateEmployeeAccess(System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function updates the access of a particular employee
+ </summary>
+ <param name="SID">SID</param>
+ <param name="userName">Username</param>
+ <param name="firstName">First name</param>
+ <param name="lastName">Last name</param>
+ <param name="userGroup">User group</param>
+ <param name="empId">Employee ID</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.SaveToGoalsAccount(System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function saves a user with AD to users table
+ Disregard the GoalsAccount this is the previous name of the table :D
+ </summary>
+ <param name="SID">SID</param>
+ <param name="username">Username</param>
+ <param name="firstName">First name</param>
+ <param name="lastName">Last name</param>
+ <param name="userGroup">User group</param>
+ <param name="createdBy">Created by</param>
+ <param name="empId">Employee ID</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.SaveToGoalsAccountNoAD(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function saves a user with AD to users table
+ Disregard the GoalsAccount this is the previous name of the table :D
+ This function is deprecated non-ad users use an excel alternative.
+ </summary>
+ <param name="sid">SID</param>
+ <param name="username">Username</param>
+ <param name="empId">Employee ID</param>
+ <param name="firstName">First name</param>
+ <param name="lastName">Last name</param>
+ <param name="userGroup">User group</param>
+ <param name="password">Password</param>
+ <param name="createdBy">Created By</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.UpdatePMRStatus(System.String,System.String)">
+ <summary>
+ This function updates PMR Status
+ </summary>
+ <param name="empId">Employee ID</param>
+ <param name="pmsStatus">PMR Status</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.CheckCredentialsNoAD(System.String,System.String)">
+ <summary>
+ This functions checks the credentials of non-ad users
+ This function is deprecated non-ad users use an excel alternative.
+ </summary>
+ <param name="username">Username</param>
+ <param name="password">Password</param>
+ <returns>1 if successful if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.AddCompetency(System.String,System.String,System.String)">
+ <summary>
+ This function adds a competency
+ </summary>
+ <param name="competencyType">Competency type</param>
+ <param name="competencyName">Competency name</param>
+ <param name="competencyDesc">Description of the competency</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.SaveModule(System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function saves a module
+ </summary>
+ <param name="username">Username</param>
+ <param name="moduleId">Module ID</param>
+ <param name="filePath">FilePath</param>
+ <param name="moduleName">Module name</param>
+ <param name="moduleDescription">Module description</param>
+ <param name="isPublic">1 if public 0 if not</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.SaveUserGroup(System.String,System.String,System.String)">
+ <summary>
+ This function saves a user group
+ </summary>
+ <param name="userGroupId">User group ID</param>
+ <param name="userGroup">User group name</param>
+ <param name="userGroupDescription">User group description</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.SavePerModule(System.String,System.String)">
+ <summary>
+ This function links a module to sa user group
+ </summary>
+ <param name="userGroupId">User group ID</param>
+ <param name="moduleId">Module ID</param>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.ResetApprovalDates(System.String)">
+ <summary>
+ This function resets approval dates
+ when the pmr is returned to ratee
+ </summary>
+ <param name="empId">Employee ID</param>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.UpdatePMRSentDate(System.String)">
+ <summary>
+ This function updates the pmr sent date
+ </summary>
+ <param name="empId">Employee ID</param>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.UpdateApprovalDateLine1(System.String)">
+ <summary>
+ This function updates the approval date of line 1 to a particular ratee
+ </summary>
+ <param name="empId">Employee ID</param>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.UpdateApprovalDateLine2(System.String)">
+ <summary>
+ This function updates the approval date of line 2 to a particular ratee
+ </summary>
+ <param name="empId"></param>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.DeleteUserType(System.String)">
+ <summary>
+ This function deletes a user group
+ </summary>
+ <param name="userTypeId">User group ID</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.DeleteUser(System.String)">
+ <summary>
+ This functions delete a user
+ </summary>
+ <param name="sid">SID</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.ResetPassword(System.String)">
+ <summary>
+ This function resets the password of a non-ad user
+ This function is deprecated non-ad users use an excel alternative.
+ </summary>
+ <param name="sid">SID</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.UpdateCompetency(System.String,System.String,System.String,System.String)">
+ <summary>
+ This function updates competency details
+ </summary>
+ <param name="competencyId">Competency ID</param>
+ <param name="competencyType">Competency Type</param>
+ <param name="competencyName">Competency Name</param>
+ <param name="competencyDesc">Competency Description</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.AddEmployee(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function adds an employee record to a particular user
+ </summary>
+ <param name="SID">SID</param>
+ <param name="evalYear">Evaluation year</param>
+ <param name="empId">Employee ID</param>
+ <param name="lastName">Last name</param>
+ <param name="firstName">First name</param>
+ <param name="hireDate">Hire date</param>
+ <param name="jobLevel">Job level</param>
+ <param name="position">Position</param>
+ <param name="department">Department</param>
+ <param name="division">Division</param>
+ <param name="selfEmail">Self-email</param>
+ <param name="adAccount">AD account</param>
+ <param name="idLineManager1">ID of 1st line manager</param>
+ <param name="idLineManager2">ID of 2nd line manager</param>
+ <param name="nameLineManager1">Name of 1st line manager</param>
+ <param name="nameLineManager2">Name of 2nd line manager</param>
+ <param name="emailLineManager1">Email of 1st line manager</param>
+ <param name="emailLineManager2">Email of 2nd line manager</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.UpdateEmployeeDetails(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function updates the records of a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <param name="lastName">Last name</param>
+ <param name="firstName">First name</param>
+ <param name="hireDate">Hire date</param>
+ <param name="jobLevel">Job level</param>
+ <param name="position">Position</param>
+ <param name="department">Department</param>
+ <param name="division">Division</param>
+ <param name="selfEmail">Self-email</param>
+ <param name="adAccount">AD username</param>
+ <param name="idLineManager1">ID of 1st line manager</param>
+ <param name="idLineManager2">ID of 2nd line manager</param>
+ <param name="nameLineManager1">Name of 1st line manager</param>
+ <param name="nameLineManager2">Name of 2nd line manager</param>
+ <param name="emailLineManager1">Email of 1st line manager</param>
+ <param name="emailLineManager2">Email of 2nd line manager</param>
+ <param name="username">Username</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.CheckEmployee(System.String)">
+ <summary>
+ This function checks if the employee exist.
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>1 if exist and 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.msgSend(System.String,System.String,System.String,System.String[])">
+ <summary>
+ This function sends an email using smtp server
+ </summary>
+ <param name="tomail">Receiver email address</param>
+ <param name="body">Email body</param>
+ <param name="subject">Email Subject</param>
+ <param name="ccmail">Email CC</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.ConvertToDataTable``1(System.Collections.Generic.IList{``0})">
+ <summary>
+ This function converts a list into datatable
+ </summary>
+ <typeparam name="T"></typeparam>
+ <param name="list"></param>
+ <returns></returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.checkAD(System.String,System.String)">
+ <summary>
+ This function checks if the ad acount is valid
+ </summary>
+ <param name="username">ad username</param>
+ <param name="password">ad password</param>
+ <returns>SID and true if exist and false if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.GetGoals(System.String)">
+ <summary>
+ This function gets the list of goals of a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>List of goals of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.GetGoalsPMRClosed(System.String,System.String)">
+ <summary>
+ This function gets the list of goals of a particular employee 
+ when pmr review is close
+ </summary>
+ <param name="EvalYear">Evaluation year</param>
+ <param name="empId">Employee ID</param>
+ <returns>List of goals of a particular employee </returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.GetIDPPMRClosed(System.String,System.String)">
+ <summary>
+ This function gets the list of IDP of a particular employee
+ when pmr review is close
+ </summary>
+ <param name="EvalYear">Evaluation year</param>
+ <param name="empId">Employee ID</param>
+ <returns>list of IDP of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.GetEmpCoreValuesPMRClosed(System.String,System.String)">
+ <summary>
+ This function gets the list of core values of a particular employee
+ when pmr review is close
+ </summary>
+ <param name="EvalYear">Evaluation Year</param>
+ <param name="empId">Employee ID</param>
+ <returns>List of core values of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.GetEmpLeadershipPMRClosed(System.String,System.String)">
+ <summary>
+ This function gets the list of leadership values of a particular employee
+ when pmr review is close
+ </summary>
+ <param name="EvalYear">Evaluation year</param>
+ <param name="empId">Employee ID</param>
+ <returns>List of leadership values of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.GetEmployeeReport(System.String)">
+ <summary>
+ This function is for "Employees" Report
+ Used by the HR 
+ </summary>
+ <param name="evalYear">Evaluation year</param>
+ <returns>"Employees" Report</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.GetGoalDetailsReport(System.String)">
+ <summary>
+ This function is for "Goal Details" Report
+ Used by the HR
+ </summary>
+ <param name="evalYear">Evaluation Year</param>
+ <returns>"Goal Details" Report</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.GetMidYearSummaryReport(System.String)">
+ <summary>
+ This function is for "Mid Year Summary" Report
+ Used by the HR
+ Also applicable with closing year IDP
+ </summary>
+ <param name="evalYear">Evaluation Year</param>
+ <returns>"Mid Year Summary" Report</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.GetPMRCompletionRateReport(System.String)">
+ <summary>
+ This function is for "Completion Rate" Report
+ </summary>
+ <param name="evalYear">Evaluation Year</param>
+ <returns>"Completion Rate" Report</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.GetComments(System.String,System.String)">
+ <summary>
+ This function gets the pmr comments of an employee's PMR
+ </summary>
+ <param name="empId">Employee ID</param>
+ <param name="evalYear">Evaluation Year</param>
+ <returns>pmr comments of an employee's PMR</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.GetIDP(System.String)">
+ <summary>
+ This function gets the list of IDP of a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>List of IDP of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.GetCoreValues">
+ <summary>
+ This function gets the list of core values to initialize the 
+ core values of an employee if he/she haven't saved any
+ </summary>
+ <returns>List of core values</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.GetEmpCoreValues(System.String)">
+ <summary>
+ This function gets the list of core values of a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>List of core values of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.GetEmpLeadership(System.String)">
+ <summary>
+ This function gets the list of leadership of a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>List of leadership values of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.GetLeadership">
+ <summary>
+ This function gets the list of leadership values to initialize the 
+ leadership values of an employee if he/she haven't saved any
+ </summary>
+ <returns>List of leadership values</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.GetSubordinates(System.String)">
+ <summary>
+ This function gets the list of subordinates of an approver
+ This function is not used but can be used for 
+ further enhancement
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>List of subordinates of an approver</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.WriteJSON(System.String)">
+ <summary>
+ This function saves a competency
+ </summary>
+ <param name="empId">Employee ID</param>
+ <param name="lineNumber">Line number</param>
+ <param name="jobLevel">Job level</param>
+ <param name="goalType">Goal type</param>
+ <param name="competencyName">Competency name</param>
+ <param name="competencyDesc">Comptency description</param>
+ <param name="actualCriticalIncident">Actual critical incident</param>
+ <param name="selfReview">Self review</param>
+ <param name="finalScore">Final score</param>
+ <returns>1 if successful 0 if not</returns>
+ 
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.DeleteGoalIdp(System.String,System.String)">
+ <summary>
+ This functions deletes a goal/idp
+ </summary>
+ <param name="empId">Employee ID</param>
+ <param name="lineNumber">Line Number</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.SaveGoals(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Decimal,System.Decimal,System.Decimal)">
+ <summary>
+ This function saves a goal for Year - end
+ </summary>
+ <param name="empID">Employee ID</param>
+ <param name="lineNumber">Line number</param>
+ <param name="jobLevel">Job level</param>
+ <param name="goalType">Goal type</param>
+ <param name="goalDesc">Goal description</param>
+ <param name="goalMeasure">Goal measure</param>
+ <param name="goalResult">Goal result</param>
+ <param name="compDate">Completion Date</param>
+ <param name="goalWeight">Goal weight</param>
+ <param name="selfRate">Self rate</param>
+ <param name="mgrRate">Manager rate</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.SaveGoalsMY(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Decimal,System.String,System.String)">
+ <summary>
+ This function saves a goal for Mid - year
+ </summary>
+ <param name="empID">Employee ID</param>
+ <param name="lineNumber">Line number</param>
+ <param name="jobLevel">Job level</param>
+ <param name="goalType">Goal type</param>
+ <param name="goalDesc">Goal Description</param>
+ <param name="goalMeasure">Goal measure</param>
+ <param name="goalResult">Goal Result</param>
+ <param name="compDate">Completion Date</param>
+ <param name="goalWeight">Goal Weight</param>
+ <param name="goalStatus">Goal Status</param>
+ <param name="goalRemarks">Goal Remarks</param>
+ <param name="lastUpdate">Last updated by</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.SaveGoalsNY(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function saves a goal for new year
+ </summary>
+ <param name="empID">Employee ID</param>
+ <param name="lineNumber">Line number</param>
+ <param name="jobLevel">Job level</param>
+ <param name="goalType">Goal type</param>
+ <param name="goalDesc">Goal description</param>
+ <param name="goalMeasure">Goal measure</param>
+ <param name="compDate">Completion </param>
+ <param name="goalWeight">Goal weight</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.SaveIDPMY(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function saves idp for mid-year
+ </summary>
+ <param name="empID">Employee ID</param>
+ <param name="lineNumber">Line number</param>
+ <param name="jobLevel">Job level</param>
+ <param name="goalDesc">Goal description</param>
+ <param name="goalMeasure">Goal measure</param>
+ <param name="goalResult">Goal result</param>
+ <param name="compDate">Completion date</param>
+ <param name="goalStatus">Goal status</param>
+ <param name="goalRemarks">Goal remarks</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.SaveIDPNY(System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function saves idp for new year
+ </summary>
+ <param name="empID">Employee ID</param>
+ <param name="lineNumber">Line number</param>
+ <param name="jobLevel">Job level</param>
+ <param name="goalDesc">Goal description</param>
+ <param name="goalMeasure">Goal measure</param>
+ <param name="goalResult">Goal result</param>
+ <param name="compDate">Completion date</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.UpdateHeaderScores(System.String,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.String,System.String,System.String)">
+ <summary>
+ This funtion updates header scores, pmr comments, pmr rates and goal 
+ </summary>
+ <param name="empId">Employee ID</param>
+ <param name="sec1Rate">Section 1 rate</param>
+ <param name="sec1CorpWeight">Corporate total goal weight</param>
+ <param name="sec1DeptWeight">Division/Department total goal weight</param>
+ <param name="sec1IndWeight">Individual total goal weight</param>
+ <param name="sec2Rate">Section 2 rate</param>
+ <param name="sec3Rate">Section 3 rate</param>
+ <param name="pmrRate">PMR rate</param>
+ <param name="pmrRateText">PMR rate in text equivalent</param>
+ <param name="PMRCommentsEMP">PMR Comments by employee</param>
+ <param name="PMRCommentsMGR">PMR Comments by </param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.SaveLoginTime(System.String)">
+ <summary>
+ This function logs login time
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.SaveLogoutTime(System.String)">
+ <summary>
+ This function logs logout time
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetEvalYear">
+ <summary>
+ This function gets the current evaluation year that is opened some queries use a modified query that does not need this
+ </summary>
+ <returns>Evaluation year</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetPMRSeason">
+ <summary>
+ This function gets the records of PMR review period
+ </summary>
+ <returns>Records of PMR Evaluatio</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetReviewDates(System.String,System.String)">
+ <summary>
+ This function gets the review dats of a particular PMR review period
+ </summary>
+ <param name="evalYear">Evaluation year</param>
+ <param name="appYear">AppYear</param>
+ <returns>Review dates</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetEmployeesAccess">
+ <summary>
+ This function gets record of employees with their access
+ and other information for use of the admin
+ </summary>
+ <returns>record of employees with their access
+ and other information for use of the admin</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetReviewInfo">
+ <summary>
+ This function gets the review information a particular PMR review period
+ or recently closed review period
+ </summary>
+ <returns>Review information</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetLineManagers">
+ <summary>
+ This function gets the list of line managers
+ </summary>
+ <returns>List of line managers</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetDivisions">
+ <summary>
+ This function gets the list of divisions
+ </summary>
+ <returns>List of divisions</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetLineManagers(System.String)">
+ <summary>
+ This functions gets the line managers of a particular employee
+ </summary>
+ <param name="empId"></param>
+ <returns>Line managers of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetAllCompetencies">
+ <summary>
+ This functions gets the list of competencies
+ </summary>
+ <returns>List of competencies</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetAllUserGroup">
+ <summary>
+ This function gets the list of user groups
+ </summary>
+ <returns>List of user groups</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetAllModules">
+ <summary>
+ This function gets the list of modules
+ </summary>
+ <returns>List of modules</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetEmployeeNoInfo">
+ <summary>
+ This function gets the list of employees that are not added by the HR yet.
+ </summary>
+ <returns>List of employees that are not added by the HR yet.</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetActivityLogs(System.String,System.String)">
+ <summary>
+ This function gets the activity logs from the specified date
+ </summary>
+ <param name="fromDate">From date</param>
+ <param name="toDate">To date</param>
+ <returns>Activity logs from the specified date</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.ClearUserGroupModules(System.String)">
+ <summary>
+ This function clears modules from a user group
+ </summary>
+ <param name="userGroupId">Id of the user group</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.DeleteCompetency(System.String)">
+ <summary>
+ This function deletes a competency
+ </summary>
+ <param name="competencyId">id of the comptency</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.DeleteModule(System.String)">
+ <summary>
+ This function deletes a module
+ </summary>
+ <param name="moduleId">Id of the module</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetActiveModules(System.String)">
+ <summary>
+ This function gets the list of modules of a particular user group
+ </summary>
+ <param name="userGroupId"></param>
+ <returns>List of modules of a particular user group</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetReviewUrl(System.String)">
+ <summary>
+ This function gets the review url for the review period
+ Attached for the email as link for the reviewer.
+ </summary>
+ <param name="appYear">review period</param>
+ <returns>Returns the URL</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetHRAddress">
+ <summary>
+ This function gets the email address of the HR assigned the PMR
+ </summary>
+ <returns>Email address of the HR assigned the PMR</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetPMRMonitoringAddress">
+ <summary>
+ This function gets the monitoring email of PMR
+ </summary>
+ <returns>Monitoring email of PMR</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.getAd(System.String)">
+ <summary>
+ This function gets the AD of a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>AD of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.CheckEditFlagPerEmp(System.String)">
+ <summary>
+ This function gets if the editflag is 1 or 0
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>gets if the editflag is 1 or 0</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.CheckIsDefaultPassword(System.String)">
+ <summary>
+ This function checks if the non-ad user is using the default password.
+ This function is deprecated non-ad users use an excel alternative.
+ Please do not use. Labyu
+ </summary>
+ <param name="empId"></param>
+ <returns></returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.CheckPMRHeaderStatus(System.String)">
+ <summary>
+ This function checks the PMR status of a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>PMR status of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.CheckPMSStatus">
+ <summary>
+ This function gets the evaluation year and appyear that is opened
+ </summary>
+ <returns>evaluation year and appyear that is opened</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.CheckIsPMRRecentlyClosed">
+ <summary>
+ This function gets the evaluation year and appyear that is recently closed
+ </summary>
+ <returns>evaluation year and appyear that is recently closed</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetEmployees">
+ <summary>
+ This function gets the employee list
+ </summary>
+ <returns>Employee list</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetModules">
+ <summary>
+ This function gets all the modules
+ </summary>
+ <returns>All the modules</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetApprovalDates(System.String)">
+ <summary>
+ This function gets the approval dates for a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>the approval dates for a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.SavePerModule(System.String,System.String)">
+ <summary>
+ This function links a module to sa user group
+ </summary>
+ <param name="userGroupId">User group ID</param>
+ <param name="moduleId">Module ID</param>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.ResetApprovalDates(System.String)">
+ <summary>
+ This function resets approval dates
+ when the pmr is returned to ratee
+ </summary>
+ <param name="empId">Employee ID</param>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.UpdatePMRSentDate(System.String)">
+ <summary>
+ This function updates the pmr sent date
+ </summary>
+ <param name="empId">Employee ID</param>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.UpdateApprovalDateLine1(System.String)">
+ <summary>
+ This function updates the approval date of line 1 to a particular ratee
+ </summary>
+ <param name="empId">Employee ID</param>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.UpdateApprovalDateLine2(System.String)">
+ <summary>
+ This function updates the approval date of line 2 to a particular ratee
+ </summary>
+ <param name="empId"></param>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.CheckAccount(System.String)">
+ <summary>
+ This functions checks if the account exist
+ then returns the information of that particular employee
+ </summary>
+ <param name="adAccount">AD Account</param>
+ <returns>Information of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetPublicModules">
+ <summary>
+ This function gets all the public modules
+ </summary>
+ <returns>Public modules</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.GetPrivateModules(System.String)">
+ <summary>
+ This function gets all the private modules linked to a particular employee
+ </summary>
+ <param name="SID">SID</param>
+ <returns>private modules linked to a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.CompetencyActDeact(System.String,System.String)">
+ <summary>
+ This function activates or deactivates a competency
+ This function is deprecated
+ </summary>
+ <param name="competencyId">Competency ID</param>
+ <param name="competencyStatus">Status 1 or 0</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.OpenPMR(System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function opens an review period
+ </summary>
+ <param name="evalYear">Evaluation Year</param>
+ <param name="appYear">AppYear</param>
+ <param name="reviewDateFrom">Review Date From</param>
+ <param name="reviewDateTo">Review Date To</param>
+ <param name="dueDate">Due Date</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.ClosePMR">
+ <summary>
+ This function closes a review period
+ </summary>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.UpdateHREmail(System.String,System.String)">
+ <summary>
+ This function updates HR Emails
+ </summary>
+ <param name="hr1email">HR Email for DIRECTOR(Miss Julie)</param>
+ <param name="hr2email">HR Email for Supervisor(Ma'am Angel)</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.UpdateEditFlagPerEmp(System.String,System.String)">
+ <summary>
+ This function updates the edit flag of a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <param name="isEditable">1 if to active 0 if not</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.UpdateEditFlagPerDivision(System.String,System.String)">
+ <summary>
+ This function updates the edit flag of a particular division
+ </summary>
+ <param name="division">Division</param>
+ <param name="isEditable">1 if to active 0 if not</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.ChangePasswordNoAD(System.String,System.String,System.String)">
+ <summary>
+ This function changes the password for non-ad users
+ This function is deprecated non-ad users use an excel alternative.
+ </summary>
+ <param name="sid">SID</param>
+ <param name="oldPassword">Old password</param>
+ <param name="newPassword">New password</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.AddTrail(System.String,System.String,System.String,System.String)">
+ <summary>
+ This function logs a certain action to activity logs
+ </summary>
+ <param name="username">Username</param>
+ <param name="action">Action</param>
+ <param name="empId">Employee ID</param>
+ <param name="loginName">Login name</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.InitEmpGoal(System.String,System.String)">
+ <summary>
+ This function initializes employee goals for newly added employees 1 IDP and 1 Goal
+ </summary>
+ <param name="empId">Employee ID</param>
+ <param name="evalYear">Evaluation Year</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.InitNewYearHeader(System.String)">
+ <summary>
+ This function initializes headers for employees of the previous year 
+ to a new evaluation year
+ </summary>
+ <param name="evalYear">Evaluation Year</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.DeleteEmployee(System.String)">
+ <summary>
+ This function deletes the record of a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.IfCompetencyExist(System.String)">
+ <summary>
+ This function checks if the user has competencies already saved for year-end review
+ if not other function initializes the default competencies
+ </summary>
+ <param name="empId"></param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.UpdateEmployeeAccess(System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function updates the access of a particular employee
+ </summary>
+ <param name="SID">SID</param>
+ <param name="userName">Username</param>
+ <param name="firstName">First name</param>
+ <param name="lastName">Last name</param>
+ <param name="userGroup">User group</param>
+ <param name="empId">Employee ID</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.SaveToGoalsAccount(System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function saves a user with AD to users table
+ Disregard the GoalsAccount this is the previous name of the table :D
+ </summary>
+ <param name="SID">SID</param>
+ <param name="username">Username</param>
+ <param name="firstName">First name</param>
+ <param name="lastName">Last name</param>
+ <param name="userGroup">User group</param>
+ <param name="createdBy">Created by</param>
+ <param name="empId">Employee ID</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.SaveToGoalsAccountNoAD(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function saves a user with AD to users table
+ Disregard the GoalsAccount this is the previous name of the table :D
+ This function is deprecated non-ad users use an excel alternative.
+ </summary>
+ <param name="sid">SID</param>
+ <param name="username">Username</param>
+ <param name="empId">Employee ID</param>
+ <param name="firstName">First name</param>
+ <param name="lastName">Last name</param>
+ <param name="userGroup">User group</param>
+ <param name="password">Password</param>
+ <param name="createdBy">Created By</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.UpdateEmployeeDetails(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function updates the records of a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <param name="lastName">Last name</param>
+ <param name="firstName">First name</param>
+ <param name="hireDate">Hire date</param>
+ <param name="jobLevel">Job level</param>
+ <param name="position">Position</param>
+ <param name="department">Department</param>
+ <param name="division">Division</param>
+ <param name="selfEmail">Self-email</param>
+ <param name="adAccount">AD username</param>
+ <param name="idLineManager1">ID of 1st line manager</param>
+ <param name="idLineManager2">ID of 2nd line manager</param>
+ <param name="nameLineManager1">Name of 1st line manager</param>
+ <param name="nameLineManager2">Name of 2nd line manager</param>
+ <param name="emailLineManager1">Email of 1st line manager</param>
+ <param name="emailLineManager2">Email of 2nd line manager</param>
+ <param name="username">Username</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.AddCompetency(System.String,System.String,System.String)">
+ <summary>
+ This function adds a competency
+ </summary>
+ <param name="competencyType">Competency type</param>
+ <param name="competencyName">Competency name</param>
+ <param name="competencyDesc">Description of the competency</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.SaveModule(System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function saves a module
+ </summary>
+ <param name="username">Username</param>
+ <param name="moduleId">Module ID</param>
+ <param name="filePath">FilePath</param>
+ <param name="moduleName">Module name</param>
+ <param name="moduleDescription">Module description</param>
+ <param name="isPublic">1 if public 0 if not</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.SaveUserGroup(System.String,System.String,System.String)">
+ <summary>
+ This function saves a user group
+ </summary>
+ <param name="userGroupId">User group ID</param>
+ <param name="userGroup">User group name</param>
+ <param name="userGroupDescription">User group description</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.DeleteUserType(System.String)">
+ <summary>
+ This function deletes a user group
+ </summary>
+ <param name="userTypeId">User group ID</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.DeleteUser(System.String)">
+ <summary>
+ This functions delete a user
+ </summary>
+ <param name="sid">SID</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.ResetPassword(System.String)">
+ <summary>
+ This function resets the password of a non-ad user
+ This function is deprecated non-ad users use an excel alternative.
+ </summary>
+ <param name="sid">SID</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.UpdateCompetency(System.String,System.String,System.String,System.String)">
+ <summary>
+ This function updates competency details
+ </summary>
+ <param name="competencyId">Competency ID</param>
+ <param name="competencyType">Competency Type</param>
+ <param name="competencyName">Competency Name</param>
+ <param name="competencyDesc">Competency Description</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.AddEmployee(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function adds an employee record to a particular user
+ </summary>
+ <param name="SID">SID</param>
+ <param name="evalYear">Evaluation year</param>
+ <param name="empId">Employee ID</param>
+ <param name="lastName">Last name</param>
+ <param name="firstName">First name</param>
+ <param name="hireDate">Hire date</param>
+ <param name="jobLevel">Job level</param>
+ <param name="position">Position</param>
+ <param name="department">Department</param>
+ <param name="division">Division</param>
+ <param name="selfEmail">Self-email</param>
+ <param name="adAccount">AD account</param>
+ <param name="idLineManager1">ID of 1st line manager</param>
+ <param name="idLineManager2">ID of 2nd line manager</param>
+ <param name="nameLineManager1">Name of 1st line manager</param>
+ <param name="nameLineManager2">Name of 2nd line manager</param>
+ <param name="emailLineManager1">Email of 1st line manager</param>
+ <param name="emailLineManager2">Email of 2nd line manager</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.CheckEmployee(System.String)">
+ <summary>
+ This function checks if the employee exist.
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>1 if exist and 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.UpdatePMRStatus(System.String,System.String,System.String)">
+ <summary>
+ This function updates PMR Status
+ </summary>
+ <param name="empId">Employee ID</param>
+ <param name="pmsStatus">PMR Status</param>
+ <param name="lastUpdate">Username</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.CheckCredentialsNoAD(System.String,System.String)">
+ <summary>
+ This functions checks the credentials of non-ad users
+ This function is deprecated non-ad users use an excel alternative.
+ </summary>
+ <param name="username">Username</param>
+ <param name="password">Password</param>
+ <returns>1 if successful if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.GetEvalYear">
+ <summary>
+ This function gets the current evaluation year that is opened some queries use a modified query that does not need this
+ </summary>
+ <returns>Evaluation year</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.GetGoals(System.String)">
+ <summary>
+ This function gets the list of goals of a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>List of goals of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.GetGoalsPMRClosed(System.String,System.String)">
+ <summary>
+ This function gets the list of goals of a particular employee 
+ when pmr review is close
+ </summary>
+ <param name="EvalYear">Evaluation year</param>
+ <param name="empId">Employee ID</param>
+ <returns>List of goals of a particular employee </returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.GetIDP(System.String)">
+ <summary>
+ This function gets the list of IDP of a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>List of IDP of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.GetIDPPMRClosed(System.String,System.String)">
+ <summary>
+ This function gets the list of IDP of a particular employee
+ when pmr review is close
+ </summary>
+ <param name="EvalYear">Evaluation year</param>
+ <param name="empId">Employee ID</param>
+ <returns>list of IDP of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.GetEmpCoreValuesPMRClosed(System.String,System.String)">
+ <summary>
+ This function gets the list of core values of a particular employee
+ when pmr review is close
+ </summary>
+ <param name="EvalYear">Evaluation Year</param>
+ <param name="empId">Employee ID</param>
+ <returns>List of core values of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.GetEmpLeadershipPMRClosed(System.String,System.String)">
+ <summary>
+ This function gets the list of leadership values of a particular employee
+ when pmr review is close
+ </summary>
+ <param name="EvalYear">Evaluation year</param>
+ <param name="empId">Employee ID</param>
+ <returns>List of leadership values of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.GetEmpCoreValues(System.String)">
+ <summary>
+ This function gets the list of core values of a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>List of core values of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.GetEmpLeadership(System.String)">
+ <summary>
+ This function gets the list of leadership of a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>List of leadership values of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.GetSubordinates(System.String)">
+ <summary>
+ This function gets the list of subordinates of an approver
+ This function is not used but can be used for 
+ further enhancement
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>List of subordinates of an approver</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.GetComments(System.String,System.String)">
+ <summary>
+ This function gets the pmr comments of an employee's PMR
+ </summary>
+ <param name="empId">Employee ID</param>
+ <param name="evalYear">Evaluation Year</param>
+ <returns>pmr comments of an employee's PMR</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.GetCoreValues">
+ <summary>
+ This function gets the list of core values to initialize the 
+ core values of an employee if he/she haven't saved any
+ </summary>
+ <returns>List of core values</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.GetEmployeeReport(System.String)">
+ <summary>
+ This function is for "Employees" Report
+ Used by the HR 
+ </summary>
+ <param name="evalYear">Evaluation year</param>
+ <returns>"Employees" Report</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.GetGoalDetailsReport(System.String)">
+ <summary>
+ This function is for "Goal Details" Report
+ Used by the HR
+ </summary>
+ <param name="evalYear">Evaluation Year</param>
+ <returns>"Goal Details" Report</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.GetMidYearSummaryReport(System.String)">
+ <summary>
+ This function is for "Mid Year Summary" Report
+ Used by the HR
+ Also applicable with closing year IDP
+ </summary>
+ <param name="evalYear">Evaluation Year</param>
+ <returns>"Mid Year Summary" Report</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.GetPMRCompletionRateReport(System.String)">
+ <summary>
+ This function is for "Completion Rate" Report
+ </summary>
+ <param name="evalYear">Evaluation Year</param>
+ <returns>"Completion Rate" Report</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.GetLeadership">
+ <summary>
+ This function gets the list of leadership values to initialize the 
+ leadership values of an employee if he/she haven't saved any
+ </summary>
+ <returns>List of leadership values</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.CheckPMRHeaderStatus(System.String)">
+ <summary>
+ This functions gets the PMR Status of a particular employee
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>PMR Status of a particular employee</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.DeleteGoalIdp(System.String,System.String)">
+ <summary>
+ This functions deletes a goal/idp
+ </summary>
+ <param name="empId">Employee ID</param>
+ <param name="lineNumber">Line Number</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.SaveGoals(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Decimal,System.Decimal,System.Decimal,System.String)">
+ <summary>
+ This function saves a goal for Year - end
+ </summary>
+ <param name="empID">Employee ID</param>
+ <param name="lineNumber">Line number</param>
+ <param name="jobLevel">Job level</param>
+ <param name="goalType">Goal type</param>
+ <param name="goalDesc">Goal description</param>
+ <param name="goalMeasure">Goal measure</param>
+ <param name="goalResult">Goal result</param>
+ <param name="compDate">Completion Date</param>
+ <param name="goalWeight">Goal weight</param>
+ <param name="selfRate">Self rate</param>
+ <param name="mgrRate">Manager rate</param>
+ <param name="lastUpdate">Last updated by</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.SaveGoalsMY(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Decimal,System.String,System.String,System.String)">
+ <summary>
+ This function saves a goal for Mid - year
+ </summary>
+ <param name="empID">Employee ID</param>
+ <param name="lineNumber">Line number</param>
+ <param name="jobLevel">Job level</param>
+ <param name="goalType">Goal type</param>
+ <param name="goalDesc">Goal Description</param>
+ <param name="goalMeasure">Goal measure</param>
+ <param name="goalResult">Goal Result</param>
+ <param name="compDate">Completion Date</param>
+ <param name="goalWeight">Goal Weight</param>
+ <param name="goalStatus">Goal Status</param>
+ <param name="goalRemarks">Goal Remarks</param>
+ <param name="lastUpdate">Last updated by</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.SaveGoalsNY(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function saves a goal for new year
+ </summary>
+ <param name="empID">Employee ID</param>
+ <param name="lineNumber">Line number</param>
+ <param name="jobLevel">Job level</param>
+ <param name="goalType">Goal type</param>
+ <param name="goalDesc">Goal description</param>
+ <param name="goalMeasure">Goal measure</param>
+ <param name="compDate">Completion </param>
+ <param name="goalWeight">Goal weight</param>
+ <param name="lastUpdate">Last updated by</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.SaveCompetencies(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Decimal,System.Decimal,System.String)">
+ <summary>
+ This function saves a competency
+ </summary>
+ <param name="empId">Employee ID</param>
+ <param name="lineNumber">Line number</param>
+ <param name="jobLevel">Job level</param>
+ <param name="goalType">Goal type</param>
+ <param name="competencyName">Competency name</param>
+ <param name="competencyDesc">Comptency description</param>
+ <param name="actualCriticalIncident">Actual critical incident</param>
+ <param name="selfReview">Self review</param>
+ <param name="finalScore">Final score</param>
+ <param name="lastUpdate">Last update by</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.SaveIDPMY(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function saves idp for mid-year
+ </summary>
+ <param name="empID">Employee ID</param>
+ <param name="lineNumber">Line number</param>
+ <param name="jobLevel">Job level</param>
+ <param name="goalDesc">Goal description</param>
+ <param name="goalMeasure">Goal measure</param>
+ <param name="goalResult">Goal result</param>
+ <param name="compDate">Completion date</param>
+ <param name="goalStatus">Goal status</param>
+ <param name="goalRemarks">Goal remarks</param>
+ <param name="lastUpdate">Last updated by</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.SaveIDPNY(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ This function saves idp for new year
+ </summary>
+ <param name="empID">Employee ID</param>
+ <param name="lineNumber">Line number</param>
+ <param name="jobLevel">Job level</param>
+ <param name="goalDesc">Goal description</param>
+ <param name="goalMeasure">Goal measure</param>
+ <param name="goalResult">Goal result</param>
+ <param name="compDate">Completion date</param>
+ <param name="lastUpdate">Last updated by</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.UpdateHeaderScores(System.String,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.String,System.String,System.String,System.String)">
+ <summary>
+ This funtion updates header scores, pmr comments, pmr rates and goal 
+ </summary>
+ <param name="empId">Employee ID</param>
+ <param name="sec1Rate">Section 1 rate</param>
+ <param name="sec1CorpWeight">Corporate total goal weight</param>
+ <param name="sec1DeptWeight">Division/Department total goal weight</param>
+ <param name="sec1IndWeight">Individual total goal weight</param>
+ <param name="sec2Rate">Section 2 rate</param>
+ <param name="sec3Rate">Section 3 rate</param>
+ <param name="pmrRate">PMR rate</param>
+ <param name="pmrRateText">PMR rate in text equivalent</param>
+ <param name="PMRCommentsEMP">PMR Comments by employee</param>
+ <param name="PMRCommentsMGR">PMR Comments by </param>
+ <param name="lastUpdate">Last updated by</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.SaveLoginTime(System.String)">
+ <summary>
+ This function logs login time
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.SaveLogoutTime(System.String)">
+ <summary>
+ This function logs logout time
+ </summary>
+ <param name="empId">Employee ID</param>
+ <returns>1 if successful 0 if not</returns>
+</member>
+</members>
+</doc>
