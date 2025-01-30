@@ -8,7 +8,7 @@
         $('#txtSearchEvalYear').append('<option value="' + i + '">' + i + '</option> ');
     }
 
-    if (CLDecrypt(localStorage.getItem('pms_userType')).toUpperCase() == 'HR' || CLDecrypt(localStorage.getItem('pms_userType')).toUpperCase() == 'HR2') {
+    if (localStorage.getItem('pms_userType') !== null && (CLDecrypt(localStorage.getItem('pms_userType')).toUpperCase() == 'HR' || CLDecrypt(localStorage.getItem('pms_userType')).toUpperCase() == 'HR2')) {
         $("#txtempidrec").css("display", "block");
         $("#txtempidrec").val(CLDecrypt(localStorage.getItem("pms_empId")));
         $("#btnBrowse").css("display", "block");
