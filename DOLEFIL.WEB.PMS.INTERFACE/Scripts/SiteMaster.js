@@ -1,4 +1,18 @@
 ﻿$(document).ready(function () {
+    var currentTime = new Date();
+    var h = currentTime.getHours();
+    var m = currentTime.getMinutes();
+    var s = currentTime.getSeconds();
+
+    if (h == localStorage.getItem("hrs") && m == localStorage.getItem("min") && localStorage.getItem("sec") == s) {
+        $("status").innerHTML = "Time is up!";
+        $('#btnLogout').click();
+        setInterval(function () {
+            $('.swal2-confirm').click();
+            localStorage.clear();
+        }, 1000);
+    } 
+
     $currentSitePage = window.location.pathname.toUpperCase();
     EditAccess();
 

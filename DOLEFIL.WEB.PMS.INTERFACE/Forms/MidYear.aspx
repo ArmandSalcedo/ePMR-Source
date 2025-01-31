@@ -762,5 +762,5 @@
     </div>
     <!-- Loading modal -->
 
-    <script src="/../Scripts/MidYear.js"></script>
+    <script src="/../Scripts/MidYear.js?v=<%=ConfigurationManager.AppSettings("VersionNumber")%>"></script>
 </asp:Content>

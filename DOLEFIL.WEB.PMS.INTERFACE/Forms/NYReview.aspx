@@ -759,5 +759,5 @@
     </div>
 
     <!-- My Script -->
-    <script src="/../Scripts/NYreview.js"></script>
+    <script src="/../Scripts/NYreview.js?v=<%=ConfigurationManager.AppSettings("VersionNumber")%>"></script>
 </asp:Content>

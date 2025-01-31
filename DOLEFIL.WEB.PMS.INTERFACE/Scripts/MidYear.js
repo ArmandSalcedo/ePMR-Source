@@ -62,6 +62,37 @@ $(document).ready(function () {
 | Reference: https://jquery.com/   or http://api.jquery.com/on/                    |
 ------------------------------------------------------------------------------------
 */
+
+function Timer(duration, display) {
+    var timer = duration, hours, minutes, seconds;
+    setInterval(function () {
+        hours = parseInt((timer / 3600) % 24, 10);
+        minutes = parseInt((timer / 60) % 60, 10);
+        seconds = parseInt(timer % 60, 10);
+
+        hours = hours < 10 ? "0" + hours : hours;
+        minutes = minutes < 10 ? "0" + minutes : minutes;
+        seconds = seconds < 10 ? "0" + seconds : seconds;
+
+        display.text(hours + ":" + minutes + ":" + seconds);
+        if (hours != '00' && minutes != '00' && seconds != '00') {
+            rememberMe(hours, minutes, seconds);
+        }
+
+        --timer;
+    }, 1000);
+}
+
+function rememberMe(hours, min, sec) {
+    //this function stores the time as a local storage incase the page refresh
+    if (typeof (Storage) !== "undefined") {
+        localStorage.setItem("hrs", hours);
+        localStorage.setItem("min", min);
+        localStorage.setItem("sec", sec);
+    } else {
+        $("status").innerHTML = "Ooh my, your browser doesn't support web storage";
+    }
+}
 function InitMidYear() {
 
     if(CLDecrypt(localStorage.getItem("pms_isPMRClosed")) == '1'){
@@ -511,6 +542,10 @@ function InitHeader(username) {
                 $('#txtIdLineManager1').val(myData.data[0]["IDLineManager"]);
                 $('#txtIdLineManager2').val(myData.data[0]["IDLineManager2"]);
                 InitTblSection1Validation();
+
+                var empId = $('#txtEmpId').val();
+
+                CheckLogoutStatusByEmployee(empId);
 
                 $pmsStatus = myData.data[0]["Status"].toUpperCase();
 
@@ -2789,4 +2824,27 @@ function GetSignatureNames(){
     $('#txtEmployeeNameSentDate').text('Employee: ' + fullName);
     $('#txtApproverNameApproveDate').text('Line Manager: ' + $('#txtNameLineManager1').val());
     $('#txtApprover2NameApproveDate').text('2nd Level/Line Manager: ' + $('#txtNameLineManager2').val());
+}
+
+function CheckLogoutStatusByEmployee(EmpId) {
+    $.ajax({
+        type: "POST",
+        async: false,
+        url: "/../Service/Portal.asmx/CheckLogoutStatusByEmployee",
+        data: JSON.stringify({ EmpId: EmpId }),
+        contentType: "application/json; charset=utf-8",
+        dataType: "json",
+        success: function (data) {
+            console.log("mao ni", data.d);
+            if (data.d == '"1"') {
+                $('#btnLogout').click();
+                setInterval(function () {
+                    $('.swal2-confirm').click();
+                }, 1000);
+            }
+        },
+        error: function (request, status, error) {
+            alert(request.responseText);
+        }
+    });
 }

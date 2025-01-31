@@ -639,4 +639,33 @@ Public Module UserModule
         Return status
     End Function
 
+    Public Function LogoutAllEmployees() As String
+
+        Dim status As String
+        Try
+            'Dim lastUpdate = AdminModule.GetWindowsUsername()
+
+            status = UserAccess.LogoutAllEmployees()
+        Catch ex As Exception
+            Return ex.Message
+        End Try
+
+        Return status
+    End Function
+
+    Public Function CheckLogoutStatusByEmployee(ByVal EmpId As String) As String
+
+        Dim status As String
+        Try
+            'Dim lastUpdate = AdminModule.GetWindowsUsername()
+
+            status = UserAccess.CheckLogoutStatusByEmployee(EmpId)
+        Catch ex As Exception
+            Return ex.Message
+        End Try
+
+        Return status
+    End Function
+
+
 End Module

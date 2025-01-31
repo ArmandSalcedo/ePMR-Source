@@ -792,5 +792,5 @@
     </div>
     <!-- Loading modal -->
 
-    <script src="/../Scripts/MYreview.min.js"></script>
+    <script src="/../Scripts/MYreview.min.js?v=<%=ConfigurationManager.AppSettings("VersionNumber")%>"></script>
 </asp:Content>

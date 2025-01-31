@@ -66,6 +66,15 @@ function initIndex() {
             $('#txtPassword').focus();
         }
         else {
+            var currentTime = new Date();
+            var h = currentTime.getHours();
+            var m = currentTime.getMinutes();
+            var s = currentTime.getSeconds();
+
+            localStorage.clear();
+            localStorage.setItem("hrs", h);
+            localStorage.setItem("min", m);
+            localStorage.setItem("sec", s);
             CheckCredentials($username, $password)
         }
     });

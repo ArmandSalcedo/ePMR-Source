@@ -740,4 +740,35 @@ Module UserAccess
         End Using
     End Function
 
+    Public Function LogoutAllEmployees() As String
+
+        Using cnn As New SqlConnection(Server.ServerConnection)
+            cnn.Open()
+
+            Dim cmd As New SqlCommand("sp_LogoutAllEmployees", cnn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.ExecuteNonQuery()
+
+            Return "1"
+            cnn.Close()
+        End Using
+    End Function
+
+    Public Function CheckLogoutStatusByEmployee(ByVal EmpId As String) As String
+
+        Using cnn As New SqlConnection(Server.ServerConnection)
+            cnn.Open()
+
+            Dim cmd As New SqlCommand("sp_CheckLogoutStatusByEmployee", cnn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@I_EMP_ID", EmpId)
+            cmd.Parameters.Add("@I_STATUS", SqlDbType.VarChar, 2)
+            cmd.Parameters("@I_STATUS").Direction = ParameterDirection.Output
+            cmd.ExecuteNonQuery()
+
+            Return cmd.Parameters("@I_STATUS").Value.ToString()
+            cnn.Close()
+        End Using
+    End Function
+
 End Module

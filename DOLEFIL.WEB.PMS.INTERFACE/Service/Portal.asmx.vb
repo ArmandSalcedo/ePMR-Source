@@ -1827,4 +1827,22 @@ Public Class User
         Return resp
     End Function
 
+    <WebMethod()>
+    Public Function LogoutAllEmployees() As String
+        Dim resp As String
+        resp = UserModule.LogoutAllEmployees()
+
+        resp = JsonConvert.SerializeObject(resp)
+        Return resp
+    End Function
+
+    <WebMethod()>
+    Public Function CheckLogoutStatusByEmployee(ByVal EmpId As String) As String
+        Dim resp As String
+        resp = UserModule.CheckLogoutStatusByEmployee(EmpId)
+
+        resp = JsonConvert.SerializeObject(resp)
+        Return resp
+    End Function
+
 End Class

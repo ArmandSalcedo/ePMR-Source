@@ -1136,5 +1136,5 @@
     </div>
     <!-- Loading modal -->
 
-    <script src="/../Scripts/cyreview.js?v=2024.5.27"></script>
+   <script src="/../Scripts/cyreview.js?v=<%=ConfigurationManager.AppSettings("VersionNumber")%>"></script>
 </asp:Content>
