@@ -307,6 +307,17 @@
                                         </select>
                                     </div>
                                 </div>
+                                <div class="form-group row" style="margin-bottom: 10px;">
+                                    <div class="col-3">
+                                        <label for="cmbSession">End Session: </label>
+                                    </div>
+                                    <div class="col-9">
+                                        <select class="custom-select form-control form-control-sm" id="cmbSession">
+                                            <option value="DFL">Yes</option>
+                                            <option value="DAH">No</option>
+                                        </select>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="form-group row">
