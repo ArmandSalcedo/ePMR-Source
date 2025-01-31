@@ -315,7 +315,7 @@ Module AdminAccess
     ''' <returns>Employee list</returns>
     Public Function GetEmployees() As Structures.Response
         Dim employees As New Structures.Response
-        employees = sqlutil.executeQuery("SELECT a.[EvalYear],a.[PMRStatus],a.[EmpID],a.[EmpName],a.[LastName],a.[FirstName],a.[HireDate],a.[JobLevel],a.[Position],a.[Department],a.[Division],a.[SelfEmail],a.[Sec1Rate],a.[Sec2Rate],a.[Sec3Rate],a.[PMRRate],a.[PMRRateText],a.[PMRCommentsEMP],a.[PMRCommentsMGR],a.[ADAccount],a.[LineManager],a.[LineManager2],a.[PMRSentDate],a.[App1DateOfApproval],a.[App2DateOfApproval],a.[IDLineManager],a.[LineManagerEmail],a.[IDLineManager2],a.[LineManager2Email],BUGroup FROM vw_Employees a WHERE a.EvalYear = (SELECT EvalYear FROM tbl_pmr_t_Status WHERE Status = 'OPENED' OR IsRecentlyClosed = 1)")
+        employees = sqlutil.executeQuery("SELECT a.[EvalYear],a.[PMRStatus],a.[EmpID],a.[EmpName],a.[LastName],a.[FirstName],a.[HireDate],a.[JobLevel],a.[Position],a.[Department],a.[Division],a.[SelfEmail],a.[Sec1Rate],a.[Sec2Rate],a.[Sec3Rate],a.[PMRRate],a.[PMRRateText],a.[PMRCommentsEMP],a.[PMRCommentsMGR],a.[ADAccount],a.[LineManager],a.[LineManager2],a.[PMRSentDate],a.[App1DateOfApproval],a.[App2DateOfApproval],a.[IDLineManager],a.[LineManagerEmail],a.[IDLineManager2],a.[LineManager2Email],BUGroup,UserDefined3 FROM vw_Employees a WHERE a.EvalYear = (SELECT EvalYear FROM tbl_pmr_t_Status WHERE Status = 'OPENED' OR IsRecentlyClosed = 1)")
         Return employees
     End Function
 
@@ -843,7 +843,7 @@ Module AdminAccess
     ''' <param name="username">Username</param>
     ''' <returns>1 if successful 0 if not</returns>
     Public Function UpdateEmployeeDetails(ByVal empId As String, ByVal lastName As String, ByVal firstName As String, ByVal hireDate As String, ByVal jobLevel As String, ByVal position As String, ByVal department As String,
-                                          ByVal division As String, ByVal selfEmail As String, ByVal adAccount As String, ByVal idLineManager1 As String, ByVal idLineManager2 As String, ByVal nameLineManager1 As String, ByVal nameLineManager2 As String, ByVal emailLineManager1 As String, ByVal emailLineManager2 As String, ByVal username As String, ByVal BUGroup As String) As String
+                                          ByVal division As String, ByVal selfEmail As String, ByVal adAccount As String, ByVal idLineManager1 As String, ByVal idLineManager2 As String, ByVal nameLineManager1 As String, ByVal nameLineManager2 As String, ByVal emailLineManager1 As String, ByVal emailLineManager2 As String, ByVal username As String, ByVal BUGroup As String, ByVal session As String) As String
         Using cnn As New SqlConnection(Server.ServerConnection)
             cnn.Open()
 
@@ -867,6 +867,7 @@ Module AdminAccess
             cmd.Parameters.AddWithValue("@emailLineManager2", emailLineManager2)
             cmd.Parameters.AddWithValue("@lastUpdate", username)
             cmd.Parameters.AddWithValue("@BUGroup", BUGroup)
+            cmd.Parameters.AddWithValue("@session", session)
 
             cmd.Parameters.Add("@status", SqlDbType.VarChar, 2)
             cmd.Parameters("@status").Direction = ParameterDirection.Output

@@ -146,6 +146,7 @@
                             <th>2nd Line Name</th>
                             <th>2nd Line Email</th>
                             <th>BU Group</th>
+                            <th>Session</th>
                         </tr>
                     </thead>
                 </table>
@@ -286,7 +287,7 @@
                                         <input type="text" id="txtEmail" placeholder="Email" class="form-control form-control-sm" />
                                     </div>
                                 </div>
-                                <div class="form-group row" style="margin-bottom: 30px;">
+                                <div class="form-group row" style="margin-bottom: 10px;">
                                     <div class="col-3">
                                         <label for="txtADAccount">AD Account: </label>
                                     </div>
@@ -313,8 +314,8 @@
                                     </div>
                                     <div class="col-9">
                                         <select class="custom-select form-control form-control-sm" id="cmbSession">
-                                            <option value="DFL">Yes</option>
-                                            <option value="DAH">No</option>
+                                            <option value="0">No</option>
+                                            <option value="1">Yes</option>
                                         </select>
                                     </div>
                                 </div>

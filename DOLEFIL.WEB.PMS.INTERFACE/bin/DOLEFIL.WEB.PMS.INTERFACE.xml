@@ -398,7 +398,7 @@ To modify move field declaration from designer file to code-behind file.
  <param name="pmsStatus">PMR Status</param>
  <returns>1 if successful 0 if not</returns>
 </member>
-<member name="M:DOLEFIL.WEB.PMS.INTERFACE.User.UpdateEmployeeDetails(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+<member name="M:DOLEFIL.WEB.PMS.INTERFACE.User.UpdateEmployeeDetails(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
  <summary>
  This function updates the records of a particular employee
  </summary>

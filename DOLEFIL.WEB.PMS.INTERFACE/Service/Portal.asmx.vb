@@ -698,10 +698,10 @@ Public Class User
     ''' <returns>1 if successful 0 if not</returns>
     <WebMethod()>
     Public Function UpdateEmployeeDetails(ByVal empId As String, ByVal lastName As String, ByVal firstName As String, ByVal hireDate As String, ByVal jobLevel As String, ByVal position As String, ByVal department As String,
-                                          ByVal division As String, ByVal selfEmail As String, ByVal adAccount As String, ByVal idLineManager1 As String, ByVal idLineManager2 As String, ByVal nameLineManager1 As String, ByVal nameLineManager2 As String, ByVal emailLineManager1 As String, ByVal emailLineManager2 As String, ByVal username As String, ByVal BUGroup As String) As String
+                                          ByVal division As String, ByVal selfEmail As String, ByVal adAccount As String, ByVal idLineManager1 As String, ByVal idLineManager2 As String, ByVal nameLineManager1 As String, ByVal nameLineManager2 As String, ByVal emailLineManager1 As String, ByVal emailLineManager2 As String, ByVal username As String, ByVal BUGroup As String, session As String) As String
 
         Dim resp As String
-        resp = AdminModule.UpdateEmployeeDetails(empId, lastName, firstName, hireDate, jobLevel, position, department, division, selfEmail, adAccount, idLineManager1, idLineManager2, nameLineManager1, nameLineManager2, emailLineManager1, emailLineManager2, username, BUGroup)
+        resp = AdminModule.UpdateEmployeeDetails(empId, lastName, firstName, hireDate, jobLevel, position, department, division, selfEmail, adAccount, idLineManager1, idLineManager2, nameLineManager1, nameLineManager2, emailLineManager1, emailLineManager2, username, BUGroup, session)
 
         resp = JsonConvert.SerializeObject(resp)
         Return resp

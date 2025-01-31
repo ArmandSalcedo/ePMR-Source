@@ -547,7 +547,7 @@ DOLEFIL.WEB.PMS.CORE
  <param name="emailLineManager2">Email of 2nd line manager</param>
  <returns>1 if successful 0 if not</returns>
 </member>
-<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.UpdateEmployeeDetails(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminModule.UpdateEmployeeDetails(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
  <summary>
  This function updates the records of a particular employee
  </summary>
@@ -1253,7 +1253,7 @@ DOLEFIL.WEB.PMS.CORE
  <param name="createdBy">Created By</param>
  <returns>1 if successful 0 if not</returns>
 </member>
-<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.UpdateEmployeeDetails(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+<member name="M:DOLEFIL.WEB.PMS.CORE.AdminAccess.UpdateEmployeeDetails(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
  <summary>
  This function updates the records of a particular employee
  </summary>
