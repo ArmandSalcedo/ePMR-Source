@@ -932,23 +932,23 @@ function InitTblSection1Validation() {
     $jobLevel = $('#txtJobLevel').val();
 
     if ($jobLevel == 'SUPERVISOR') {
-        $('#tdCorpGuide').text('10');
+        //$('#tdCorpGuide').text('10');
         $('#tdDivDeptGuide').text('45');
         $('#tdIndGuide').text('45');
     }
 
     if ($jobLevel == 'SUPERINTENDENT') {
-        $('#tdCorpGuide').text('10');
+        //$('#tdCorpGuide').text('10');
         $('#tdDivDeptGuide').text('45');
         $('#tdIndGuide').text('45');
     }
     else if ($jobLevel == 'MANAGER') {
-        $('#tdCorpGuide').text('10');
+        //$('#tdCorpGuide').text('10');
         $('#tdDivDeptGuide').text('45');
         $('#tdIndGuide').text('45');
     }
     else if ($jobLevel == 'DIRECTOR') {
-        $('#tdCorpGuide').text('10');
+        //$('#tdCorpGuide').text('10');
         $('#tdDivDeptGuide').text('45');
         $('#tdIndGuide').text('45');
     }
@@ -964,7 +964,8 @@ function InitTblSection1Validation() {
 function InitWSGoalWeightValidation(rowIndex, totalRow) {
     var weightValue;
     var progressValue;
-    var corpGuide = parseInt($('#tdCorpGuide').text());
+    //var corpGuide = parseInt($('#tdCorpGuide').text());
+    var corpGuide = 0;
     var divDeptGuide = parseInt($('#tdDivDeptGuide').text());
     var indGuide = parseInt($('#tdIndGuide').text());
     var existingWeightCorp = parseFloat($('#prgCorp').attr('aria-valuenow'));
@@ -1114,7 +1115,8 @@ function WSGoalWeightValidation(rowIndex, totalRow) {
     $("#GoalWeight" + rowIndex).on('blur', function () {
         var weightValue;
         var progressValue;
-        var corpGuide = parseInt($('#tdCorpGuide').text());
+        //var corpGuide = parseInt($('#tdCorpGuide').text());
+        var corpGuide = 0;
         var divDeptGuide = parseInt($('#tdDivDeptGuide').text());
         var indGuide = parseInt($('#tdIndGuide').text());
         var existingWeightCorp = parseFloat($('#prgCorp').attr('aria-valuenow'));
@@ -1271,7 +1273,8 @@ function WSGoalTypeValidation(rowIndex, totalRow) {
         else {
             var weightValue;
             var progressValue;
-            var corpGuide = parseInt($('#tdCorpGuide').text());
+            //var corpGuide = parseInt($('#tdCorpGuide').text());
+            var corpGuide = 0;
             var divDeptGuide = parseInt($('#tdDivDeptGuide').text());
             var indGuide = parseInt($('#tdIndGuide').text());
             var existingWeightCorp = parseFloat($('#prgCorp').attr('aria-valuenow'));
@@ -1771,7 +1774,8 @@ function SavePMS() {
     $prgDivDept = parseFloat($('#prgDivDept').attr('aria-valuenow'));
     $prgInd = parseFloat($('#prgInd').attr('aria-valuenow'));
 
-    $corpGuide = parseInt($('#tdCorpGuide').text());
+    $corpGuide = 0;
+    //$corpGuide = parseInt($('#tdCorpGuide').text());
     $divdeptGuide = parseInt($('#tdDivDeptGuide').text());
     $indGuide = parseInt($('#tdIndGuide').text());
 
@@ -1926,7 +1930,8 @@ function AutoSavePMS(empId, pmsStatus, mailTo, mailCcArray, mailBody, mailSubjec
     $prgDivDept = parseFloat($('#prgDivDept').attr('aria-valuenow'));
     $prgInd = parseFloat($('#prgInd').attr('aria-valuenow'));
 
-    $corpGuide = parseInt($('#tdCorpGuide').text());
+    //$corpGuide = parseInt($('#tdCorpGuide').text());
+    $corpGuide = 0;
     $divdeptGuide = parseInt($('#tdDivDeptGuide').text());
     $indGuide = parseInt($('#tdIndGuide').text());
 

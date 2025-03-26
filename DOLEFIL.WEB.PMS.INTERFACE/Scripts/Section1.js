@@ -2129,24 +2129,24 @@ function InitTblSection1Validation() {
 
     if ($jobLevel == 'SUPERVISOR') {
         $('#tdCorpGuide').text('30');
-        $('#tdDivDeptGuide').text('40');
-        $('#tdIndGuide').text('30');
+        $('#tdDivDeptGuide').text('45');
+        $('#tdIndGuide').text('45');
     }
 
     if ($jobLevel == 'SUPERINTENDENT') {
         $('#tdCorpGuide').text('30');
-        $('#tdDivDeptGuide').text('40');
-        $('#tdIndGuide').text('30');
+        $('#tdDivDeptGuide').text('45');
+        $('#tdIndGuide').text('45');
     }
     else if ($jobLevel == 'MANAGER') {
         $('#tdCorpGuide').text('40');
-        $('#tdDivDeptGuide').text('50');
-        $('#tdIndGuide').text('10');
+        $('#tdDivDeptGuide').text('45');
+        $('#tdIndGuide').text('45');
     }
     else if ($jobLevel == 'DIRECTOR') {
         $('#tdCorpGuide').text('50');
-        $('#tdDivDeptGuide').text('40');
-        $('#tdIndGuide').text('10');
+        $('#tdDivDeptGuide').text('45');
+        $('#tdIndGuide').text('45');
     }
 }
 
@@ -2327,16 +2327,16 @@ function InitWSGoalWeightValidation(rowIndex, totalRow) {
         $('#overallQualitativeRating').val('OUTSTANDING');
     }
     else if ($overallScore >= 4) {
-        $('#overallQualitativeRating').val('EXCELLENT');
+        $('#overallQualitativeRating').val('EXCEEDS MOST');
     }
     else if ($overallScore >= 3) {
-        $('#overallQualitativeRating').val('GOOD');
+        $('#overallQualitativeRating').val('MEETS ALL');
     }
     else if ($overallScore >= 2) {
-        $('#overallQualitativeRating').val('SATISFACTORY');
+        $('#overallQualitativeRating').val('MEETING MOST');
     }
     else {
-        $('#overallQualitativeRating').val('UNSATISFACTORY');
+        $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
     }
 }
 
@@ -2505,16 +2505,16 @@ function WSGoalWeightValidation(rowIndex, totalRow) {
             $('#overallQualitativeRating').val('OUTSTANDING');
         }
         else if ($overallScore >= 4) {
-            $('#overallQualitativeRating').val('EXCELLENT');
+            $('#overallQualitativeRating').val('EXCEEDS MOST');
         }
         else if ($overallScore >= 3) {
-            $('#overallQualitativeRating').val('GOOD');
+            $('#overallQualitativeRating').val('MEETS ALL');
         }
         else if ($overallScore >= 2) {
-            $('#overallQualitativeRating').val('SATISFACTORY');
+            $('#overallQualitativeRating').val('MEETING MOST');
         }
         else {
-            $('#overallQualitativeRating').val('UNSATISFACTORY');
+            $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
         }
 
         $section1 = parseFloat($('#tdGoalWeightedScore').text());
@@ -2527,16 +2527,16 @@ function WSGoalWeightValidation(rowIndex, totalRow) {
             $('#overallQualitativeRating').val('OUTSTANDING');
         }
         else if ($overallScore >= 4) {
-            $('#overallQualitativeRating').val('EXCELLENT');
+            $('#overallQualitativeRating').val('EXCEEDS MOST');
         }
         else if ($overallScore >= 3) {
-            $('#overallQualitativeRating').val('GOOD');
+            $('#overallQualitativeRating').val('MEETS ALL');
         }
         else if ($overallScore >= 2) {
-            $('#overallQualitativeRating').val('SATISFACTORY');
+            $('#overallQualitativeRating').val('MEETING MOST');
         }
         else {
-            $('#overallQualitativeRating').val('UNSATISFACTORY');
+            $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
         }
     });
 }
@@ -2700,16 +2700,16 @@ function WSGoalWeightValidation(rowIndex, totalRow) {
             $('#overallQualitativeRating').val('OUTSTANDING');
         }
         else if ($overallScore >= 4) {
-            $('#overallQualitativeRating').val('EXCELLENT');
+            $('#overallQualitativeRating').val('EXCEEDS MOST');
         }
         else if ($overallScore >= 3) {
-            $('#overallQualitativeRating').val('GOOD');
+            $('#overallQualitativeRating').val('MEETS ALL');
         }
         else if ($overallScore >= 2) {
-            $('#overallQualitativeRating').val('SATISFACTORY');
+            $('#overallQualitativeRating').val('MEETING MOST');
         }
         else {
-            $('#overallQualitativeRating').val('UNSATISFACTORY');
+            $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
         }
 
         $section1 = parseFloat($('#tdGoalWeightedScore').text());
@@ -2722,16 +2722,16 @@ function WSGoalWeightValidation(rowIndex, totalRow) {
             $('#overallQualitativeRating').val('OUTSTANDING');
         }
         else if ($overallScore >= 4) {
-            $('#overallQualitativeRating').val('EXCELLENT');
+            $('#overallQualitativeRating').val('EXCEEDS MOST');
         }
         else if ($overallScore >= 3) {
-            $('#overallQualitativeRating').val('GOOD');
+            $('#overallQualitativeRating').val('MEETS ALL');
         }
         else if ($overallScore >= 2) {
-            $('#overallQualitativeRating').val('SATISFACTORY');
+            $('#overallQualitativeRating').val('MEETING MOST');
         }
         else {
-            $('#overallQualitativeRating').val('UNSATISFACTORY');
+            $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
         }
     });
 }
@@ -2892,16 +2892,16 @@ function WSSelfRateValidation(rowIndex, totalRow) {
             $('#overallQualitativeRating').val('OUTSTANDING');
         }
         else if ($overallScore >= 4) {
-            $('#overallQualitativeRating').val('EXCELLENT');
+            $('#overallQualitativeRating').val('EXCEEDS MOST');
         }
         else if ($overallScore >= 3) {
-            $('#overallQualitativeRating').val('GOOD');
+            $('#overallQualitativeRating').val('MEETS ALL');
         }
         else if ($overallScore >= 2) {
-            $('#overallQualitativeRating').val('SATISFACTORY');
+            $('#overallQualitativeRating').val('MEETING MOST');
         }
         else {
-            $('#overallQualitativeRating').val('UNSATISFACTORY');
+            $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
         }
     });
 }
@@ -3086,16 +3086,16 @@ function WSGoalTypeValidation(rowIndex, totalRow) {
             $('#overallQualitativeRating').val('OUTSTANDING');
         }
         else if ($overallScore >= 4) {
-            $('#overallQualitativeRating').val('EXCELLENT');
+            $('#overallQualitativeRating').val('EXCEEDS MOST');
         }
         else if ($overallScore >= 3) {
-            $('#overallQualitativeRating').val('GOOD');
+            $('#overallQualitativeRating').val('MEETS ALL');
         }
         else if ($overallScore >= 2) {
-            $('#overallQualitativeRating').val('SATISFACTORY');
+            $('#overallQualitativeRating').val('MEETING MOST');
         }
         else {
-            $('#overallQualitativeRating').val('UNSATISFACTORY');
+            $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
         }
     });
 }
@@ -3232,16 +3232,16 @@ function InitCVFinalRateValidation(totalRow) {
         $('#overallQualitativeRating').val('OUTSTANDING');
     }
     else if ($overallScore >= 4) {
-        $('#overallQualitativeRating').val('EXCELLENT');
+        $('#overallQualitativeRating').val('EXCEEDS MOST');
     }
     else if ($overallScore >= 3) {
-        $('#overallQualitativeRating').val('GOOD');
+        $('#overallQualitativeRating').val('MEETS ALL');
     }
     else if ($overallScore >= 2) {
-        $('#overallQualitativeRating').val('SATISFACTORY');
+        $('#overallQualitativeRating').val('MEETING MOST');
     }
     else {
-        $('#overallQualitativeRating').val('UNSATISFACTORY');
+        $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
     }
 }
 
@@ -3284,16 +3284,16 @@ function CVFinalRateValidation(rowIndex, totalRow) {
             $('#overallQualitativeRating').val('OUTSTANDING');
         }
         else if ($overallScore >= 4) {
-            $('#overallQualitativeRating').val('EXCELLENT');
+            $('#overallQualitativeRating').val('EXCEEDS MOST');
         }
         else if ($overallScore >= 3) {
-            $('#overallQualitativeRating').val('GOOD');
+            $('#overallQualitativeRating').val('MEETS ALL');
         }
         else if ($overallScore >= 2) {
-            $('#overallQualitativeRating').val('SATISFACTORY');
+            $('#overallQualitativeRating').val('MEETING MOST');
         }
         else {
-            $('#overallQualitativeRating').val('UNSATISFACTORY');
+            $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
         }
     });
 }
@@ -3337,16 +3337,16 @@ function InitLFinalRateValidation(totalRow) {
         $('#overallQualitativeRating').val('OUTSTANDING');
     }
     else if ($overallScore >= 4) {
-        $('#overallQualitativeRating').val('EXCELLENT');
+        $('#overallQualitativeRating').val('EXCEEDS MOST');
     }
     else if ($overallScore >= 3) {
-        $('#overallQualitativeRating').val('GOOD');
+        $('#overallQualitativeRating').val('MEETS ALL');
     }
     else if ($overallScore >= 2) {
-        $('#overallQualitativeRating').val('SATISFACTORY');
+        $('#overallQualitativeRating').val('MEETING MOST');
     }
     else {
-        $('#overallQualitativeRating').val('UNSATISFACTORY');
+        $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
     }
 }
 
@@ -3390,16 +3390,16 @@ function LFinalRateValidation(rowIndex, totalRow) {
             $('#overallQualitativeRating').val('OUTSTANDING');
         }
         else if ($overallScore >= 4) {
-            $('#overallQualitativeRating').val('EXCELLENT');
+            $('#overallQualitativeRating').val('EXCEEDS MOST');
         }
         else if ($overallScore >= 3) {
-            $('#overallQualitativeRating').val('GOOD');
+            $('#overallQualitativeRating').val('MEETS ALL');
         }
         else if ($overallScore >= 2) {
-            $('#overallQualitativeRating').val('SATISFACTORY');
+            $('#overallQualitativeRating').val('MEETING MOST');
         }
         else {
-            $('#overallQualitativeRating').val('UNSATISFACTORY');
+            $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
         }
     });
 }
@@ -3621,7 +3621,9 @@ function SavePMS() {
     //jsonstr = '[' + strtbl.substring(0, strtbl.length-1) + ']';
     //alert(jsonstr);
 
-    if (($prgCorp == $corpGuide && $prgDivDept == $divdeptGuide && $prgInd == $indGuide) && (idpcheck1 != '' && idpcheck2 != '' && idpcheck3 != '' && idpcheck4 != '')) {
+    //$prgCorp == $corpGuide && 
+
+    if (($prgDivDept == $divdeptGuide && $prgInd == $indGuide) && (idpcheck1 != '' && idpcheck2 != '' && idpcheck3 != '' && idpcheck4 != '')) {
         //for (i = 1; i <= rowCountGoals; i++) {
         //    if (errorGoals == 0) {
         //        $lineNumber = i + 5000;
@@ -3820,7 +3822,8 @@ function SavePMS() {
         }
 
         $sec1Rate = parseFloat($('#tdGoalWeightedScore').text());
-        $sec1CorpWeight = parseFloat($('#tdCorpGuide').text());
+        /* $sec1CorpWeight = parseFloat($('#tdCorpGuide').text());*/
+        $sec1CorpWeight = 0;
         $sec1DeptWeight = parseFloat($('#tdDivDeptGuide').text());
         $sec1IndWeight = parseFloat($('#tdIndGuide').text());
         $sec2Rate = parseFloat($('#tdCVWeightedScore').text());
@@ -3898,7 +3901,7 @@ function AutoSavePMS(employeeId, pmrStatus, mailTo, mailCcArray, mailBody, mailS
     idpcheck3 = $('#DevelopmentalActivity1').val();
     idpcheck4 = $('#ActivityDeadline1').val();
 
-    if (($prgCorp == $corpGuide && $prgDivDept == $divdeptGuide && $prgInd == $indGuide) && (idpcheck1 != '' && idpcheck2 != '' && idpcheck3 != '' && idpcheck4 != '')) {
+    if (($prgDivDept == $divdeptGuide && $prgInd == $indGuide) && (idpcheck1 != '' && idpcheck2 != '' && idpcheck3 != '' && idpcheck4 != '')) {
         //for (i = 1; i <= rowCountGoals; i++) {
         //    if (errorGoals == 0) {
         //        $lineNumber = i + 5000;
@@ -4093,7 +4096,8 @@ function AutoSavePMS(employeeId, pmrStatus, mailTo, mailCcArray, mailBody, mailS
         }
 
         $sec1Rate = parseFloat($('#tdGoalWeightedScore').text());
-        $sec1CorpWeight = parseFloat($('#tdCorpGuide').text());
+        /*        $sec1CorpWeight = parseFloat($('#tdCorpGuide').text());*/
+        $sec1CorpWeight = 0;
         $sec1DeptWeight = parseFloat($('#tdDivDeptGuide').text());
         $sec1IndWeight = parseFloat($('#tdIndGuide').text());
         $sec2Rate = parseFloat($('#tdCVWeightedScore').text());

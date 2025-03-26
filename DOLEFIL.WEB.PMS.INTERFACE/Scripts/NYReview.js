@@ -1008,7 +1008,8 @@ function InitTblSection1Validation() {
 function InitWSGoalWeightValidation(rowIndex, totalRow) {
     var weightValue;
     var progressValue;
-    var corpGuide = parseInt($('#tdCorpGuide').text());
+    //var corpGuide = parseInt($('#tdCorpGuide').text());
+    var corpGuide = 0;
     var divDeptGuide = parseInt($('#tdDivDeptGuide').text());
     var indGuide = parseInt($('#tdIndGuide').text());
     var existingWeightCorp = parseFloat($('#prgCorp').attr('aria-valuenow'));
@@ -1331,7 +1332,8 @@ function SavePMS(empId, pmsStatus){
     $prgDivDept = parseInt($('#prgDivDept').attr('aria-valuenow'));
     $prgInd = parseInt($('#prgInd').attr('aria-valuenow'));
 
-    $corpGuide = parseFloat($('#tdCorpGuide').text());
+    //$corpGuide = parseFloat($('#tdCorpGuide').text());
+    $corpGuide = 0;
     $divdeptGuide = parseFloat($('#tdDivDeptGuide').text());
     $indGuide = parseFloat($('#tdIndGuide').text());
 

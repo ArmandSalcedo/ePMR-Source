@@ -1577,19 +1577,19 @@ function WSGoalTypeValidation(rowIndex, totalRow) {
         $('#overallScore').val($overallScore.toFixed(2));
 
         if ($overallScore == 5) {
-            $('#overallQualitativeRating').val('Outstanding');
+            $('#overallQualitativeRating').val('OUTSTANDING');
         }
         else if ($overallScore >= 4) {
-            $('#overallQualitativeRating').val('Excellent');
+            $('#overallQualitativeRating').val('EXCEEDS MOST');
         }
         else if ($overallScore >= 3) {
-            $('#overallQualitativeRating').val('Good');
+            $('#overallQualitativeRating').val('MEETS ALL');
         }
         else if ($overallScore >= 2) {
-            $('#overallQualitativeRating').val('Satisfactory');
+            $('#overallQualitativeRating').val('MEETING MOST');
         }
         else {
-            $('#overallQualitativeRating').val('Unsatisfactory');
+            $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
         }
     });
 }

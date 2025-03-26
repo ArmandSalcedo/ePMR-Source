@@ -1143,25 +1143,25 @@ function InitTblSection1Validation() {
     $jobLevel = $('#txtJobLevel').val();
 
     if ($jobLevel == 'SUPERVISOR') {
-        $('#tdCorpGuide').text('30');
-        $('#tdDivDeptGuide').text('40');
-        $('#tdIndGuide').text('30');
+        //$('#tdCorpGuide').text('30');
+        $('#tdDivDeptGuide').text('45');
+        $('#tdIndGuide').text('45');
     }
 
     if ($jobLevel == 'SUPERINTENDENT') {
-        $('#tdCorpGuide').text('30');
-        $('#tdDivDeptGuide').text('40');
-        $('#tdIndGuide').text('30');
+        //$('#tdCorpGuide').text('30');
+        $('#tdDivDeptGuide').text('45');
+        $('#tdIndGuide').text('45');
     }
     else if ($jobLevel == 'MANAGER') {
-        $('#tdCorpGuide').text('40');
-        $('#tdDivDeptGuide').text('50');
-        $('#tdIndGuide').text('10');
+        //$('#tdCorpGuide').text('40');
+        $('#tdDivDeptGuide').text('45');
+        $('#tdIndGuide').text('45');
     }
     else if ($jobLevel == 'DIRECTOR') {
-        $('#tdCorpGuide').text('50');
-        $('#tdDivDeptGuide').text('40');
-        $('#tdIndGuide').text('10');
+        //$('#tdCorpGuide').text('50');
+        $('#tdDivDeptGuide').text('45');
+        $('#tdIndGuide').text('45');
     }
 
     InitTblSection1(getParameterByName('empId'));
@@ -1175,7 +1175,8 @@ function InitTblSection1Validation() {
 function InitWSGoalWeightValidation(rowIndex, totalRow) {
     var weightValue;
     var progressValue;
-    var corpGuide = parseInt($('#tdCorpGuide').text());
+    //var corpGuide = parseInt($('#tdCorpGuide').text());
+    var corpGuide = 0;
     var divDeptGuide = parseInt($('#tdDivDeptGuide').text());
     var indGuide = parseInt($('#tdIndGuide').text());
     var existingWeightCorp = parseFloat($('#prgCorp').attr('aria-valuenow'));
@@ -1501,7 +1502,8 @@ function SavePMS(empId, pmsStatus){
     $prgDivDept = parseInt($('#prgDivDept').attr('aria-valuenow'));
     $prgInd = parseInt($('#prgInd').attr('aria-valuenow'));
 
-    $corpGuide = parseFloat($('#tdCorpGuide').text());
+    //$corpGuide = parseFloat($('#tdCorpGuide').text());
+    $corpGuide = 0;
     $divdeptGuide = parseFloat($('#tdDivDeptGuide').text());
     $indGuide = parseFloat($('#tdIndGuide').text());
 
@@ -1520,7 +1522,8 @@ function SavePMS(empId, pmsStatus){
     $empId = getParameterByName('empId');
     $jobLevel = $('#txtJobLevel').val();
 
-    if ($prgCorp == $corpGuide && $prgDivDept == $divdeptGuide && $prgInd == $indGuide) {
+    //$prgCorp == $corpGuide && 
+    if ($prgDivDept == $divdeptGuide && $prgInd == $indGuide) {
         for (i = 1; i <= rowCountGoals; i++) {
             if (errorGoals == 0) {
                 $lineNumber = i + 5000;

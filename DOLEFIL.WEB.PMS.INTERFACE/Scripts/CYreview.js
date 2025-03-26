@@ -4,6 +4,7 @@ $(document).ready(function () {
     $sendStatus = '';
     $isChanged = 0;
     $ApproverLoginName = '';
+    $isSuccess = 0;
     AccessValidate();
 });
 
@@ -190,6 +191,11 @@ function InitSection1() {
          sendMail($mailTo, mailCcArray, $mailBody, $mailSubject);
          SavePMS($employeeId, 'Sent2App2');
          UpdateApproveDateLine1($employeeId);
+         setTimeout(function () {
+            if ($isSuccess == 1) {
+                sendMail($mailTo, mailCcArray, $mailBody, $mailSubject);
+            }
+         }, 3000);
          AddTrail('Sent to line manager 2', '', $ApproverLoginName);
      }
      else if($sendStatus == 'SENDTORATEE'){
@@ -199,9 +205,13 @@ function InitSection1() {
         $mailTo = $empEmail;
 
         var mailCcArray = new Array($currentApproverEmail, $pmrMonitoring);
-        sendMail($mailTo, mailCcArray, $mailBody, $mailSubject);
         ResetApprovalDates($employeeId);
         SavePMS($employeeId, 'Sent2Ratee');
+        setTimeout(function () {
+            if ($isSuccess == 1) {
+                sendMail($mailTo, mailCcArray, $mailBody, $mailSubject);
+            }
+        }, 3000);
 
         if($('#txtPmsStatus').val().toUpperCase() == 'SENT2APP1'){
             AddTrail('Sent to ratee', '', $ApproverLoginName);
@@ -219,8 +229,13 @@ function InitSection1() {
         $mailTo = HR[0];
 
         var mailCcArray = new Array($empEmail,$currentApproverEmail, HR[1], $pmrMonitoring);
-        sendMail($mailTo, mailCcArray, $mailBody, $mailSubject);
+       
         SavePMS($employeeId, 'Sent2HR');
+        setTimeout(function () {
+            if ($isSuccess == 1) {
+                sendMail($mailTo, mailCcArray, $mailBody, $mailSubject);
+            }
+        }, 3000);
         AddTrail('Sent to HR', '', $ApproverLoginName);
 
         if($('#txtNameLineManager2').val() != '' ){
@@ -2111,25 +2126,25 @@ function InitTblSection1Validation() {
     $jobLevel = $('#txtJobLevel').val();
 
     if ($jobLevel == 'SUPERVISOR') {
-        $('#tdCorpGuide').text('30');
-        $('#tdDivDeptGuide').text('40');
-        $('#tdIndGuide').text('30');
+        //$('#tdCorpGuide').text('30');
+        $('#tdDivDeptGuide').text('45');
+        $('#tdIndGuide').text('45');
     }
 
     if ($jobLevel == 'SUPERINTENDENT') {
-        $('#tdCorpGuide').text('30');
-        $('#tdDivDeptGuide').text('40');
-        $('#tdIndGuide').text('30');
+        //$('#tdCorpGuide').text('30');
+        $('#tdDivDeptGuide').text('45');
+        $('#tdIndGuide').text('45');
     }
     else if ($jobLevel == 'MANAGER') {
-        $('#tdCorpGuide').text('40');
-        $('#tdDivDeptGuide').text('50');
-        $('#tdIndGuide').text('10');
+        //$('#tdCorpGuide').text('40');
+        $('#tdDivDeptGuide').text('45');
+        $('#tdIndGuide').text('45');
     }
     else if ($jobLevel == 'DIRECTOR') {
-        $('#tdCorpGuide').text('50');
-        $('#tdDivDeptGuide').text('40');
-        $('#tdIndGuide').text('10');
+        //$('#tdCorpGuide').text('50');
+        $('#tdDivDeptGuide').text('45');
+        $('#tdIndGuide').text('45');
     }
 
     InitTblSection1(getParameterByName('empId'));
@@ -2143,7 +2158,8 @@ function InitTblSection1Validation() {
 function InitWSGoalWeightValidation(rowIndex, totalRow) {
     var weightValue;
     var progressValue;
-    var corpGuide = parseInt($('#tdCorpGuide').text());
+    var corpGuide = 0
+    //var corpGuide = parseInt($('#tdCorpGuide').text());
     var divDeptGuide = parseInt($('#tdDivDeptGuide').text());
     var indGuide = parseInt($('#tdIndGuide').text());
     var existingWeightCorp = parseFloat($('#prgCorp').attr('aria-valuenow'));
@@ -2318,16 +2334,16 @@ function InitWSGoalWeightValidation(rowIndex, totalRow) {
             $('#overallQualitativeRating').val('OUTSTANDING');
         }
         else if ($overallScore >= 4) {
-            $('#overallQualitativeRating').val('EXCELLENT');
+            $('#overallQualitativeRating').val('EXCEEDS MOST');
         }
         else if ($overallScore >= 3) {
-            $('#overallQualitativeRating').val('GOOD');
+            $('#overallQualitativeRating').val('MEETS ALL');
         }
         else if ($overallScore >= 2) {
-            $('#overallQualitativeRating').val('SATISFACTORY');
+            $('#overallQualitativeRating').val('MEETING MOST');
         }
         else {
-            $('#overallQualitativeRating').val('UNSATISFACTORY');
+            $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
         }
     }
 
@@ -2347,7 +2363,8 @@ function WSGoalWeightValidation(rowIndex, totalRow) {
             else {
                 var weightValue;
                 var progressValue;
-                var corpGuide = parseInt($('#tdCorpGuide').text());
+                //var corpGuide = parseInt($('#tdCorpGuide').text());
+                var corpGuide = 0;
                 var divDeptGuide = parseInt($('#tdDivDeptGuide').text());
                 var indGuide = parseInt($('#tdIndGuide').text());
                 var existingWeightCorp = parseFloat($('#prgCorp').attr('aria-valuenow'));
@@ -2495,16 +2512,16 @@ function WSGoalWeightValidation(rowIndex, totalRow) {
             $('#overallQualitativeRating').val('OUTSTANDING');
         }
         else if ($overallScore >= 4) {
-            $('#overallQualitativeRating').val('EXCELLENT');
+            $('#overallQualitativeRating').val('EXCEEDS MOST');
         }
         else if ($overallScore >= 3) {
-            $('#overallQualitativeRating').val('GOOD');
+            $('#overallQualitativeRating').val('MEETS ALL');
         }
         else if ($overallScore >= 2) {
-            $('#overallQualitativeRating').val('SATISFACTORY');
+            $('#overallQualitativeRating').val('MEETING MOST');
         }
         else {
-            $('#overallQualitativeRating').val('UNSATISFACTORY');
+            $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
         }
 
         $section1 = parseFloat($('#tdGoalWeightedScore').text());
@@ -2517,16 +2534,16 @@ function WSGoalWeightValidation(rowIndex, totalRow) {
             $('#overallQualitativeRating').val('OUTSTANDING');
         }
         else if ($overallScore >= 4) {
-            $('#overallQualitativeRating').val('EXCELLENT');
+            $('#overallQualitativeRating').val('EXCEEDS MOST');
         }
         else if ($overallScore >= 3) {
-            $('#overallQualitativeRating').val('GOOD');
+            $('#overallQualitativeRating').val('MEETS ALL');
         }
         else if ($overallScore >= 2) {
-            $('#overallQualitativeRating').val('SATISFACTORY');
+            $('#overallQualitativeRating').val('MEETING MOST');
         }
         else {
-            $('#overallQualitativeRating').val('UNSATISFACTORY');
+            $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
         }
     });
 }
@@ -2547,7 +2564,8 @@ function WSSelfRateValidation(rowIndex, totalRow) {
         else {
             var weightValue;
             var progressValue;
-            var corpGuide = parseInt($('#tdCorpGuide').text());
+            //var corpGuide = parseInt($('#tdCorpGuide').text());
+            var corpGuide = 0;
             var divDeptGuide = parseInt($('#tdDivDeptGuide').text());
             var indGuide = parseInt($('#tdIndGuide').text());
             var existingWeightCorp = parseFloat($('#prgCorp').attr('aria-valuenow'));
@@ -2695,16 +2713,16 @@ function WSSelfRateValidation(rowIndex, totalRow) {
             $('#overallQualitativeRating').val('OUTSTANDING');
         }
         else if ($overallScore >= 4) {
-            $('#overallQualitativeRating').val('EXCELLENT');
+            $('#overallQualitativeRating').val('EXCEEDS MOST');
         }
         else if ($overallScore >= 3) {
-            $('#overallQualitativeRating').val('GOOD');
+            $('#overallQualitativeRating').val('MEETS ALL');
         }
         else if ($overallScore >= 2) {
-            $('#overallQualitativeRating').val('SATISFACTORY');
+            $('#overallQualitativeRating').val('MEETING MOST');
         }
         else {
-            $('#overallQualitativeRating').val('UNSATISFACTORY');
+            $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
         }
     });
 }
@@ -2938,16 +2956,16 @@ function InitLSelfRateValidation(totalRow) {
             $('#overallQualitativeRating').val('OUTSTANDING');
         }
         else if ($overallScore >= 4) {
-            $('#overallQualitativeRating').val('EXCELLENT');
+            $('#overallQualitativeRating').val('EXCEEDS MOST');
         }
         else if ($overallScore >= 3) {
-            $('#overallQualitativeRating').val('GOOD');
+            $('#overallQualitativeRating').val('MEETS ALL');
         }
         else if ($overallScore >= 2) {
-            $('#overallQualitativeRating').val('SATISFACTORY');
+            $('#overallQualitativeRating').val('MEETING MOST');
         }
         else {
-            $('#overallQualitativeRating').val('UNSATISFACTORY');
+            $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
         }
     }
 
@@ -2990,16 +3008,16 @@ function InitLSelfRateValidation(totalRow) {
             $('#overallQualitativeRating').val('OUTSTANDING');
         }
         else if ($overallScore >= 4) {
-            $('#overallQualitativeRating').val('EXCELLENT');
+            $('#overallQualitativeRating').val('EXCEEDS MOST');
         }
         else if ($overallScore >= 3) {
-            $('#overallQualitativeRating').val('GOOD');
+            $('#overallQualitativeRating').val('MEETS ALL');
         }
         else if ($overallScore >= 2) {
-            $('#overallQualitativeRating').val('SATISFACTORY');
+            $('#overallQualitativeRating').val('MEETING MOST');
         }
         else {
-            $('#overallQualitativeRating').val('UNSATISFACTORY');
+            $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
         }
     });
  }
@@ -3043,16 +3061,16 @@ function InitLSelfRateValidation(totalRow) {
         $('#overallQualitativeRating').val('OUTSTANDING');
     }
     else if ($overallScore >= 4) {
-        $('#overallQualitativeRating').val('EXCELLENT');
+        $('#overallQualitativeRating').val('EXCEEDS MOST');
     }
     else if ($overallScore >= 3) {
-        $('#overallQualitativeRating').val('GOOD');
+        $('#overallQualitativeRating').val('MEETS ALL');
     }
     else if ($overallScore >= 2) {
-        $('#overallQualitativeRating').val('SATISFACTORY');
+        $('#overallQualitativeRating').val('MEETING MOST');
     }
     else {
-        $('#overallQualitativeRating').val('UNSATISFACTORY');
+        $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
     }
 }
 
@@ -3103,16 +3121,16 @@ function LFinalRateValidation(rowIndex, totalRow){
         $('#overallQualitativeRating').val('OUTSTANDING');
     }
     else if ($overallScore >= 4) {
-        $('#overallQualitativeRating').val('EXCELLENT');
+        $('#overallQualitativeRating').val('EXCEEDS MOST');
     }
     else if ($overallScore >= 3) {
-        $('#overallQualitativeRating').val('GOOD');
+        $('#overallQualitativeRating').val('MEETS ALL');
     }
     else if ($overallScore >= 2) {
-        $('#overallQualitativeRating').val('SATISFACTORY');
+        $('#overallQualitativeRating').val('MEETING MOST');
     }
     else {
-        $('#overallQualitativeRating').val('UNSATISFACTORY');
+        $('#overallQualitativeRating').val('NEEDS IMPROVEMENT');
     }
 });
 }
@@ -3251,7 +3269,8 @@ function UpdatePMSStatus(empId, pmsStatus){
         error: function (request, status, error) {
             alert(request.responseText);
         }
-    }).done(function(){
+    }).done(function () {
+        $isSuccess = 1;
         swal({
             text: 'PMR has been successfully sent!',
             type: 'success',
@@ -3278,7 +3297,8 @@ function SavePMS(empId, pmsStatus){
     $prgDivDept = parseInt($('#prgDivDept').attr('aria-valuenow'));
     $prgInd = parseInt($('#prgInd').attr('aria-valuenow'));
 
-    $corpGuide = parseFloat($('#tdCorpGuide').text());
+    //$corpGuide = parseFloat($('#tdCorpGuide').text());
+    $corpGuide = 0
     $divdeptGuide = parseFloat($('#tdDivDeptGuide').text());
     $indGuide = parseFloat($('#tdIndGuide').text());
 
@@ -3305,7 +3325,7 @@ function SavePMS(empId, pmsStatus){
     $empId = getParameterByName('empId');
     $jobLevel = $('#txtJobLevel').val();
 
-    if ($prgCorp == $corpGuide && $prgDivDept == $divdeptGuide && $prgInd == $indGuide) {
+    if ($prgDivDept == $divdeptGuide && $prgInd == $indGuide) {
         //for (i = 1; i <= rowCountGoals; i++) {
         //    if (errorGoals == 0) {
         //        $lineNumber = i + 5000;
@@ -3470,7 +3490,8 @@ function SavePMS(empId, pmsStatus){
         }
 
         $sec1Rate = parseFloat($('#tdGoalWeightedScore').text());
-        $sec1CorpWeight = parseFloat($('#tdCorpGuide').text());
+        //$sec1CorpWeight = parseFloat($('#tdCorpGuide').text());
+        $sec1CorpWeight = 0;
         $sec1DeptWeight = parseFloat($('#tdDivDeptGuide').text());
         $sec1IndWeight = parseFloat($('#tdIndGuide').text());
         $sec2Rate = parseFloat($('#tdCVWeightedScore').text());

@@ -558,7 +558,7 @@
 
                         <div class="container form-group row" style="margin-top: 15px;">
                             <div class="col-3" id="divGoalWeight">
-                                <div class="form-group row" style="height: 10px; margin-bottom: 30px;">
+                                <div class="form-group row" hidden style="height: 10px; margin-bottom: 30px;">
 
                                     <div class="col-12" style="text-align: center;">
                                         <label for="prgCorp" style="font-size: 11px;">Corporate</label>
@@ -598,12 +598,12 @@
                                     <tbody style="text-align: center;">
                                         <tr>
                                         </tr>
-                                        <tr>
+                                       <%-- <tr>
                                             <td style="vertical-align: middle;">Corp</td>
                                             <td>
                                                 <label class="lead" id="tdCorpGuide" style="font-size: 11px; vertical-align: middle; text-align: center; padding: 0;">0</label>
                                             </td>
-                                        </tr>
+                                        </tr>--%>
                                         <tr>
                                             <td style="vertical-align: middle;">DivDept</td>
                                             <td>
@@ -632,7 +632,7 @@
                                         <tr>
                                             <td style="vertical-align: middle;">Assigned(%):</td>
                                             <td>
-                                                <label class="lead" id="tdAssigned" style="font-size: 20px; text-align: center;">70</label></td>
+                                                <label class="lead" id="tdAssigned" style="font-size: 20px; text-align: center;">90</label></td>
                                         </tr>
                                         <tr>
                                             <td style="vertical-align: middle;">Section 1 Score</td>
@@ -675,7 +675,7 @@
                                         <label style="font-size: 15px"><b>5</b></label>
                                     </td>
                                     <td>
-                                        <b>Outstanding</b> – This is the rating which best describes a level of accomplishment which exceeds all expectations (accountabilities, standards and objectives).    It should be given to employees who truly “stands out”, clearly and consistently demonstrates exceptional accomplishments “above and beyond” in all major areas of responsibility.  They have assisted others to achieve and are clearly recognized and valued as role models. They are committed to self-development.
+                                        <b>OUTSTANDING</b> – This is the rating which best describes a level of accomplishment which exceeds all expectations (accountabilities, standards and objectives).    It should be given to employees who truly “stands out”, clearly and consistently demonstrates exceptional accomplishments “above and beyond” in all major areas of responsibility.  They have assisted others to achieve and are clearly recognized and valued as role models. They are committed to self-development.
                                     </td>
                                 </tr>
 
@@ -684,7 +684,7 @@
                                         <label style="font-size: 15px"><b>4</b></label>
                                     </td>
                                     <td>
-                                        <b>Excellent</b> – Consistently exceeds most expectations (accountabilities, standards and objectives). People in this category have exceeded the required overall results. They consistently displayed the competencies for the role and behaved according to Dolefil values. They are clearly willing to assist others to achieve team goals and are respected by the others. They are committed to self-development.
+                                        <b>EXCEEDS MOST</b> – Consistently exceeds most expectations (accountabilities, standards and objectives). People in this category have exceeded the required overall results. They consistently displayed the competencies for the role and behaved according to Dolefil values. They are clearly willing to assist others to achieve team goals and are respected by the others. They are committed to self-development.
                                     </td>
                                 </tr>
 
@@ -693,7 +693,7 @@
                                         <label style="font-size: 15px"><b>3</b></label>
                                     </td>
                                     <td>
-                                        <b>Good</b> – Performance is solid, sustained and uniformly high with thorough and on-time results. On the whole have fulfilled most of their accountabilities, standards and objectives. People in this category have fully met the required overall results. They consistently displayed the competencies for the role and behaved according to Dolefil values. They are contributing team members who continue to develop their competencies.
+                                        <b>MEETS ALL</b> – Performance is solid, sustained and uniformly high with thorough and on-time results. On the whole have fulfilled most of their accountabilities, standards and objectives. People in this category have fully met the required overall results. They consistently displayed the competencies for the role and behaved according to Dolefil values. They are contributing team members who continue to develop their competencies.
                                     </td>
                                 </tr>
 
@@ -702,7 +702,7 @@
                                         <label style="font-size: 15px"><b>2</b></label>
                                     </td>
                                     <td>
-                                        <b>Satisfactory</b> – Shown some inconsistency in fulfilling their accountabilities, standards and objectives. People in this category have met most of the required overall results. They have displayed many of the competencies required for the role and behaved according to Dolefil values. They will continue to improve with further development, coaching and/or experience in the role.
+                                        <b>MEETING MOST</b> – Shown some inconsistency in fulfilling their accountabilities, standards and objectives. People in this category have met most of the required overall results. They have displayed many of the competencies required for the role and behaved according to Dolefil values. They will continue to improve with further development, coaching and/or experience in the role.
                                     </td>
                                 </tr>
 
@@ -711,7 +711,7 @@
                                         <label style="font-size: 15px"><b>1</b></label>
                                     </td>
                                     <td>
-                                        <b>Needs Improvement</b> – Not fulfilled their accountabilities, standards and objectives. People in this category have not met the required overall results. They have not displayed the competencies required for the role and/or behaved according to Dolefil values. They require coaching for improved performance and need to participate in a closely monitored action plan with their line manager.
+                                        <b>NEEDS IMPROVEMENT</b> – Not fulfilled their accountabilities, standards and objectives. People in this category have not met the required overall results. They have not displayed the competencies required for the role and/or behaved according to Dolefil values. They require coaching for improved performance and need to participate in a closely monitored action plan with their line manager.
                                     </td>
                                 </tr>
                             </tbody>
@@ -947,7 +947,7 @@
                                         <tr>
                                             <td><b>I. Goals</b></td>
                                             <td id="tdGoalScore" style="font-weight: bold; text-align: center;"></td>
-                                            <td id="tdGoalWeight" style="font-weight: bold; text-align: center;">70</td>
+                                            <td id="tdGoalWeight" style="font-weight: bold; text-align: center;">90</td>
                                             <td id="tdGoalWeightedScore" style="font-weight: bold; text-align: center;"></td>
                                         </tr>
                                         <tr>
@@ -956,13 +956,13 @@
                                         <tr>
                                             <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; A. Core Competencies</td>
                                             <td id="tdCVScore" style="font-weight: bold; text-align: center;">0</td>
-                                            <td id="tdCVWeight" style="font-weight: bold; text-align: center;">15</td>
+                                            <td id="tdCVWeight" style="font-weight: bold; text-align: center;">5</td>
                                             <td id="tdCVWeightedScore" style="font-weight: bold; text-align: center;">0</td>
                                         </tr>
                                         <tr>
                                             <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; B. Leadership Competencies</td>
                                             <td id="tdLScore" style="font-weight: bold; text-align: center;">0</td>
-                                            <td id="tdLWeight" style="font-weight: bold; text-align: center;">15</td>
+                                            <td id="tdLWeight" style="font-weight: bold; text-align: center;">5</td>
                                             <td id="tdLWeightedScore" style="font-weight: bold; text-align: center;">0</td>
                                         </tr>
                                     </tbody>
@@ -984,19 +984,19 @@
                                         </tr>
                                         <tr>
                                             <td><b>4</b></td>
-                                            <td>EXCELLENT</td>
+                                            <td>EXCEEDS MOST</td>
                                         </tr>
                                         <tr>
                                             <td><b>3</b></td>
-                                            <td>GOOD</td>
+                                            <td>MEETS ALL</td>
                                         </tr>
                                         <tr>
                                             <td><b>2</b></td>
-                                            <td>SATISFACTORY</td>
+                                            <td>MEETING MOST</td>
                                         </tr>
                                         <tr>
                                             <td><b>1</b></td>
-                                            <td>UNSATISFACTORY</td>
+                                            <td>NEEDS IMPROVEMENT</td>
                                         </tr>
                                     </tbody>
                                 </table>
