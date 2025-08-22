@@ -796,7 +796,7 @@
                                             <tr>
                                                 <td><b>I. Goals</b></td>
                                                 <td id="tdGoalScore" style="font-weight: bold; text-align: center;"></td>
-                                                <td id="tdGoalWeight" style="font-weight: bold; text-align: center;">70</td>
+                                                <td id="tdGoalWeight" style="font-weight: bold; text-align: center;">90</td>
                                                 <td id="tdGoalWeightedScore" style="font-weight: bold; text-align: center;"></td>
                                             </tr>
                                             <tr>
@@ -805,13 +805,13 @@
                                             <tr>
                                                 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; A. Core Competencies</td>
                                                 <td id="tdCVScore" style="font-weight: bold; text-align: center;">0</td>
-                                                <td id="tdCVWeight" style="font-weight: bold; text-align: center;">15</td>
+                                                <td id="tdCVWeight" style="font-weight: bold; text-align: center;">5</td>
                                                 <td id="tdCVWeightedScore" style="font-weight: bold; text-align: center;">0</td>
                                             </tr>
                                             <tr>
                                                 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; B. Leadership Competencies</td>
                                                 <td id="tdLScore" style="font-weight: bold; text-align: center;">0</td>
-                                                <td id="tdLWeight" style="font-weight: bold; text-align: center;">15</td>
+                                                <td id="tdLWeight" style="font-weight: bold; text-align: center;">5</td>
                                                 <td id="tdLWeightedScore" style="font-weight: bold; text-align: center;">0</td>
                                             </tr>
                                         </tbody>
@@ -1037,5 +1037,5 @@
     <!-- Loading modal -->
 
     <script src="/../Scripts/CLSecurity.min.js"></script>
-    <script src="/../Scripts/RetrievePMR.min.js"></script>
+    <script src="/../Scripts/RetrievePMR.js"></script>
 </asp:Content>

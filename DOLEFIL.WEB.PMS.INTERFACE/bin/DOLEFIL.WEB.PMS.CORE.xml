@@ -831,7 +831,7 @@ DOLEFIL.WEB.PMS.CORE
  <param name="compDate">Completion date</param>
  <returns>1 if successful 0 if not</returns>
 </member>
-<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.UpdateHeaderScores(System.String,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.String,System.String,System.String)">
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserModule.UpdateHeaderScores(System.String,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.String,System.String,System.String)">
  <summary>
  This funtion updates header scores, pmr comments, pmr rates and goal 
  </summary>
@@ -1632,7 +1632,7 @@ DOLEFIL.WEB.PMS.CORE
  <param name="lastUpdate">Last updated by</param>
  <returns>1 if successful 0 if not</returns>
 </member>
-<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.UpdateHeaderScores(System.String,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.String,System.String,System.String,System.String)">
+<member name="M:DOLEFIL.WEB.PMS.CORE.UserAccess.UpdateHeaderScores(System.String,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.String,System.String,System.String,System.String)">
  <summary>
  This funtion updates header scores, pmr comments, pmr rates and goal 
  </summary>

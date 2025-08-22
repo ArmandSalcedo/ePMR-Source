@@ -141,6 +141,10 @@ function CheckCredentials(username, password) {
         },
         error: function (request, status, error) {
             alert(request.responseText);
+            swal({
+                type: 'error',
+                text: 'Please login again. Thank you'
+            });
         }
     });
 }
@@ -245,6 +249,14 @@ function InitSession(username) {
         dataType: "json",
         success: function (data) {
             var myData = JSON.parse(data.d);
+
+            console.log(myData.data[0]);
+            console.log(myData.data[0]["EmpID"]);
+            console.log(myData.data[0]["FirstName"]);
+            console.log(myData.data[0]["LastName"]);
+            console.log(myData.data[0]["JobLevel"]);
+            console.log(myData.data[0]["LastName"]);
+            console.log(myData.data[0]["SID"]);
 
             if (myData.err == '0') {
                 //Setting of localStorage
@@ -429,6 +441,7 @@ function GetAd(username) {
 */
 function redirectPage() {
 
+    //window.location.href = "/Forms/main.aspx";
     if (localStorage.getItem("pms_appYear") !== null) {
             $appYear = CLDecrypt(localStorage.getItem("pms_appYear"));
             if ($appYear == 'CY') {

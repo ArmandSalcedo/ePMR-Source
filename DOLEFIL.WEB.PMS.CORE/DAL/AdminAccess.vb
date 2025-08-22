@@ -2,6 +2,7 @@
 Option Explicit On
 
 Imports System.Data.SqlClient
+Imports System.Security.Principal
 
 Module AdminAccess
 
@@ -314,9 +315,30 @@ Module AdminAccess
     ''' </summary>
     ''' <returns>Employee list</returns>
     Public Function GetEmployees() As Structures.Response
+
         Dim employees As New Structures.Response
-        employees = sqlutil.executeQuery("SELECT a.[EvalYear],a.[PMRStatus],a.[EmpID],a.[EmpName],a.[LastName],a.[FirstName],a.[HireDate],a.[JobLevel],a.[Position],a.[Department],a.[Division],a.[SelfEmail],a.[Sec1Rate],a.[Sec2Rate],a.[Sec3Rate],a.[PMRRate],a.[PMRRateText],a.[PMRCommentsEMP],a.[PMRCommentsMGR],a.[ADAccount],a.[LineManager],a.[LineManager2],a.[PMRSentDate],a.[App1DateOfApproval],a.[App2DateOfApproval],a.[IDLineManager],a.[LineManagerEmail],a.[IDLineManager2],a.[LineManager2Email],BUGroup,UserDefined3 FROM vw_Employees a WHERE a.EvalYear = (SELECT EvalYear FROM tbl_pmr_t_Status WHERE Status = 'OPENED' OR IsRecentlyClosed = 1)")
-        Return employees
+        Dim data As New DataTable
+
+        Using cnn As New SqlConnection(Server.ServerConnection)
+            cnn.Open()
+            Dim cmd As New SqlCommand("sp_GetEmployees", cnn)
+            cmd.CommandType = CommandType.StoredProcedure
+            Dim da As New SqlDataAdapter(cmd)
+            da.Fill(data)
+
+            If data.Rows.Count > 0 Then
+                employees.err = "0"
+                employees.data = data
+            Else
+                employees.err = "1"
+            End If
+            cnn.Close()
+
+            Return employees
+        End Using
+        'Dim employees As New Structures.Response
+        'employees = sqlutil.executeQuery("SELECT a.[EvalYear],a.[PMRStatus],a.[EmpID],a.[EmpName],a.[LastName],a.[FirstName],a.[HireDate],a.[JobLevel],a.[Position],a.[Department],a.[Division],a.[SelfEmail],a.[Sec1Rate],a.[Sec2Rate],a.[Sec3Rate],a.[PMRRate],a.[PMRRateText],a.[PMRCommentsEMP],a.[PMRCommentsMGR],a.[ADAccount],a.[LineManager],a.[LineManager2],a.[PMRSentDate],a.[App1DateOfApproval],a.[App2DateOfApproval],a.[IDLineManager],a.[LineManagerEmail],a.[IDLineManager2],a.[LineManager2Email],BUGroup,UserDefined3 FROM vw_Employees a WHERE a.EvalYear = (SELECT EvalYear FROM tbl_pmr_t_Status WHERE Status = 'OPENED' OR IsRecentlyClosed = 1)")
+        'Return employees
     End Function
 
     ''' <summary>

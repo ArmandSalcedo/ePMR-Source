@@ -675,36 +675,36 @@ function InitWSGoalWeightValidation(rowIndex, totalRow) {
     for (i = 1; i <= totalRow; i++) {
         weightValue = parseFloat($('#GoalWeight' + i).val());
 
-        if ($('#goalType' + i).val() == 'Corp') {
-            existingWeightCorp = parseFloat($('#prgCorp').attr('aria-valuenow'));
-            progressValue = parseFloat((((weightValue + existingWeightCorp) / corpGuide)) * 100);
+        //if ($('#goalType' + i).val() == 'Corp') {
+        //    existingWeightCorp = parseFloat($('#prgCorp').attr('aria-valuenow'));
+        //    progressValue = parseFloat((((weightValue + existingWeightCorp) / corpGuide)) * 100);
 
-            if ((existingWeightCorp + weightValue) > corpGuide) {
-                $("#prgCorp").attr({
-                    "class": "progress-bar progress-bar-striped progress-bar-animated bg-danger",
-                    "aria-valuenow": weightValue + existingWeightCorp
-                });
-                $('#prgCorp').css('width', progressValue + '%');
-                $("#prgCorp").text(weightValue + existingWeightCorp);
-            }
-            else if ((existingWeightCorp + weightValue) == corpGuide) {
-                $("#prgCorp").attr({
-                    "class": "progress-bar progress-bar-striped progress-bar-animated bg-success",
-                    "aria-valuenow": weightValue + existingWeightCorp
-                });
-                $('#prgCorp').css('width', progressValue + '%');
-                $("#prgCorp").text(weightValue + existingWeightCorp);
-            }
-            else {
-                $("#prgCorp").attr({
-                    "class": "progress-bar progress-bar-striped progress-bar-animated bg-primary",
-                    "aria-valuenow": weightValue + existingWeightCorp
-                });
-                $('#prgCorp').css('width', progressValue + '%');
-                $("#prgCorp").text(weightValue + existingWeightCorp);
-            }
-        }
-        else if ($('#goalType' + i).val() == 'DivDept') {
+        //    if ((existingWeightCorp + weightValue) > corpGuide) {
+        //        $("#prgCorp").attr({
+        //            "class": "progress-bar progress-bar-striped progress-bar-animated bg-danger",
+        //            "aria-valuenow": weightValue + existingWeightCorp
+        //        });
+        //        $('#prgCorp').css('width', progressValue + '%');
+        //        $("#prgCorp").text(weightValue + existingWeightCorp);
+        //    }
+        //    else if ((existingWeightCorp + weightValue) == corpGuide) {
+        //        $("#prgCorp").attr({
+        //            "class": "progress-bar progress-bar-striped progress-bar-animated bg-success",
+        //            "aria-valuenow": weightValue + existingWeightCorp
+        //        });
+        //        $('#prgCorp').css('width', progressValue + '%');
+        //        $("#prgCorp").text(weightValue + existingWeightCorp);
+        //    }
+        //    else {
+        //        $("#prgCorp").attr({
+        //            "class": "progress-bar progress-bar-striped progress-bar-animated bg-primary",
+        //            "aria-valuenow": weightValue + existingWeightCorp
+        //        });
+        //        $('#prgCorp').css('width', progressValue + '%');
+        //        $("#prgCorp").text(weightValue + existingWeightCorp);
+        //    }
+        //}
+        if ($('#goalType' + i).val() == 'DivDept') {
             existingWeightDivDept = parseFloat($('#prgDivDept').attr('aria-valuenow'));
             progressValue = parseFloat((((weightValue + existingWeightDivDept) / divDeptGuide)) * 100);
 
@@ -732,6 +732,9 @@ function InitWSGoalWeightValidation(rowIndex, totalRow) {
                 $('#prgDivDept').css('width', progressValue + '%');
                 $("#prgDivDept").text(weightValue + existingWeightDivDept);
             }
+            $weightedScore = ($('#GoalWeight' + i).val() / 100) * $('#MgrRate' + i).val();
+            $('#WeightedScore' + i).val($weightedScore.toFixed(2));
+            totalWeightedScore = totalWeightedScore + $weightedScore;
         }
 
         else if ($('#goalType' + i).val() == 'Ind') {
@@ -762,10 +765,10 @@ function InitWSGoalWeightValidation(rowIndex, totalRow) {
                 $('#prgInd').css('width', progressValue + '%');
                 $("#prgInd").text(weightValue + existingWeightInd);
             }
-        }
-        $weightedScore = ($('#GoalWeight' + i).val() / 100) * $('#MgrRate' + i).val();
-        $('#WeightedScore' + i).val($weightedScore.toFixed(2));
-        totalWeightedScore = totalWeightedScore + $weightedScore;
+            $weightedScore = ($('#GoalWeight' + i).val() / 100) * $('#MgrRate' + i).val();
+            $('#WeightedScore' + i).val($weightedScore.toFixed(2));
+            totalWeightedScore = totalWeightedScore + $weightedScore;
+        } 
     }
 
     $('#tdSec1WeighTotal').text(totalWeightedScore.toFixed(2));

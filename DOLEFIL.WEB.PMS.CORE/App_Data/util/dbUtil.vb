@@ -1,10 +1,13 @@
-﻿Imports System.Data.SqlClient
+﻿Imports System.Data.Odbc
+Imports System.Data.SqlClient
 
 Public Class Settings
 
     Public Shared ReadOnly Property ServerConnection() As String
         Get
-            Return "Data Source=206.101.216.183;Initial Catalog=PMRPRD;User ID=hrpro;PWD=D0l3philippines"
+            Dim DBConnection As New SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings("DatabaseMSSql").ConnectionString)
+            Dim value = DBConnection.ConnectionString
+            Return value
             'Return "Server=pol-dfl-sql2\MSSQLPRD; Database=PMRPRD; Integrated Security=SSPI;"
         End Get
     End Property
@@ -234,6 +237,35 @@ Public Class dbUtil
         rt.columns = collist
 
 
+        Return rt
+    End Function
+
+    Public Shared Function executeSQLQueryV2(ByVal sql As String) As ReturnDatable
+        Dim ret As New DataTable
+        Dim rt As New ReturnDatable
+
+        Dim collist As List(Of String) = New List(Of String)
+        Dim rowlist As List(Of String) = New List(Of String)
+
+        Using cnn As New SqlConnection(Server.ServerConnection)
+            cnn.Open()
+            Dim da As New SqlDataAdapter(New SqlCommand(sql, cnn))
+            Dim ds As New DataTable
+            da.Fill(ds)
+            ret = ds
+            cnn.Close()
+        End Using
+
+        ReDim rt.dt(ret.Rows.Count - 1, ret.Columns.Count - 1)
+        For j As Integer = 0 To ret.Rows.Count - 1
+            For c As Integer = 0 To ret.Columns.Count - 1
+                rt.dt(j, c) = ret.Rows(j).Item(c).ToString()
+            Next
+        Next
+        For c As Integer = 0 To ret.Columns.Count - 1
+            collist.Add(ret.Columns(c).ColumnName)
+        Next
+        rt.columns = collist
         Return rt
     End Function
 

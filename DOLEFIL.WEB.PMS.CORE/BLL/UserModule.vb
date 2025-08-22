@@ -578,12 +578,12 @@ Public Module UserModule
     ''' <param name="PMRCommentsEMP">PMR Comments by employee</param>
     ''' <param name="PMRCommentsMGR">PMR Comments by </param>
     ''' <returns>1 if successful 0 if not</returns>
-    Public Function UpdateHeaderScores(ByVal empId As String, ByVal sec1Rate As Decimal, ByVal sec1CorpWeight As Decimal, ByVal sec1DeptWeight As Decimal, ByVal sec1IndWeight As Decimal, ByVal sec2Rate As Decimal, ByVal sec3Rate As Decimal, ByVal pmrRate As Decimal, ByVal pmrRateText As String, ByVal PMRCommentsEMP As String, PMRCommentsMGR As String) As String
+    Public Function UpdateHeaderScores(ByVal empId As String, ByVal sec1Rate As Decimal, ByVal sec1CorpWeight As Decimal, ByVal sec1DivWeight As Decimal, ByVal sec1DeptWeight As Decimal, ByVal sec1IndWeight As Decimal, ByVal sec2Rate As Decimal, ByVal sec3Rate As Decimal, ByVal pmrRate As Decimal, ByVal pmrRateText As String, ByVal PMRCommentsEMP As String, PMRCommentsMGR As String) As String
         Dim status As String
 
         Try
             Dim lastUpdate = AdminModule.GetWindowsUsername()
-            status = UserAccess.UpdateHeaderScores(empId, sec1Rate, sec1CorpWeight, sec1DeptWeight, sec1IndWeight, sec2Rate, sec3Rate, pmrRate, pmrRateText, PMRCommentsEMP, PMRCommentsMGR, lastUpdate)
+            status = UserAccess.UpdateHeaderScores(empId, sec1Rate, sec1CorpWeight, sec1DivWeight, sec1DeptWeight, sec1IndWeight, sec2Rate, sec3Rate, pmrRate, pmrRateText, PMRCommentsEMP, PMRCommentsMGR, lastUpdate)
         Catch ex As Exception
             Return ex.Message
         End Try

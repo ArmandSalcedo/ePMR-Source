@@ -164,7 +164,25 @@
         });
     });
 
+    //$('#navBar').hide();
 
+    var isHidden = 0;
+
+    setTimeout(function () {
+        $('#btnList').on('click', function () {
+            if (isHidden == 1) {
+                $('#navBar').show();
+                $('#mainContent').removeClass('col-12');
+                $('#mainContent').addClass('col-10');
+                isHidden = 0;
+            } else {
+                $('#navBar').hide();
+                $('#mainContent').removeClass('col-10');
+                $('#mainContent').addClass('col-12');
+                isHidden = 1;
+            }
+        });
+    }, 3000);
 });
 function EditAccess() {
 
