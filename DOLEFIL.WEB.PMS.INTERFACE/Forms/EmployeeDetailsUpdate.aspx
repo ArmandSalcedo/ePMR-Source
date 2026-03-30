@@ -18,6 +18,10 @@
             cursor: pointer;
         }
 
+        #LogoutAll:hover {
+            cursor: pointer;
+        }   
+
         #UploadPMR:hover {
             cursor: pointer;
         }        
@@ -86,8 +90,14 @@
                     <div class="col-md-6">
                         Employees
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-md-1">
                     </div>
+                    <div class="col-md-1">
+                       <div id="LogoutAll" style="font-size: 10px;">
+                           <i class="fa fa-power-off" aria-hidden="true"></i>
+                           Logout All
+                       </div>
+                   </div>
                     <div class="col-md-1">
                         <div id="UploadPMR" style="font-size: 10px;">
                             <i class="fa fa-upload" aria-hidden="true"></i>
@@ -598,6 +608,6 @@
 
     <!-- Loading modal -->
     <script src="../Scripts/excellib.min.js"></script>
-    <script src="/../Scripts/EmployeeDetailsUpdate.js?v=2024.5.28.1"></script>
+    <script src="/../Scripts/EmployeeDetailsUpdate.js?v=<%=ConfigurationManager.AppSettings("VersionNumber")%>"></script>
 
 </asp:Content>

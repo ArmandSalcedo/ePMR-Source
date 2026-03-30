@@ -286,6 +286,8 @@
                         </div>
                     </div>
                 </div>
+               <%-- <div>Logged In Time <span id="LoggedInTime">24:00:00</span></div>
+                <div>Current Time <span id="CurrentTime">24:00:00</span></div>--%>
             </div>
             <div class="col-10">
                 <div id="pmrHeader" class="pmsheader hidden animated fadeIn" style="margin-top: 1px;">
@@ -762,5 +764,5 @@
     </div>
     <!-- Loading modal -->
 
-    <script src="/../Scripts/MidYear.js"></script>
+    <script src="/../Scripts/MidYear.js?v=<%=ConfigurationManager.AppSettings("VersionNumber")%>"></script>
 </asp:Content>

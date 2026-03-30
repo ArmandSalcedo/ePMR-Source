@@ -1154,6 +1154,6 @@
 
     <!-- My Script -->
 
-    <script src="/../Scripts/Section1.js?v=2024.5.30"></script>
+    <script src="/../Scripts/Section1.js?v=<%=ConfigurationManager.AppSettings("VersionNumber")%>"></script>
 
 </asp:Content>

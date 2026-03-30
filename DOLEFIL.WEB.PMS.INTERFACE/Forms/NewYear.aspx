@@ -783,5 +783,5 @@
     </div>
     <!-- Loading modal -->
 
-    <script src="/../Scripts/NewYear.js"></script>
+    <script src="/../Scripts/NewYear.js?v=<%=ConfigurationManager.AppSettings("VersionNumber")%>"></script>
 </asp:Content>

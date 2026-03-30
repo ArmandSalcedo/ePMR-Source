@@ -322,6 +322,19 @@ function InitEmployeeDetails() {
         $('#mdlUpload').modal('show');
     });
 
+    $('#LogoutAll').on('click', function () {
+        swal({
+            text: 'Are you sure you want to log-out all employees?',
+            type: 'info',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Confirm'
+        }).then(function () {
+            LogoutAllEmployees();
+        })
+    })
+
     $('#mdlChangePMRStatus').on('hidden.bs.modal', function () {
         $('#txtEmployeeId').val('');
         $('#cbxPMRStatus').val('None');
@@ -898,6 +911,32 @@ function UpdatePMRStatus(empId, pmsStatus) {
 //        });
 //    });
 //}
+
+function LogoutAllEmployees() {
+    $.ajax({
+        type: "POST",
+        url: "/../Service/Portal.asmx/LogoutAllEmployees",
+        data: JSON.stringify(),
+        contentType: "application/json; charset=utf-8",
+        dataType: "json",
+        async: false,
+        success: function (data) {
+            if (data.d = '1') {
+                swal({
+                    type: 'success',
+                    text: 'All employees has been successfuly logged out'
+                });
+                $('#btnLogout').click();
+                setInterval(function () {
+                    $('.swal2-confirm').click();
+                }, 1000);
+            }
+        },
+        error: function (request, status, error) {
+            alert(request.responseText);
+        }
+    });
+}
 
 function UpdatePMRStatusWithNotif(empId, pmsStatus) {
 
