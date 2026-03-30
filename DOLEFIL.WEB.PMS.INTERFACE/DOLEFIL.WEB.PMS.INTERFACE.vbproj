@@ -148,6 +148,7 @@
     <Content Include="Forms\CompetencyModules.aspx" />
     <Content Include="Forms\EmployeeDetailsUpdate.aspx" />
     <Content Include="Forms\itsecurity.aspx" />
+    <Content Include="Forms\main.aspx" />
     <Content Include="Forms\MidYear.aspx" />
     <Content Include="Forms\MYReview.aspx" />
     <Content Include="Forms\NewYear.aspx" />
@@ -1013,6 +1014,7 @@
     <Content Include="Scripts\Index.min.js">
       <DependentUpon>Index.js</DependentUpon>
     </Content>
+    <Content Include="Scripts\main.js" />
     <Content Include="Scripts\MidYear.js" />
     <Content Include="Scripts\MidYear.min.js">
       <DependentUpon>MidYear.js</DependentUpon>
@@ -1130,6 +1132,13 @@
     </Compile>
     <Compile Include="Forms\itsecurity.aspx.vb">
       <DependentUpon>itsecurity.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Forms\main.aspx.designer.vb">
+      <DependentUpon>main.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\main.aspx.vb">
+      <DependentUpon>main.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="Forms\MidYear.aspx.designer.vb">

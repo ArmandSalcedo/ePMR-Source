@@ -120,6 +120,7 @@
                 <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
+                <i id="btnList" class="fa fa-list rotate"></i>
                 <a class="navbar-brand" href="#">
                     <img src="/Images/DoleLogo.png" width="80" height="40" class="d-inline-block align-top" alt="" />
                     <span class="menu-collapsed" id="PMRTitle" style="font-weight: bold;">Performance Management Review</span>

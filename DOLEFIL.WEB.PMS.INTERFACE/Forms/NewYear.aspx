@@ -222,7 +222,7 @@
 
     <div class="container-fluid">
         <div class="row" style="margin-top: 2cm;">
-            <div class="col-2">
+            <div id="navBar" class="col-2">
                 <div class="card" style="margin-bottom: 10px;">
                     <div id="menubutton" class="card-header mb-0 pb-0" role="tab">
                         <div class="row mt-0 pt-0" style="color: #fff">
@@ -287,7 +287,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-10">
+            <div id="mainContent" class="col-10">
                 <div id="pmrHeader" class="pmsheader hidden animated fadeIn" style="margin-top: 1px;">
                     <div class="bordered" style="padding: 5px 5px 5px 5px; margin-bottom: 10px; font-size: 11px;">
                         <div class="colored2">
@@ -522,7 +522,11 @@
                                 <tr>
                                     <th>Goal Type</th>
                                     <th>Goal Description</th>
-                                    <th>Performance Measures</th>
+                                     <th>Performance Measures 1</th>
+                                     <th>Performance Measures 2</th>
+                                     <th>Performance Measures 3</th>
+                                     <th>Performance Measures 4</th>
+                                     <th>Performance Measures 5</th>
                                     <th>Completion Date</th>
                                     <th>% Weight</th>
                                 </tr>
@@ -549,14 +553,30 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="form-group row" style="height: 10px; margin-bottom: 30px;">
-                                    <div class="col-md-12" style="text-align: center;">
-                                        <label for="prgDivDept" style="font-size: 11px;">Dept/Div</label>
-                                        <div class="progress">
-                                            <div id="prgDivDept" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
-                                        </div>
-                                    </div>
-                                </div>
+                            <div id="prgBarDivDept" class="form-group row" style="height: 10px; margin-bottom: 30px;">
+                                 <div class="col-md-12" style="text-align: center;">
+                                     <label for="prgDept" style="font-size: 11px;">DivDept</label>
+                                     <div class="progress">
+                                         <div id="prgDivDept" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                     </div>
+                                 </div>
+                             </div>
+                              <div id="prgBarDept" class="form-group row" style="height: 10px; margin-bottom: 30px;">
+                                  <div class="col-md-12" style="text-align: center;">
+                                      <label for="prgDiv" style="font-size: 11px;">Div</label>
+                                      <div class="progress">
+                                          <div id="prgDiv" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                      </div>
+                                  </div>
+                              </div>
+                              <div id="prgBarDiv" class="form-group row" style="height: 10px; margin-bottom: 30px;">
+                                  <div class="col-md-12" style="text-align: center;">
+                                      <label for="prgDept" style="font-size: 11px;">Dept</label>
+                                      <div class="progress">
+                                          <div id="prgDept" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                      </div>
+                                  </div>
+                              </div>
                                 <div class="form-group row" style="height: 10px; margin-bottom: 30px;">
 
                                     <div class="col-md-12" style="text-align: center;">
@@ -586,16 +606,54 @@
                                                 <label class="lead" id="tdCorpGuide" style="font-size: 11px; text-align: center; padding: 0;">0</label>
                                             </td>
                                         </tr>
-                                        <tr>
-                                            <td>DivDept</td>
-                                            <td>
-                                                <label class="lead" id="tdDivDeptGuide" style="font-size: 11px; text-align: center; padding: 0;">0</label>
-                                            </td>
-                                        </tr>
+                                         <tr>
+                                             <td style="vertical-align: middle;">Div</td>
+                                             <td>
+                                                 <input type="text" id="tdDivGuide" class="form-control numbers-only" disabled="disabled" style="width: 70%; margin-left: 25px; font-size: 15px; font-weight: bold; text-align: center;" value="0"/>
+                                             </td>
+                                         </tr>
+                                         <tr>
+                                             <td style="vertical-align: middle;">Dept</td>
+                                             <td>
+                                                 <input type="text" id="tdDeptGuide" class="form-control numbers-only" disabled="disabled" style="width: 70%; margin-left: 25px; font-size: 15px; font-weight: bold; text-align: center;" value="0"/>
+                                             </td>
+                                         </tr>
                                         <tr>
                                             <td>Ind</td>
                                             <td>
-                                                <label class="lead" id="tdIndGuide" style="font-size: 11px; text-align: center; padding: 0;">0</label>
+                                                <input type="text" id="tdIndGuide" class="form-control numbers-only" disabled="disabled" style="width: 70%; margin-left: 25px; font-size: 15px; font-weight: bold; text-align: center;" value="0"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <table id="tblSection1GuideDirector" class="table table-sm table-bordered table-striped" style="width: 100%; font-size: 9px;">
+                                    <thead>
+                                        <tr>
+                                            <th>Weight
+                                            </th>
+                                            <th>Distribution
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody style="text-align: center;">
+                                        <tr>
+                                        </tr>
+                                        <tr style="display:none;">
+                                            <td>Corp</td>
+                                            <td>
+                                                <label class="lead" id="tdCorpGuideDirector" style="font-size: 11px; text-align: center; padding: 0;">0</label>
+                                            </td>
+                                        </tr>
+                                         <tr>
+                                             <td style="vertical-align: middle;">DivDept</td>
+                                             <td>
+                                                 <input type="text" id="tdDivDeptGuide" class="form-control numbers-only" disabled="disabled" style="width: 70%; margin-left: 25px; font-size: 15px; font-weight: bold; text-align: center;" value="0"/>
+                                             </td>
+                                         </tr>
+                                        <tr>
+                                            <td>Ind</td>
+                                            <td>
+                                                <input type="text" id="tdIndGuideDirector" class="form-control numbers-only" disabled="disabled" style="width: 70%; margin-left: 25px; font-size: 15px; font-weight: bold; text-align: center;" value="0"/>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -646,9 +704,9 @@
                             <thead class="table-primary">
                                 <tr>
                                     <th>Performance Expectation</th>
-                                    <th>Competency/Functional Responsibility</th>
+                                    <th>Competency</th>
                                     <th>Developmental Activity</th>
-                                    <th>Activity Deadline</th>
+                                    <th>Activity Details</th>
                                 </tr>
                             </thead>
                             <tbody class="table-hover table-striped">
@@ -777,6 +835,24 @@
             z-index: 100;
             opacity: 1;
         }
+
+         #btnList {
+            cursor: pointer;
+         }
+
+         #navBar {
+              -moz-transition: all .3s linear;
+              -webkit-transition: all .3s linear;
+              transition: all .3s linear;
+         }
+
+         .dataTables_scrollHeadInner {
+             width: 100% !important;
+         }
+
+         div.dataTables_scrollHead table.table-bordered {
+              width: 100% !important;
+         }
     </style>
     <div id="loadingDiv">
         <img src="/../Images/Double%20Ring.gif" class="plus" />

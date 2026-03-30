@@ -222,7 +222,7 @@
 
     <div class="container-fluid">
         <div class="row" style="margin-top: 2cm;">
-            <div class="col-2">
+            <div  id="navBar" class="col-2">
                 <div class="card" style="margin-bottom: 10px;">
                     <div id="menubutton" class="card-header mb-0 pb-0" role="tab">
                         <div class="row mt-0 pt-0" style="color: #fff">
@@ -289,7 +289,8 @@
                <%-- <div>Logged In Time <span id="LoggedInTime">24:00:00</span></div>
                 <div>Current Time <span id="CurrentTime">24:00:00</span></div>--%>
             </div>
-            <div class="col-10">
+             <div id="mainContent" class="col-10">
+
                 <div id="pmrHeader" class="pmsheader hidden animated fadeIn" style="margin-top: 1px;">
                     <div class="bordered" style="padding: 5px 5px 5px 5px; margin-bottom: 10px; font-size: 11px;">
                         <div class="colored2">
@@ -524,7 +525,11 @@
                                 <tr>
                                     <th>Goal Type</th>
                                     <th>Goal Description</th>
-                                    <th>Performance Measures</th>
+                                    <th>Performance Measures1</th>
+                                    <th>Performance Measures2</th>
+                                    <th>Performance Measures3</th>
+                                    <th>Performance Measures4</th>
+                                    <th>Performance Measures5</th>
                                     <th>Completion Date</th>
                                     <th>% Weight</th>
                                     <th>Status</th>
@@ -545,6 +550,7 @@
                         <div class="container form-group row" style="margin-top: 15px;">
                             <div class="col-3" id="divGoalWeight">
                                 <div class="form-group row" style="height: 10px; margin-bottom: 30px;display:none;">
+
                                     <div class="col-12" style="text-align: center;">
                                         <label for="prgCorp" style="font-size: 11px;">Corporate</label>
                                         <div class="progress">
@@ -552,16 +558,32 @@
                                         </div>
                                     </div>
                                 </div>
+                            <div id="prgBarDivDept" class="form-group row" style="height: 10px; margin-bottom: 30px;">
+                                 <div class="col-md-12" style="text-align: center;">
+                                     <label for="prgDept" style="font-size: 11px;">DivDept</label>
+                                     <div class="progress">
+                                         <div id="prgDivDept" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                     </div>
+                                 </div>
+                             </div>
+                            <div id="prgBarDiv" class="form-group row" style="height: 10px; margin-bottom: 30px;">
+                                 <div class="col-md-12" style="text-align: center;">
+                                     <label for="prgDept" style="font-size: 11px;">Dept</label>
+                                     <div class="progress">
+                                         <div id="prgDept" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                     </div>
+                                 </div>
+                             </div>
+                              <div id="prgBarDept" class="form-group row" style="height: 10px; margin-bottom: 30px;">
+                                  <div class="col-md-12" style="text-align: center;">
+                                      <label for="prgDiv" style="font-size: 11px;">Div</label>
+                                      <div class="progress">
+                                          <div id="prgDiv" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                      </div>
+                                  </div>
+                              </div>
                                 <div class="form-group row" style="height: 10px; margin-bottom: 30px;">
 
-                                    <div class="col-md-12" style="text-align: center;">
-                                        <label for="prgDivDept" style="font-size: 11px;">Dept/Div</label>
-                                        <div class="progress">
-                                            <div id="prgDivDept" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="form-group row" style="height: 10px; margin-bottom: 30px;">
                                     <div class="col-md-12" style="text-align: center;">
                                         <label for="prgInd" style="font-size: 11px;">Individual</label>
                                         <div class="progress" style="margin-bottom: 10px;">
@@ -571,7 +593,7 @@
                                 </div>
                             </div>
                             <div class="col-2">
-                                <table id="tblSection1Guide" class="table table-sm table-bordered table-striped" style="width: 100%; font-size: 11px;">
+                                <table id="tblSection1Guide" class="table table-sm table-bordered table-striped" style="width: 100%; font-size: 9px;">
                                     <thead>
                                         <tr>
                                             <th>Weight
@@ -583,28 +605,88 @@
                                     <tbody style="text-align: center;">
                                         <tr>
                                         </tr>
-                                         <tr style="display:none;">
+                                        <tr style="display:none;">
                                             <td>Corp</td>
                                             <td>
-                                                <label class="lead" id="tdCorpGuide" style="font-size: 11px; vertical-align: middle; text-align: center; padding: 0;">0</label></td>
+                                                <label class="lead" id="tdCorpGuide" style="font-size: 11px; text-align: center; padding: 0;">0</label>
+                                            </td>
                                         </tr>
+                                         <tr>
+                                             <td style="vertical-align: middle;">Dept</td>
+                                             <td>
+                                                 <input type="text" id="tdDeptGuide" class="form-control numbers-only" disabled="disabled" style="width: 70%; margin-left: 25px; font-size: 15px; font-weight: bold; text-align: center;" value="0"/>
+                                             </td>
+                                         </tr>
                                         <tr>
-                                            <td>DivDept</td>
+                                            <td style="vertical-align: middle;">Div</td>
                                             <td>
-                                                <label class="lead" id="tdDivDeptGuide" style="font-size: 11px; vertical-align: middle; text-align: center; padding: 0;">0</label></td>
+                                                <input type="text" id="tdDivGuide" class="form-control numbers-only" disabled="disabled" style="width: 70%; margin-left: 25px; font-size: 15px; font-weight: bold; text-align: center;" value="0"/>
+                                            </td>
                                         </tr>
                                         <tr>
                                             <td>Ind</td>
                                             <td>
-                                                <label class="lead" id="tdIndGuide" style="font-size: 11px; vertical-align: middle; text-align: center; padding: 0;">0</label></td>
+                                                <input type="text" id="tdIndGuide" class="form-control numbers-only" disabled="disabled" style="width: 70%; margin-left: 25px; font-size: 15px; font-weight: bold; text-align: center;" value="0"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <table id="tblSection1GuideDirector" class="table table-sm table-bordered table-striped" style="width: 100%; font-size: 9px;">
+                                    <thead>
+                                        <tr>
+                                            <th>Weight
+                                            </th>
+                                            <th>Distribution
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody style="text-align: center;">
+                                        <tr>
+                                        </tr>
+                                        <tr style="display:none;">
+                                            <td>Corp</td>
+                                            <td>
+                                                <label class="lead" id="tdCorpGuideDirector" style="font-size: 11px; text-align: center; padding: 0;">0</label>
+                                            </td>
+                                        </tr>
+                                         <tr>
+                                             <td style="vertical-align: middle;">DivDept</td>
+                                             <td>
+                                                 <input type="text" id="tdDivDeptGuide" class="form-control numbers-only" disabled="disabled" style="width: 70%; margin-left: 25px; font-size: 15px; font-weight: bold; text-align: center;" value="0"/>
+                                             </td>
+                                         </tr>
+                                        <tr>
+                                            <td>Ind</td>
+                                            <td>
+                                                <input type="text" id="tdIndGuideDirector" class="form-control numbers-only" disabled="disabled" style="width: 70%; margin-left: 25px; font-size: 15px; font-weight: bold; text-align: center;" value="0"/>
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
                             <div class="col-5"></div>
-                            <div class="col-2">
-                            </div>
-                                  <textarea id="json-result" style="display:none;height:500px;width:350px;"></textarea>
+                            <%--<div class="col-2">
+                                <table id="tblSection1TotalScore" class="table table-sm table-bordered table-striped" style="font-size: 11px;">
+                                    <tbody class="table-striped" style="text-align: center;">
+                                        <tr>
+                                            <td>Total Weighted Score:</td>
+                                            <td>
+                                                <label class="lead" id="tdSec1WeighTotal" style="font-size: 20px; text-align: center;">0</label></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Assigned(%):</td>
+                                            <td>
+                                                <label class="lead" id="tdAssigned" style="font-size: 20px; text-align: center;">70</label></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Section 1 Score</td>
+                                            <td>
+                                                <label class="lead" id="tdSection1Score" style="font-size: 20px; text-align: center;">0.00</label></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>--%>
+                 <textarea id="json-result" style="display:none;height:500px;width:350px;"></textarea>
                         </div>
                     </div>
                 </div>
@@ -757,6 +839,18 @@
             margin: 0 auto;
             z-index: 100;
             opacity: 1;
+        }
+
+         .dataTables_scrollHeadInner {
+             width: 100% !important;
+         }
+
+         div.dataTables_scrollHead table.table-bordered {
+              width: 100% !important;
+         }
+
+        #btnList {
+            cursor: pointer !important;
         }
     </style>
     <div id="loadingDiv">

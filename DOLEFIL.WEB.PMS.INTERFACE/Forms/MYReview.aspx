@@ -218,7 +218,7 @@
 
     <div class="container-fluid">
         <div class="row" style="margin-top: 2cm;">
-            <div class="col-2">
+            <div id="navBar" class="col-2">
                 <div class="card" style="margin-bottom: 10px;">
                     <div id="menubutton" class="card-header mb-0 pb-0" role="tab">
                         <div class="row mt-0 pt-0" style="color: #fff">
@@ -283,7 +283,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-10">
+            <div id="mainContent" class="col-10">
                 <div id="pmrHeader" class="pmsheader hidden animated fadeIn" style="margin-top: 1px;">
                     <div class="bordered" style="padding: 5px 5px 5px 5px; margin-bottom: 10px; font-size: 11px;">
                         <div class="colored2">
@@ -334,6 +334,7 @@
                                     <input readonly class="form-control form-control-plaintext" type="text" id="txtEmpId">
                                 </div>
                             </div>
+                            <script src="../Scripts/itsecurity.js"></script>
 
                             <div class="row">
                                 <label for="txtLastName" class="col-1 col-form-label form-control-plaintext" style="font-weight: bold;">Last Name:</label>
@@ -520,15 +521,19 @@
                         </div>
                         <table id="tblSection1" class="table table-sm table-bordered" style="width: 100%; font-size: 12px;">
                             <thead class="table-primary">
-                                <tr>
-                                    <th>Goal Type</th>
-                                    <th>Goal Description</th>
-                                    <th>Performance Measures</th>
-                                    <th>Completion Date</th>
-                                    <th>% Weight</th>
-                                    <th>Status</th>
-                                    <th>Remarks</th>
-                                </tr>
+                                 <tr>
+                                     <th>Goal Type</th>
+                                     <th>Goal Description</th>
+                                     <th>Performance Measures1</th>
+                                     <th>Performance Measures2</th>
+                                     <th>Performance Measures3</th>
+                                     <th>Performance Measures4</th>
+                                     <th>Performance Measures5</th>
+                                     <th>Completion Date</th>
+                                     <th>% Weight</th>
+                                     <th>Status</th>
+                                     <th>Remarks</th>
+                                 </tr>
                             </thead>
                             <tbody style="font-size: 8px;">
                             </tbody>
@@ -785,6 +790,24 @@
             margin: 0 auto;
             z-index: 100;
             opacity: 1;
+        }
+
+        #btnList {
+            cursor: pointer;
+         }
+
+        #navBar {
+            -moz-transition: all .3s linear;
+            -webkit-transition: all .3s linear;
+            transition: all .3s linear;
+        }
+
+        .dataTables_scrollHeadInner {
+            width: 100% !important;
+        }
+
+        div.dataTables_scrollHead table.table-bordered {
+            width: 100% !important;
         }
     </style>
     <div id="loadingDiv">

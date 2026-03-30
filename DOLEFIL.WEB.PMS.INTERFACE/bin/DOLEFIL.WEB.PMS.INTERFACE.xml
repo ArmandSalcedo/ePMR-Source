@@ -80,6 +80,15 @@ Auto-generated field.
 To modify move field declaration from designer file to code-behind file.
 </remarks>
 </member>
+<member name="F:DOLEFIL.WEB.PMS.INTERFACE.main._form1">
+<summary>
+form1 control.
+</summary>
+<remarks>
+Auto-generated field.
+To modify move field declaration from designer file to code-behind file.
+</remarks>
+</member>
 <member name="F:DOLEFIL.WEB.PMS.INTERFACE.Reports._btnGenerate">
 <summary>
 btnGenerate control.
@@ -398,7 +407,7 @@ To modify move field declaration from designer file to code-behind file.
  <param name="pmsStatus">PMR Status</param>
  <returns>1 if successful 0 if not</returns>
 </member>
-<member name="M:DOLEFIL.WEB.PMS.INTERFACE.User.UpdateEmployeeDetails(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+<member name="M:DOLEFIL.WEB.PMS.INTERFACE.User.UpdateEmployeeDetails(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
  <summary>
  This function updates the records of a particular employee
  </summary>
@@ -852,7 +861,7 @@ To modify move field declaration from designer file to code-behind file.
  <param name="compDate">Completion date</param>
  <returns>1 if successful 0 if not</returns>
 </member>
-<member name="M:DOLEFIL.WEB.PMS.INTERFACE.User.UpdateHeaderScores(System.String,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.String,System.String,System.String)">
+<member name="M:DOLEFIL.WEB.PMS.INTERFACE.User.UpdateHeaderScores(System.String,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.String,System.String,System.String)">
  <summary>
  This funtion updates header scores, pmr comments, pmr rates and goal 
  </summary>

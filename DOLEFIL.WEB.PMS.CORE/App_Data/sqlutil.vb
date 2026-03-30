@@ -8,7 +8,10 @@ Public Class Server
             'Return "Server=206.101.216.77\MSSQLPRD; Database=PMRPRD; Integrated Security=SSPI;"
             'Return "Data Source=206.101.216.77\MSSQLPRD;Initial Catalog=PMRPRD;User ID=admn;PWD=dole.2018"
             ' Return "Data Source=206.101.216.231\MSSQLPRD;Initial Catalog=PMRPRD;User ID=TNAUser;PWD=D0l3philippines"
-            Return "Data Source=206.101.216.183;Initial Catalog=PMRPRDDTA;User ID=hrpro;PWD=D0l3philippines"
+            'Return "Data Source=206.101.216.183;Initial Catalog=PMRPRD;User ID=hrpro;PWD=D0l3philippines"
+            Dim DBConnection As New SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings("DatabaseMSSql").ConnectionString)
+            Dim value = DBConnection.ConnectionString
+            Return value
         End Get
     End Property
 

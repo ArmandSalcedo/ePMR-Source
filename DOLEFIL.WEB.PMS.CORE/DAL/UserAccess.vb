@@ -45,6 +45,16 @@ Module UserAccess
         Return goals
     End Function
 
+    Public Function GetCoreLeadership(ByVal empId As String, ByVal evalYearParam As String) As Structures.Response
+        empId = empId.Replace("'", "''")
+        Dim goals As New Structures.Response
+
+        '''goals = sqlutil.executeQuery("SELECT [EvalYear] ,[EmpID] ,[LineNumber], [JobLevel], [AppYear], [GoalType], [GoalDesc], [GoalMeasure], [GoalResult], [CompDate], GoalWeight, [SelfRate], [MgrRate], [Status], [Remarks] FROM vw_GoalsDetails WHERE (EmpID = '" & empId & "') AND (GoalType = 'Corp' OR  GoalType = 'DivDept' OR	GoalType = 'Ind') AND EvalYear = '" & evalYearParam & "' ORDER BY LineNumber")
+        goals = sqlutil.executeQuery("EXEC sp_GetCoreLeadership '" & empId & "','" & evalYearParam & "'")
+
+        Return goals
+    End Function
+
     ''' <summary>
     ''' This function gets the list of goals of a particular employee 
     ''' when pmr review is close
@@ -75,7 +85,7 @@ Module UserAccess
         evalYear = GetEvalYear()
         evalYearParam = evalYear.data.Rows(0)(0).ToString
 
-        idp = sqlutil.executeQuery("SELECT [LineNumber], [GoalDesc] AS PerformanceExpectation, [GoalMeasure] AS CompetencyFunctional, [GoalResult] AS DevelopmentalActivity, [CompDate] AS ActivityDeadline, [Status], [Remarks] FROM vw_GoalsDetails WHERE(EmpID = '" & empId & "') AND (GoalType = 'IDP') AND EvalYear = '" & evalYearParam & "' ORDER BY LineNumber")
+        idp = sqlutil.executeQuery("SELECT [LineNumber], [GoalDesc] AS PerformanceExpectation, [GoalMeasure] AS CompetencyFunctional, [GoalResult] AS DevelopmentalActivity, [CompDate] AS ActivityDeadline, [Status], [Remarks], [Others] FROM vw_GoalsDetails WHERE(EmpID = '" & empId & "') AND (GoalType = 'IDP') AND EvalYear = '" & evalYearParam & "' ORDER BY LineNumber")
 
         Return idp
     End Function
@@ -652,7 +662,7 @@ Module UserAccess
     ''' <param name="PMRCommentsMGR">PMR Comments by </param>
     ''' <param name="lastUpdate">Last updated by</param>
     ''' <returns>1 if successful 0 if not</returns>
-    Public Function UpdateHeaderScores(ByVal empId As String, ByVal sec1Rate As Decimal, ByVal sec1CorpWeight As Decimal, ByVal sec1DeptWeight As Decimal, ByVal sec1IndWeight As Decimal, ByVal sec2Rate As Decimal, ByVal sec3Rate As Decimal, ByVal pmrRate As Decimal, ByVal pmrRateText As String, ByVal PMRCommentsEMP As String, PMRCommentsMGR As String, ByVal lastUpdate As String) As String
+    Public Function UpdateHeaderScores(ByVal empId As String, ByVal sec1Rate As Decimal, ByVal sec1CorpWeight As Decimal, ByVal sec1DivWeight As Decimal, ByVal sec1DeptWeight As Decimal, ByVal sec1IndWeight As Decimal, ByVal sec2Rate As Decimal, ByVal sec3Rate As Decimal, ByVal pmrRate As Decimal, ByVal pmrRateText As String, ByVal PMRCommentsEMP As String, PMRCommentsMGR As String, ByVal lastUpdate As String) As String
         Using cnn As New SqlConnection(Server.ServerConnection)
             cnn.Open()
 
@@ -661,6 +671,7 @@ Module UserAccess
             cmd.Parameters.AddWithValue("@empId", empId)
             cmd.Parameters.AddWithValue("@sec1Rate", sec1Rate)
             cmd.Parameters.AddWithValue("@sec1CorpWeight", sec1CorpWeight)
+            cmd.Parameters.AddWithValue("@sec1DeptWeight", sec1DivWeight)
             cmd.Parameters.AddWithValue("@sec1DeptWeight", sec1DeptWeight)
             cmd.Parameters.AddWithValue("@sec1IndWeight", sec1IndWeight)
             cmd.Parameters.AddWithValue("@sec2Rate", sec2Rate)

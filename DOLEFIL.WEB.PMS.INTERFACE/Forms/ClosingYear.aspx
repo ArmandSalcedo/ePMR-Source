@@ -232,8 +232,7 @@
 
     <div class="container-fluid">
         <div class="row" style="margin-top: 2cm;">
-            <div class="col-2">
-
+            <div id="navBar" class="col-2">
                 <div class="card" style="margin-bottom: 10px;">
                     <div id="menubutton" class="card-header mb-0 pb-0" role="tab">
                         <div class="row mt-0 pt-0" style="color: #fff">
@@ -301,7 +300,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-10">
+            <div id="mainContent" class="col-10">
                 <div id="pmrHeader" class="pmsheader hidden animated fadeIn" style="margin-top: 1px;">
                     <div class="bordered" style="padding: 5px 5px 5px 5px; margin-bottom: 10px; font-size: 11px;">
                         <div class="colored2">
@@ -535,7 +534,11 @@
                                 <tr>
                                     <th>Goal Type</th>
                                     <th>Goal Description</th>
-                                    <th>Performance Measures</th>
+                                      <th>Performance Measures 1</th>
+                                      <th>Performance Measures 2</th>
+                                      <th>Performance Measures 3</th>
+                                      <th>Performance Measures 4</th>
+                                      <th>Performance Measures 5</th>
                                     <th>Results</th>
                                     <th>Completion Date</th>
                                     <th>% Weight</th>
@@ -558,7 +561,7 @@
 
                         <div class="container form-group row" style="margin-top: 15px;">
                             <div class="col-3" id="divGoalWeight">
-                                <div class="form-group row" style="height: 10px; margin-bottom: 30px;">
+                                <div class="form-group row" hidden style="height: 10px; margin-bottom: 30px;">
 
                                     <div class="col-12" style="text-align: center;">
                                         <label for="prgCorp" style="font-size: 11px;">Corporate</label>
@@ -567,14 +570,30 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="form-group row" style="height: 10px; margin-bottom: 30px;">
+                                <div id="prgBarDivDept" class="form-group row" style="height: 10px; margin-bottom: 30px;">
                                     <div class="col-md-12" style="text-align: center;">
-                                        <label for="prgDivDept" style="font-size: 11px;">Dept/Div</label>
+                                        <label for="prgDept" style="font-size: 11px;">DivDept</label>
                                         <div class="progress">
                                             <div id="prgDivDept" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
                                         </div>
                                     </div>
                                 </div>
+                                <div id="prgBarDept" class="form-group row" style="height: 10px; margin-bottom: 30px;">
+                                    <div class="col-md-12" style="text-align: center;">
+                                        <label for="prgDiv" style="font-size: 11px;">Div</label>
+                                        <div class="progress">
+                                            <div id="prgDiv" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="prgBarDiv" class="form-group row" style="height: 10px; margin-bottom: 30px;">
+                                    <div class="col-md-12" style="text-align: center;">
+                                        <label for="prgDept" style="font-size: 11px;">Dept</label>
+                                        <div class="progress">
+                                            <div id="prgDept" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                    </div>
+                                </div>                       
                                 <div class="form-group row" style="height: 10px; margin-bottom: 30px;">
 
                                     <div class="col-md-12" style="text-align: center;">
@@ -598,22 +617,28 @@
                                     <tbody style="text-align: center;">
                                         <tr>
                                         </tr>
-                                        <tr>
+                                       <%-- <tr>
                                             <td style="vertical-align: middle;">Corp</td>
                                             <td>
                                                 <label class="lead" id="tdCorpGuide" style="font-size: 11px; vertical-align: middle; text-align: center; padding: 0;">0</label>
                                             </td>
-                                        </tr>
+                                        </tr>--%>
                                         <tr>
-                                            <td style="vertical-align: middle;">DivDept</td>
+                                            <td style="vertical-align: middle;">Div</td>
                                             <td>
-                                                <label class="lead" id="tdDivDeptGuide" style="font-size: 11px; vertical-align: middle; text-align: center; padding: 0;">0</label>
+                                                <input type="text" id="tdDivGuide" class="form-control numbers-only" disabled="disabled" style="width: 70%; margin-left: 25px; font-size: 15px; font-weight: bold; text-align: center;" value="0"/>
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td style="vertical-align: middle;">Ind</td>
+                                            <td style="vertical-align: middle;">Dept</td>
                                             <td>
-                                                <label class="lead" id="tdIndGuide" style="font-size: 11px; vertical-align: middle; text-align: center; padding: 0;">0</label>
+                                                <input type="text" id="tdDeptGuide" class="form-control numbers-only" disabled="disabled" style="width: 70%; margin-left: 25px; font-size: 15px; font-weight: bold; text-align: center;" value="0"/>
+                                            </td>
+                                        </tr>
+                                       <tr>
+                                            <td>Ind</td>
+                                            <td>
+                                                <input type="text" id="tdIndGuide" class="form-control numbers-only" disabled="disabled" style="width: 70%; margin-left: 25px; font-size: 15px; font-weight: bold; text-align: center;" value="0"/>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -632,7 +657,7 @@
                                         <tr>
                                             <td style="vertical-align: middle;">Assigned(%):</td>
                                             <td>
-                                                <label class="lead" id="tdAssigned" style="font-size: 20px; text-align: center;">70</label></td>
+                                                <label class="lead" id="tdAssigned" style="font-size: 20px; text-align: center;">90</label></td>
                                         </tr>
                                         <tr>
                                             <td style="vertical-align: middle;">Section 1 Score</td>
@@ -675,7 +700,7 @@
                                         <label style="font-size: 15px"><b>5</b></label>
                                     </td>
                                     <td>
-                                        <b>Outstanding</b> – This is the rating which best describes a level of accomplishment which exceeds all expectations (accountabilities, standards and objectives).    It should be given to employees who truly “stands out”, clearly and consistently demonstrates exceptional accomplishments “above and beyond” in all major areas of responsibility.  They have assisted others to achieve and are clearly recognized and valued as role models. They are committed to self-development.
+                                        <b>OUTSTANDING</b> – Exceed all expectations (accountabilities, standards, objectives). It should be given to employees who truly "stands out", clearly and consistently demonstrates exceptional accomplishments above and beyond in all major areas of responsibility. Consistently exceeds all job expectations, goals, and KPIs. Performs exceptionally across all areas. Qualitative Range: 121% and above.
                                     </td>
                                 </tr>
 
@@ -684,7 +709,7 @@
                                         <label style="font-size: 15px"><b>4</b></label>
                                     </td>
                                     <td>
-                                        <b>Excellent</b> – Consistently exceeds most expectations (accountabilities, standards and objectives). People in this category have exceeded the required overall results. They consistently displayed the competencies for the role and behaved according to Dolefil values. They are clearly willing to assist others to achieve team goals and are respected by the others. They are committed to self-development.
+                                        <b>EXCEEDS MOST</b> – Exceeds most job expectations, goals, and KPIs. Performs at a high level in most areas. People in this category have exceeded the required overall results. They consistently displayed the competencies for the role and behaved according to Dolefil values. They are clearly willing to assist other to achieve team goals and are respected by others. Qualitative Range: 110% - 120%.
                                     </td>
                                 </tr>
 
@@ -693,7 +718,7 @@
                                         <label style="font-size: 15px"><b>3</b></label>
                                     </td>
                                     <td>
-                                        <b>Good</b> – Performance is solid, sustained and uniformly high with thorough and on-time results. On the whole have fulfilled most of their accountabilities, standards and objectives. People in this category have fully met the required overall results. They consistently displayed the competencies for the role and behaved according to Dolefil values. They are contributing team members who continue to develop their competencies.
+                                        <b>MEETS ALL</b> – Consistently meets job expectations, goals, and KPIs. Performs satisfactorily across all key areas of responsibility. Performance is solid, sustained and uniformly high with thorough and on-time results. They consistently displayed competencies for the role and behave according to Dolefil values. Qualitative Range: 90% - 109%.
                                     </td>
                                 </tr>
 
@@ -702,7 +727,7 @@
                                         <label style="font-size: 15px"><b>2</b></label>
                                     </td>
                                     <td>
-                                        <b>Satisfactory</b> – Shown some inconsistency in fulfilling their accountabilities, standards and objectives. People in this category have met most of the required overall results. They have displayed many of the competencies required for the role and behaved according to Dolefil values. They will continue to improve with further development, coaching and/or experience in the role.
+                                        <b>MEETING MOST</b> – Meets most job expectations, goals and KPIs, but falls short in few areas. Shows some inconsistency in fulfulling their accountabilities, standards and objectives. People in this category have met most of the required overall results. Qualitative Range: 80% - 89%.
                                     </td>
                                 </tr>
 
@@ -711,7 +736,7 @@
                                         <label style="font-size: 15px"><b>1</b></label>
                                     </td>
                                     <td>
-                                        <b>Needs Improvement</b> – Not fulfilled their accountabilities, standards and objectives. People in this category have not met the required overall results. They have not displayed the competencies required for the role and/or behaved according to Dolefil values. They require coaching for improved performance and need to participate in a closely monitored action plan with their line manager.
+                                        <b>NEEDS IMPROVEMENT</b> – Fails to meet the majority of job expectations, goals, and KPIs. Requires significant improvement in multiple areas. People in this category have not met the overall results. They have not displayed competencies required for the role and/or behaved according to Dolefil values. Qualitative Range: 79% & Below.
                                     </td>
                                 </tr>
                             </tbody>
@@ -731,7 +756,7 @@
                                 <tr>
                                     <th>Core Values</th>
                                     <th>Description</th>
-                                    <th>Actual Critical Incident</th>
+                                    <th>Expected Demonstrated Elements</th>
                                     <th>Self Review</th>
                                     <th>Final Score</th>
                                 </tr>
@@ -947,7 +972,7 @@
                                         <tr>
                                             <td><b>I. Goals</b></td>
                                             <td id="tdGoalScore" style="font-weight: bold; text-align: center;"></td>
-                                            <td id="tdGoalWeight" style="font-weight: bold; text-align: center;">70</td>
+                                            <td id="tdGoalWeight" style="font-weight: bold; text-align: center;">90</td>
                                             <td id="tdGoalWeightedScore" style="font-weight: bold; text-align: center;"></td>
                                         </tr>
                                         <tr>
@@ -956,13 +981,13 @@
                                         <tr>
                                             <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; A. Core Competencies</td>
                                             <td id="tdCVScore" style="font-weight: bold; text-align: center;">0</td>
-                                            <td id="tdCVWeight" style="font-weight: bold; text-align: center;">15</td>
+                                            <td id="tdCVWeight" style="font-weight: bold; text-align: center;">5</td>
                                             <td id="tdCVWeightedScore" style="font-weight: bold; text-align: center;">0</td>
                                         </tr>
                                         <tr>
                                             <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; B. Leadership Competencies</td>
                                             <td id="tdLScore" style="font-weight: bold; text-align: center;">0</td>
-                                            <td id="tdLWeight" style="font-weight: bold; text-align: center;">15</td>
+                                            <td id="tdLWeight" style="font-weight: bold; text-align: center;">5</td>
                                             <td id="tdLWeightedScore" style="font-weight: bold; text-align: center;">0</td>
                                         </tr>
                                     </tbody>
@@ -984,19 +1009,19 @@
                                         </tr>
                                         <tr>
                                             <td><b>4</b></td>
-                                            <td>EXCELLENT</td>
+                                            <td>EXCEEDS MOST</td>
                                         </tr>
                                         <tr>
                                             <td><b>3</b></td>
-                                            <td>GOOD</td>
+                                            <td>MEETS ALL</td>
                                         </tr>
                                         <tr>
                                             <td><b>2</b></td>
-                                            <td>SATISFACTORY</td>
+                                            <td>MEETING MOST</td>
                                         </tr>
                                         <tr>
                                             <td><b>1</b></td>
-                                            <td>UNSATISFACTORY</td>
+                                            <td>NEEDS IMPROVEMENT</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -1145,6 +1170,16 @@
         }
         .textarea-custom-css-class{
             height: 200px; /* Set your desired height here */
+        }
+
+        #btnList {
+           cursor: pointer;
+        }
+
+        #navBar {
+             -moz-transition: all .3s linear;
+             -webkit-transition: all .3s linear;
+             transition: all .3s linear;
         }
     </style>
     <div id="loadingDiv">

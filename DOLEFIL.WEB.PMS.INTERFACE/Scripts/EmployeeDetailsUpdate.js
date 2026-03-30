@@ -436,7 +436,7 @@ function InitEmployeeDetails() {
 
         if ($empId != '' && $lastName != '' && $firstName != '' && $jobLevel != '') {
             if (isAdd == 0) {
-                UpdateEmployeeDetails($empId, $lastName, $firstName, $hireDate, $jobLevel, $position, $department, $division, $selfEmail, $adAccount, $idLineManager1, $idLineManager2, $nameLineManager1, $nameLineManager2, $emailLineManager1, $emailLineManager2, localStorage.getItem('pms_username'), $('#txtBUGroup').val());
+                UpdateEmployeeDetails($empId, $lastName, $firstName, $hireDate, $jobLevel, $position, $department, $division, $selfEmail, $adAccount, $idLineManager1, $idLineManager2, $nameLineManager1, $nameLineManager2, $emailLineManager1, $emailLineManager2, localStorage.getItem('pms_username'), $('#txtBUGroup').val(), $('#cmbSession').val());
                 AddTrail('Updated employee record of ' + $empId, localStorage.getItem("pms_empId"), localStorage.getItem('pms_username'));
             }
             else {
@@ -532,7 +532,8 @@ function InitTblEmployee() {
                     { data: 'IDLineManager2', "bSearchable": false },
                     { data: 'LineManager2', "bSearchable": false },
                     { data: 'LineManager2Email', "bSearchable": false },
-                    { data: 'BUGroup', "bSearchable": false }
+                    { data: 'BUGroup', "bSearchable": false },
+                    { data: 'UserDefined3', "bSearchable": false }
                     ],
                 });
             }
@@ -578,6 +579,7 @@ function InitTblEmployee() {
             $('#btnDeleteRecord').show();
             $('#mdlEmployeeDetails').modal('show');
             $('#txtBUGroup').val(tbData.BUGroup);
+            $('#cmbSession').val(tbData.UserDefined3);
 
             isAdd = 0;
         });
@@ -646,7 +648,7 @@ function AddEmployee(SID, evalYear, empId, lastName, firstName, hireDate, jobLev
 |            (Datatables) https://datatables.net/                     |
 -----------------------------------------------------------------------
 */
-function UpdateEmployeeDetails(empId, lastName, firstName, hireDate, jobLevel, position, department, division, selfEmail, adAccount, idLineManager1, idLineManager2, nameLineManager1, nameLineManager2, emailLineManager1, emailLineManager2, username,BUGroup) {
+function UpdateEmployeeDetails(empId, lastName, firstName, hireDate, jobLevel, position, department, division, selfEmail, adAccount, idLineManager1, idLineManager2, nameLineManager1, nameLineManager2, emailLineManager1, emailLineManager2, username,BUGroup,session) {
     swal({
         text: 'Are you sure you want to update of '  + lastName +', '+ firstName +  ' employee details?',
         type: 'info',
@@ -659,7 +661,7 @@ function UpdateEmployeeDetails(empId, lastName, firstName, hireDate, jobLevel, p
         $.ajax({
             type: "POST",
             url: "/../Service/Portal.asmx/UpdateEmployeeDetails",
-            data: JSON.stringify({ empId: empId, lastName: lastName, firstName: firstName, hireDate: hireDate, jobLevel: jobLevel, position: position, department: department, division: division, selfEmail: selfEmail, adAccount: adAccount, idLineManager1: idLineManager1, idLineManager2: idLineManager2, nameLineManager1: nameLineManager1, nameLineManager2: nameLineManager2, emailLineManager1: emailLineManager1, emailLineManager2: emailLineManager2, username: CLDecrypt(username), BUGroup: BUGroup }),
+            data: JSON.stringify({ empId: empId, lastName: lastName, firstName: firstName, hireDate: hireDate, jobLevel: jobLevel, position: position, department: department, division: division, selfEmail: selfEmail, adAccount: adAccount, idLineManager1: idLineManager1, idLineManager2: idLineManager2, nameLineManager1: nameLineManager1, nameLineManager2: nameLineManager2, emailLineManager1: emailLineManager1, emailLineManager2: emailLineManager2, username: CLDecrypt(username), BUGroup: BUGroup, session: session }),
             contentType: "application/json; charset=utf-8",
             success: function (data) {
                 var myData = JSON.parse(data.d);

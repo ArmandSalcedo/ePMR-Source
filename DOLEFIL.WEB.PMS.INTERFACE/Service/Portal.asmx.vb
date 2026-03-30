@@ -1,19 +1,20 @@
 ﻿Imports System.ComponentModel
+Imports System.Data.SqlClient
+Imports System.IO
+Imports System.Security
 Imports System.Security.Cryptography
 Imports System.Text.Encoding
 Imports System.Web.Services
 Imports ActiveDirectoryUtils
 Imports Base64Url
 Imports DOLEFIL.WEB.PMS.CORE
-Imports Newtonsoft.Json
-Imports System.IO
 Imports iTextSharp
-Imports iTextSharp.tool.xml
-Imports System.Security
 Imports iTextSharp.text
-Imports iTextSharp.text.pdf
 Imports iTextSharp.text.html.simpleparser
-Imports System.Data.SqlClient
+Imports iTextSharp.text.pdf
+Imports iTextSharp.tool.xml
+Imports Newtonsoft.Json
+Imports Org.BouncyCastle.Ocsp
 
 <System.Web.Script.Services.ScriptService()>
 <System.Web.Services.WebService(Namespace:="http://tempuri.org/")>
@@ -158,7 +159,7 @@ Public Class User
     ''' </summary>
     ''' <returns>List of employees that are not added by the HR yet.</returns>
     <WebMethod()>
-        Public Function GetEmployeeNoInfo() As String
+    Public Function GetEmployeeNoInfo() As String
         Dim result As New Structures.Response
         Dim res As String
 
@@ -698,10 +699,10 @@ Public Class User
     ''' <returns>1 if successful 0 if not</returns>
     <WebMethod()>
     Public Function UpdateEmployeeDetails(ByVal empId As String, ByVal lastName As String, ByVal firstName As String, ByVal hireDate As String, ByVal jobLevel As String, ByVal position As String, ByVal department As String,
-                                          ByVal division As String, ByVal selfEmail As String, ByVal adAccount As String, ByVal idLineManager1 As String, ByVal idLineManager2 As String, ByVal nameLineManager1 As String, ByVal nameLineManager2 As String, ByVal emailLineManager1 As String, ByVal emailLineManager2 As String, ByVal username As String, ByVal BUGroup As String) As String
+                                          ByVal division As String, ByVal selfEmail As String, ByVal adAccount As String, ByVal idLineManager1 As String, ByVal idLineManager2 As String, ByVal nameLineManager1 As String, ByVal nameLineManager2 As String, ByVal emailLineManager1 As String, ByVal emailLineManager2 As String, ByVal username As String, ByVal BUGroup As String, session As String) As String
 
         Dim resp As String
-        resp = AdminModule.UpdateEmployeeDetails(empId, lastName, firstName, hireDate, jobLevel, position, department, division, selfEmail, adAccount, idLineManager1, idLineManager2, nameLineManager1, nameLineManager2, emailLineManager1, emailLineManager2, username, BUGroup)
+        resp = AdminModule.UpdateEmployeeDetails(empId, lastName, firstName, hireDate, jobLevel, position, department, division, selfEmail, adAccount, idLineManager1, idLineManager2, nameLineManager1, nameLineManager2, emailLineManager1, emailLineManager2, username, BUGroup, session)
 
         resp = JsonConvert.SerializeObject(resp)
         Return resp
@@ -1422,7 +1423,7 @@ Public Class User
     ''' <param name="finalScore">Final score</param>
     ''' <returns>1 if successful 0 if not</returns>
     <WebMethod()>
-    Public Function SendJSON(ByVal str As String)As string
+    Public Function SendJSON(ByVal str As String) As String
 
         Dim resp As String
         resp = UserModule.WriteJSON(str)
@@ -1613,9 +1614,9 @@ Public Class User
     ''' <param name="PMRCommentsMGR">PMR Comments by </param>
     ''' <returns>1 if successful 0 if not</returns>
     <WebMethod()>
-    Public Function UpdateHeaderScores(ByVal empId As String, ByVal sec1Rate As Decimal, ByVal sec1CorpWeight As Decimal, ByVal sec1DeptWeight As Decimal, ByVal sec1IndWeight As Decimal, ByVal sec2Rate As Decimal, ByVal sec3Rate As Decimal, ByVal pmrRate As Decimal, ByVal pmrRateText As String, ByVal PMRCommentsEMP As String, PMRCommentsMGR As String) As String
+    Public Function UpdateHeaderScores(ByVal empId As String, ByVal sec1Rate As Decimal, ByVal sec1CorpWeight As Decimal, ByVal sec1DivWeight As Decimal, ByVal sec1DeptWeight As Decimal, ByVal sec1IndWeight As Decimal, ByVal sec2Rate As Decimal, ByVal sec3Rate As Decimal, ByVal pmrRate As Decimal, ByVal pmrRateText As String, ByVal PMRCommentsEMP As String, PMRCommentsMGR As String) As String
         Dim resp As String
-        resp = UserModule.UpdateHeaderScores(empId, sec1Rate, sec1CorpWeight, sec1DeptWeight, sec1IndWeight, sec2Rate, sec3Rate, pmrRate, pmrRateText, PMRCommentsEMP, PMRCommentsMGR)
+        resp = UserModule.UpdateHeaderScores(empId, sec1Rate, sec1CorpWeight, sec1DivWeight, sec1DeptWeight, sec1IndWeight, sec2Rate, sec3Rate, pmrRate, pmrRateText, PMRCommentsEMP, PMRCommentsMGR)
 
         resp = JsonConvert.SerializeObject(resp)
         Return resp
@@ -1687,6 +1688,7 @@ Public Class User
     <WebMethod()>
     Public Function Decrypt(ByVal arg As String) As String
         Dim decryptedText As String
+        decryptedText = ""
         decryptedText = Base64.ToString(arg)
         Return decryptedText
     End Function
@@ -1816,6 +1818,32 @@ Public Class User
         Dim Dt As New dbUtil.ReturnDatable
         Dt = dbUtil.executeQueryJSON("EXEC [sp_UserTeam] '" & EvalYear & "','" & EmpId & "'")
         Return JsonConvert.SerializeObject(Dt)
+    End Function
+
+    <WebMethod()>
+    Public Function GetCoreLeadership(ByVal EvalYear As String, ByVal EmpId As String) As String
+        EmpId = EmpId.Replace("'", "''")
+        Dim goals As New Structures.Response
+        Dim res As String
+
+        '''goals = sqlutil.executeQuery("SELECT [EvalYear] ,[EmpID] ,[LineNumber], [JobLevel], [AppYear], [GoalType], [GoalDesc], [GoalMeasure], [GoalResult], [CompDate], GoalWeight, [SelfRate], [MgrRate], [Status], [Remarks] FROM vw_GoalsDetails WHERE (EmpID = '" & empId & "') AND (GoalType = 'Corp' OR  GoalType = 'DivDept' OR	GoalType = 'Ind') AND EvalYear = '" & evalYearParam & "' ORDER BY LineNumber")
+        goals = sqlutil.executeQuery("EXEC sp_GetCoreLeadership '" & EmpId & "','" & EvalYear & "'")
+
+        res = JsonConvert.SerializeObject(goals)
+
+        Return res
+    End Function
+
+    <WebMethod()>
+    Public Function GetDistByJobLvl(ByVal jobLvl As String) As String
+        Dim distribution As New Structures.Response
+        Dim res As String
+
+        distribution = sqlutil.executeQuery("EXEC sp_GetDistByJobLvl '" & jobLvl & "'")
+
+        res = JsonConvert.SerializeObject(distribution)
+
+        Return res
     End Function
 
     <WebMethod()>
