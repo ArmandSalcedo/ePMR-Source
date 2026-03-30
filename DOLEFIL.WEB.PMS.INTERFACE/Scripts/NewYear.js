@@ -229,6 +229,7 @@ function InitNewYear() {
     });
 
     $('#btnSection4').on('click', function () {
+        $empId = localStorage.getItem("pms_empId");
         $('#pmrHeader').hide();
         $('#divGoals').hide();
         $('#divCompetencies').hide();
@@ -241,8 +242,13 @@ function InitNewYear() {
         $("#btnSection3").removeClass().addClass("btn btn-color btn-sm btn-primary");
         $("#btnSection4").removeClass().addClass("btn btn-color btn-sm btn-primary selectedmenu");
         $("#btnSection5").removeClass().addClass("btn btn-color btn-sm btn-primary");
+        //$.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
+        /*
+            var table = $('#tblSection4').DataTable();
+                table
+                    .columns.adjust()
+                    .responsive.recalc(); */
 
-        $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
     });
 
     $('#btnaddgoal').on('click', function () {
@@ -274,7 +280,7 @@ function InitNewYear() {
             } else {
                 InitWSGoalWeightValidation(1, rowCount);
             }
-            
+
         }
 
         $('.onlynumber').delimit({
@@ -304,8 +310,32 @@ function InitNewYear() {
             } else {
                 InitWSGoalWeightValidation(1, rowCountGoals);
             }
-            
+
         });
+
+        $('.onlynumber').on('paste', function (e) {
+            // Prevents the default paste action.
+            e.preventDefault();
+
+            // Gets the clipboard data.
+            var pastedData = e.originalEvent.clipboardData.getData('text');
+
+            // Remove any characters that are not a digit or a single decimal point.
+            // The regex /[^0-9.]/g matches any character that is not a number or a dot.
+            var cleanedData = pastedData.replace(/[^0-9.]/g, '');
+
+            // Splits the string by the decimal point to handle multiple dots.
+            var parts = cleanedData.split('.');
+
+            // Ensures there is only one decimal point.
+            if (parts.length > 2) {
+                cleanedData = parts[0] + '.' + parts.slice(1).join('');
+            }
+
+            // Insert the cleaned data into the input field.
+            document.execCommand('insertText', false, cleanedData);
+        });
+
     });
 
     $('#tdDeptGuide, #tdDivGuide, #tdDivDeptGuide').on('blur', function () {
@@ -433,8 +463,8 @@ function InitNewYear() {
 
             $mailSubject = "New Year - Goals for i" + $evalYear + " of " + $empName;
             $mailBody = "Sent to approver 1" + "<br><br>Dear Sir/Ma'am" + "<br> Please see the link of my performance evaluation for your comments and/or approval."
-            + "<br><br>Link: " + $url + "empId=" + $encryptedEmpId + "&user=" + localStorage.getItem("pms_username") + "&appUser=" + CLEncrypt($('#txtAdLineManager1').val())
-            + "<br><br>Remarks: " + $senderRemarks + "<br>" + "<br><br> Regards,<br>" + $empEmail;
+                + "<br><br>Link: " + $url + "empId=" + $encryptedEmpId + "&user=" + localStorage.getItem("pms_username") + "&appUser=" + CLEncrypt($('#txtAdLineManager1').val())
+                + "<br><br>Remarks: " + $senderRemarks + "<br>" + "<br><br> Regards,<br>" + $empEmail;
             $mailTo = $approverEmail;
 
             var mailCcArray = new Array($empEmail, $pmrMonitoring);
@@ -456,11 +486,11 @@ function InitNewYear() {
     $section4paragraph = "Document specific training and development requirements and/or activities (developmental assignment, projects, knowledge, skills and behaviors) discussed and agreed with your Line Manager at the start of the year that would directly support achievement of set performance goals/objectives, as well as support opportunities for Employee to realize full potential.";
 
     $section5paragraph = "Guideline for setting objectives: Specific Objectives should be set using the SMART criteria <br> "
-    + "<b>Specific:</b> Objectives should be specific and clear not vague and general. Specific objectives should include verb acting on a noun that specifies what will be done and identifies end results."
-    + " <br> <b>Measurable:</b> Objectives must be measurable both at the beginning and at the end of the period. Measures are related to the standards applicable to the objective and the job. "
-    + "<br> <b>Attainable:</b> Objectives must be challenging, stretched but achievable and realistic by due date. Easy or too difficult objectives are de-motivating and detrimental for the company. Observation and knowledge of capability, drive and motivation, past achievements, external requirements, demands of the situation, among others are used to evaluate and set stretch objectives."
-    + "<br> <b>Relevant:</b> Objectives must be relevant and aligned towards achievement of set business objectives for the year."
-    + "<br> Time Bounded: all objectives need to have a deadline.";
+        + "<b>Specific:</b> Objectives should be specific and clear not vague and general. Specific objectives should include verb acting on a noun that specifies what will be done and identifies end results."
+        + " <br> <b>Measurable:</b> Objectives must be measurable both at the beginning and at the end of the period. Measures are related to the standards applicable to the objective and the job. "
+        + "<br> <b>Attainable:</b> Objectives must be challenging, stretched but achievable and realistic by due date. Easy or too difficult objectives are de-motivating and detrimental for the company. Observation and knowledge of capability, drive and motivation, past achievements, external requirements, demands of the situation, among others are used to evaluate and set stretch objectives."
+        + "<br> <b>Relevant:</b> Objectives must be relevant and aligned towards achievement of set business objectives for the year."
+        + "<br> Time Bounded: all objectives need to have a deadline.";
 
     $('#section1Instruction').html($section5paragraph);
     $('#section4Instruction').html($section4paragraph);
@@ -800,201 +830,201 @@ function InitTblSection1(empId) {
                     bInfo: false,
                     data: myData.data,
                     columns: [
-                    {
-                        title: 'Goal Type',
-                        data: 'GoalType',
-                        render: function (data, type, row, meta) {
-                            var rowIndex = (meta.row) + 1;
-                            $jobLevel = $('#txtJobLevel').val();
-                            if ($jobLevel == 'DIRECTOR') {
-                                if (data === undefined) {
-                                    var select = $("<select class='custom-select form-control-sm sec1td' id='goalType" + rowIndex + "' style='height:13px;><option value='None'></option><option value ='Corp'>Corp</option><option value ='DivDept'>DivDept</option><option value ='Ind'>Ind</option></select>");
+                        {
+                            title: 'Goal Type',
+                            data: 'GoalType',
+                            render: function (data, type, row, meta) {
+                                var rowIndex = (meta.row) + 1;
+                                $jobLevel = $('#txtJobLevel').val();
+                                if ($jobLevel == 'DIRECTOR') {
+                                    if (data === undefined) {
+                                        var select = $("<select class='custom-select form-control-sm sec1td' id='goalType" + rowIndex + "' style='height:13px;><option value='None'></option><option value ='Corp'>Corp</option><option value ='DivDept'>DivDept</option><option value ='Ind'>Ind</option></select>");
+                                    }
+                                    else if (data == 'Corp') {
+                                        var select = $("<select class='custom-select form-control-sm sec1td' id='goalType" + rowIndex + "' style='height:13px;><option value='None'></option><option value ='Corp' selected>Corp</option><option value ='DivDept'>DivDept</option><option value ='Ind'>Ind</option></select>");
+                                    }
+                                    else if (data == 'DivDept') {
+                                        var select = $("<select class='custom-select form-control-sm sec1td' id='goalType" + rowIndex + "' style='height:13px;><option value='None'></option><option value ='Corp'>Corp</option><option value ='DivDept' selected>DivDept</option><option value ='Ind'>Ind</option></select>");
+                                    }
+                                    else {
+                                        var select = $("<select class='custom-select form-control-sm sec1td' id='goalType" + rowIndex + "' style='height:13px;><option value='None'></option><option value ='Corp'>Corp</option><option value ='DivDept'>DivDept</option><option value ='Ind' selected>Ind</option></select>");
+                                    }
+                                } else {
+                                    if (data === undefined) {
+                                        var select = $("<select class='custom-select form-control-sm sec1td' id='goalType" + rowIndex + "' style='height:13px;><option value='None'></option><option value ='Corp' selected>Corp</option><option value ='Div'>Div</option><option value ='Dept'>Dept</option><option value ='Ind'>Ind</option></select>");
+                                    }
+                                    else if (data == 'Corp') {
+                                        var select = $("<select class='custom-select form-control-sm sec1td' id='goalType" + rowIndex + "' style='height:13px;><option value='None'></option><option value ='Corp' selected>Corp</option><option value ='Div'>Div</option><option value ='Dept'>Dept</option><option value ='Ind'>Ind</option></select>");
+                                    }
+                                    else if (data == 'Div') {
+                                        var select = $("<select class='custom-select form-control-sm sec1td' id='goalType" + rowIndex + "' style='height:13px;><option value='None'></option><option value ='Corp'>Corp</option><option value ='Div' selected>Div</option><option value ='Dept'>Dept</option><option value ='Ind'>Ind</option></select>");
+                                    }
+                                    else if (data == 'Dept') {
+                                        var select = $("<select class='custom-select form-control-sm sec1td' id='goalType" + rowIndex + "' style='height:13px;><option value='None'></option><option value ='Corp' selected>Corp</option><option value ='Div'>Div</option><option value ='Dept' selected>Dept</option><option value ='Ind'>Ind</option></select>");
+                                    }
+                                    else {
+                                        var select = $("<select class='custom-select form-control-sm sec1td' id='goalType" + rowIndex + "' style='height:13px;><option value='None'></option><option value ='Corp' selected>Corp</option><option value ='Div'>Div</option><option value ='Dept'>Dept</option><option value ='Ind'selected>Ind</option></select>");
+                                    }
                                 }
-                                else if (data == 'Corp') {
-                                    var select = $("<select class='custom-select form-control-sm sec1td' id='goalType" + rowIndex + "' style='height:13px;><option value='None'></option><option value ='Corp' selected>Corp</option><option value ='DivDept'>DivDept</option><option value ='Ind'>Ind</option></select>");
+
+                                return select.prop("outerHTML");
+                            }
+                        },
+                        {
+                            title: 'Goal Description',
+                            data: "GoalDesc",
+                            render: function (data, type, full, meta) {
+                                var rowIndex = (meta.row) + 1;
+                                if (data === null) {
+                                    data = "";
+                                    var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalDesc' + rowIndex + '" rows="4" style="width:95%; color:black;">' + data + '</textarea>');
                                 }
-                                else if (data == 'DivDept') {
-                                    var select = $("<select class='custom-select form-control-sm sec1td' id='goalType" + rowIndex + "' style='height:13px;><option value='None'></option><option value ='Corp'>Corp</option><option value ='DivDept' selected>DivDept</option><option value ='Ind'>Ind</option></select>");
+                                else if (data === undefined) {
+                                    var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalDesc' + rowIndex + '" rows="4" style="width:95%; color:black;"></textarea>');
                                 }
                                 else {
-                                    var select = $("<select class='custom-select form-control-sm sec1td' id='goalType" + rowIndex + "' style='height:13px;><option value='None'></option><option value ='Corp'>Corp</option><option value ='DivDept'>DivDept</option><option value ='Ind' selected>Ind</option></select>");
+                                    data = data.replace(/["]/g, "");
+                                    var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalDesc' + rowIndex + '" rows="4" style="width:95%; color:black;">' + data + '</textarea>');
                                 }
-                            } else {
-                                if (data === undefined) {
-                                    var select = $("<select class='custom-select form-control-sm sec1td' id='goalType" + rowIndex + "' style='height:13px;><option value='None'></option><option value ='Corp' selected>Corp</option><option value ='Div'>Div</option><option value ='Dept'>Dept</option><option value ='Ind'>Ind</option></select>");
+                                return select.prop("outerHTML");
+                            },
+                            /*   width: "40%"*/
+                        },
+                        {
+                            title: 'Performance Measure 1',
+                            data: "GoalMeasure1",
+                            render: function (data, type, full, meta) {
+                                var rowIndex = (meta.row) + 1;
+                                if (data === null) {
+                                    data = ""
+                                    var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure1-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
                                 }
-                                else if (data == 'Corp') {
-                                    var select = $("<select class='custom-select form-control-sm sec1td' id='goalType" + rowIndex + "' style='height:13px;><option value='None'></option><option value ='Corp' selected>Corp</option><option value ='Div'>Div</option><option value ='Dept'>Dept</option><option value ='Ind'>Ind</option></select>");
-                                }
-                                else if (data == 'Div') {
-                                    var select = $("<select class='custom-select form-control-sm sec1td' id='goalType" + rowIndex + "' style='height:13px;><option value='None'></option><option value ='Corp'>Corp</option><option value ='Div' selected>Div</option><option value ='Dept'>Dept</option><option value ='Ind'>Ind</option></select>");
-                                }
-                                else if (data == 'Dept') {
-                                    var select = $("<select class='custom-select form-control-sm sec1td' id='goalType" + rowIndex + "' style='height:13px;><option value='None'></option><option value ='Corp' selected>Corp</option><option value ='Div'>Div</option><option value ='Dept' selected>Dept</option><option value ='Ind'>Ind</option></select>");
+                                else if (data === undefined) {
+                                    var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure1-' + rowIndex + '" rows="4" style="width:90%; color:black;"></textarea>');
                                 }
                                 else {
-                                    var select = $("<select class='custom-select form-control-sm sec1td' id='goalType" + rowIndex + "' style='height:13px;><option value='None'></option><option value ='Corp' selected>Corp</option><option value ='Div'>Div</option><option value ='Dept'>Dept</option><option value ='Ind'selected>Ind</option></select>");
+                                    data = data.replace(/["]/g, "");
+                                    var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure1-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
                                 }
+                                return select.prop("outerHTML");
                             }
+                        },
+                        {
+                            title: 'Performance Measure 2',
+                            data: "GoalMeasure2",
+                            render: function (data, type, full, meta) {
+                                var rowIndex = (meta.row) + 1;
+                                if (data === null) {
+                                    data = ""
+                                    var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure2-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
+                                }
+                                else if (data === undefined) {
+                                    var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure2-' + rowIndex + '" rows="4" style="width:90%; color:black;"></textarea>');
+                                }
+                                else {
+                                    data = data.replace(/["]/g, "");
+                                    var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure2-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
+                                }
+                                return select.prop("outerHTML");
+                            }
+                        },
+                        {
+                            title: 'Performance Measure 3',
+                            data: "GoalMeasure3",
+                            render: function (data, type, full, meta) {
+                                var rowIndex = (meta.row) + 1;
+                                if (data === null) {
+                                    data = ""
+                                    var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure3-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
+                                }
+                                else if (data === undefined) {
+                                    var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure3-' + rowIndex + '" rows="4" style="width:90%; color:black;"></textarea>');
+                                }
+                                else {
+                                    data = data.replace(/["]/g, "");
+                                    var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure3-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
+                                }
+                                return select.prop("outerHTML");
+                            }
+                        },
+                        {
+                            title: 'Performance Measure 4',
+                            data: "GoalMeasure4",
+                            render: function (data, type, full, meta) {
+                                var rowIndex = (meta.row) + 1;
+                                if (data === null) {
+                                    data = ""
+                                    var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure4-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
+                                }
+                                else if (data === undefined) {
+                                    var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure4-' + rowIndex + '" rows="4" style="width:90%; color:black;"></textarea>');
+                                }
+                                else {
+                                    data = data.replace(/["]/g, "");
+                                    var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure4-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
+                                }
+                                return select.prop("outerHTML");
+                            }
+                        },
+                        {
+                            title: 'Performance Measure 5',
+                            data: "GoalMeasure5",
+                            render: function (data, type, full, meta) {
+                                var rowIndex = (meta.row) + 1;
+                                if (data === null) {
+                                    data = ""
+                                    var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure5-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
+                                }
+                                else if (data === undefined) {
+                                    var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure5-' + rowIndex + '" rows="4" style="width:90%; color:black;"></textarea>');
+                                }
+                                else {
+                                    data = data.replace(/["]/g, "");
+                                    var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure5-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
+                                }
+                                return select.prop("outerHTML");
+                            }
+                        },
+                        {
+                            title: 'Completion Date',
+                            data: "CompDate",
+                            render: function (data, type, full, meta) {
+                                var rowIndex = (meta.row) + 1;
+                                if (data === null) {
+                                    data = "";
+                                    var select = $('<input type="text" value="' + data + '" class="form-control form-control-sm sec1td" id="CompDate' + rowIndex + '" style="text-align:center; width:100%; color:black; padding-right:0px; padding-left:0px;">');
+                                }
+                                else if (data === undefined) {
+                                    var select = $('<input type="text" value="" class="form-control form-control-sm sec1td" id="CompDate' + rowIndex + '" style="text-align:center;width:100%; color:black; padding-right:0px; padding-left:0px;">');
+                                }
+                                else {
+                                    data = data.replace(/["]/g, "");
+                                    var select = $('<input type="text" value="' + data + '" class="form-control form-control-sm sec1td" id="CompDate' + rowIndex + '" style="text-align:center;width:100%; color:black; padding-right:0px; padding-left:0px;">');
+                                }
+                                return select.prop("outerHTML");
+                            },
+                            width: "15px"
+                        },
+                        {
+                            title: '% Weight',
+                            data: "GoalWeight",
+                            render: function (data, type, full, meta) {
+                                var rowIndex = (meta.row) + 1;
+                                if (data === null) {
+                                    data = 0;
+                                    var select = $('<input type="text" value="' + data + '" class="form-control form-control-sm sec1td onlynumber" id="GoalWeight' + rowIndex + '" style="width:100%; text-align:center; font-weight:bold; color:black; padding-right:0px; padding-left:0px;">');
+                                }
+                                else if (data === undefined) {
+                                    var select = $('<input type="text" value="0" class="form-control form-control-sm sec1td onlynumber" id="GoalWeight' + rowIndex + '" style="width:100%; text-align:center; font-weight:bold; color:black; padding-right:0px; padding-left:0px;">');
+                                }
+                                else {
+                                    var select = $('<input type="text" value="' + data + '" class="form-control form-control-sm sec1td onlynumber" id="GoalWeight' + rowIndex + '" style="width:100%; text-align:center; font-weight:bold; color:black; padding-right:0px; padding-left:0px;">');
+                                }
 
-                            return select.prop("outerHTML");
+                                return select.prop("outerHTML");
+                            },
+                            width: "10px"
                         }
-                    },
-                    {
-                        title: 'Goal Description',
-                        data: "GoalDesc",
-                        render: function (data, type, full, meta) {
-                            var rowIndex = (meta.row) + 1;
-                            if (data === null) {
-                                data = "";
-                                var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalDesc' + rowIndex + '" rows="4" style="width:95%; color:black;">' + data + '</textarea>');
-                            }
-                            else if (data === undefined) {
-                                var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalDesc' + rowIndex + '" rows="4" style="width:95%; color:black;"></textarea>');
-                            }
-                            else {
-                                data = data.replace(/["]/g, "");
-                                var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalDesc' + rowIndex + '" rows="4" style="width:95%; color:black;">' + data + '</textarea>');
-                            }
-                            return select.prop("outerHTML");
-                        },
-                     /*   width: "40%"*/
-                    },
-                    {
-                        title: 'Performance Measure 1',
-                        data: "GoalMeasure1",
-                        render: function (data, type, full, meta) {
-                            var rowIndex = (meta.row) + 1;
-                            if (data === null) {
-                                data = ""
-                                var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure1-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
-                            }
-                            else if (data === undefined) {
-                                var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure1-' + rowIndex + '" rows="4" style="width:90%; color:black;"></textarea>');
-                            }
-                            else {
-                                data = data.replace(/["]/g, "");
-                                var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure1-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
-                            }
-                            return select.prop("outerHTML");
-                        }
-                    },
-                    {
-                        title: 'Performance Measure 2',
-                        data: "GoalMeasure2",
-                        render: function (data, type, full, meta) {
-                            var rowIndex = (meta.row) + 1;
-                            if (data === null) {
-                                data = ""
-                                var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure2-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
-                            }
-                            else if (data === undefined) {
-                                var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure2-' + rowIndex + '" rows="4" style="width:90%; color:black;"></textarea>');
-                            }
-                            else {
-                                data = data.replace(/["]/g, "");
-                                var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure2-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
-                            }
-                            return select.prop("outerHTML");
-                        }
-                    },
-                    {
-                        title: 'Performance Measure 3',
-                        data: "GoalMeasure3",
-                        render: function (data, type, full, meta) {
-                            var rowIndex = (meta.row) + 1;
-                            if (data === null) {
-                                data = ""
-                                var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure3-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
-                            }
-                            else if (data === undefined) {
-                                var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure3-' + rowIndex + '" rows="4" style="width:90%; color:black;"></textarea>');
-                            }
-                            else {
-                                data = data.replace(/["]/g, "");
-                                var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure3-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
-                            }
-                            return select.prop("outerHTML");
-                        }
-                    },
-                    {
-                        title: 'Performance Measure 4',
-                        data: "GoalMeasure4",
-                        render: function (data, type, full, meta) {
-                            var rowIndex = (meta.row) + 1;
-                            if (data === null) {
-                                data = ""
-                                var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure4-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
-                            }
-                            else if (data === undefined) {
-                                var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure4-' + rowIndex + '" rows="4" style="width:90%; color:black;"></textarea>');
-                            }
-                            else {
-                                data = data.replace(/["]/g, "");
-                                var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure4-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
-                            }
-                            return select.prop("outerHTML");
-                        }
-                    },
-                    {
-                        title: 'Performance Measure 5',
-                        data: "GoalMeasure5",
-                        render: function (data, type, full, meta) {
-                            var rowIndex = (meta.row) + 1;
-                            if (data === null) {
-                                data = ""
-                                var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure5-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
-                            }
-                            else if (data === undefined) {
-                                var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure5-' + rowIndex + '" rows="4" style="width:90%; color:black;"></textarea>');
-                            }
-                            else {
-                                data = data.replace(/["]/g, "");
-                                var select = $('<textarea class="form-control form-control-sm sec1td" id="GoalMeasure5-' + rowIndex + '" rows="4" style="width:90%; color:black;">' + data + '</textarea>');
-                            }
-                            return select.prop("outerHTML");
-                        }
-                    },
-                    {
-                        title: 'Completion Date',
-                        data: "CompDate",
-                        render: function (data, type, full, meta) {
-                            var rowIndex = (meta.row) + 1;
-                            if (data === null) {
-                                data = "";
-                                var select = $('<input type="text" value="' + data + '" class="form-control form-control-sm sec1td" id="CompDate' + rowIndex + '" style="text-align:center; width:100%; color:black; padding-right:0px; padding-left:0px;">');
-                            }
-                            else if (data === undefined) {
-                                var select = $('<input type="text" value="" class="form-control form-control-sm sec1td" id="CompDate' + rowIndex + '" style="text-align:center;width:100%; color:black; padding-right:0px; padding-left:0px;">');
-                            }
-                            else {
-                                data = data.replace(/["]/g, "");
-                                var select = $('<input type="text" value="' + data + '" class="form-control form-control-sm sec1td" id="CompDate' + rowIndex + '" style="text-align:center;width:100%; color:black; padding-right:0px; padding-left:0px;">');
-                            }
-                            return select.prop("outerHTML");
-                        },
-                        width: "15px"
-                    },
-                    {
-                        title: '% Weight',
-                        data: "GoalWeight",
-                        render: function (data, type, full, meta) {
-                            var rowIndex = (meta.row) + 1;
-                            if (data === null) {
-                                data = 0;
-                                var select = $('<input type="text" value="' + data + '" class="form-control form-control-sm sec1td onlynumber" id="GoalWeight' + rowIndex + '" style="width:100%; text-align:center; font-weight:bold; color:black; padding-right:0px; padding-left:0px;">');
-                            }
-                            else if (data === undefined) {
-                                var select = $('<input type="text" value="0" class="form-control form-control-sm sec1td onlynumber" id="GoalWeight' + rowIndex + '" style="width:100%; text-align:center; font-weight:bold; color:black; padding-right:0px; padding-left:0px;">');
-                            }
-                            else {
-                                var select = $('<input type="text" value="' + data + '" class="form-control form-control-sm sec1td onlynumber" id="GoalWeight' + rowIndex + '" style="width:100%; text-align:center; font-weight:bold; color:black; padding-right:0px; padding-left:0px;">');
-                            }
-
-                            return select.prop("outerHTML");
-                        },
-                        width: "10px"
-                    }
                     ]
                 });
             }
@@ -1010,8 +1040,7 @@ function InitTblSection1(empId) {
                     searching: false,
                     sort: false,
                     bInfo: false,
-                    data: myData.status,
-                   c
+                    data: myData.status
                 });
             }
         },
@@ -1034,7 +1063,7 @@ function InitTblSection1(empId) {
         } else {
             InitWSGoalWeightValidation(1, rowCount);
         }
-       
+
         $('.onlynumber').delimit({
             numbers: true,
             backSpace: true,
@@ -1062,8 +1091,32 @@ function InitTblSection1(empId) {
             } else {
                 InitWSGoalWeightValidation(1, rowCountGoals);
             }
-            
+
         });
+
+        $('.onlynumber').on('paste', function (e) {
+            // Prevents the default paste action.
+            e.preventDefault();
+
+            // Gets the clipboard data.
+            var pastedData = e.originalEvent.clipboardData.getData('text');
+
+            // Remove any characters that are not a digit or a single decimal point.
+            // The regex /[^0-9.]/g matches any character that is not a number or a dot.
+            var cleanedData = pastedData.replace(/[^0-9.]/g, '');
+
+            // Splits the string by the decimal point to handle multiple dots.
+            var parts = cleanedData.split('.');
+
+            // Ensures there is only one decimal point.
+            if (parts.length > 2) {
+                cleanedData = parts[0] + '.' + parts.slice(1).join('');
+            }
+
+            // Insert the cleaned data into the input field.
+            document.execCommand('insertText', false, cleanedData);
+        });
+
     });
 }
 
@@ -1087,6 +1140,7 @@ function InitIDP(empId) {
         url: "/../Service/Portal.asmx/GetIDP",
         data: JSON.stringify({ empId: CLDecrypt(empId) }),
         contentType: "application/json; charset=utf-8",
+        async: false,
         success: function (data) {
             var myData = JSON.parse(data.d);
             if (myData.err == "0") {
@@ -1181,16 +1235,23 @@ function InitIDP(empId) {
                             data: "ActivityDeadline",
                             render: function (data, type, full, meta) {
                                 var rowIndex = (meta.row) + 1;
-                                if (data === null) {
-                                    data = ""
-                                    var select = $('<input type="text" value="' + data + '" class="form-control form-control-sm sec1td" id="ActivityDeadline' + rowIndex + '" style="text-align:center; width:100%; color:black; padding-right:0px; padding-left:0px;">');
-                                }
-                                else if (data === undefined) {
-                                    var select = $('<input type="text" value="" class="form-control form-control-sm sec1td" id="ActivityDeadline' + rowIndex + '" style="text-align:center; width:100%; color:black; padding-right:0px; padding-left:0px;">');
-                                }
-                                else {
+                                /* if (data === null) {
+                                      data = ""
+                                      var select = $('<input type="text" maxlength="200" value="' + data + '" class="form-control form-control-sm sec1td" id="ActivityDeadline' + rowIndex + '" style="text-align:center; width:100%; color:black; padding-right:0px; padding-left:0px;">');
+                                  }
+                                  else if (data === undefined) {
+                                      var select = $('<input type="text" maxlength="200" value="" class="form-control form-control-sm sec1td" id="ActivityDeadline' + rowIndex + '" style="text-align:center; width:100%; color:black; padding-right:0px; padding-left:0px;">');
+                                  }
+                                  else {
+                                      data = data.replace(/["]/g, "");
+                                      var select = $('<input type="text" maxlength="200" value="' + data + '" class="form-control form-control-sm sec1td" id="ActivityDeadline' + rowIndex + '" style="text-align:center; width:100%; color:black; padding-right:0px; padding-left:0px;">');
+                                  }*/
+
+                                if (data === null || data === undefined) {
+                                    select = $('<textarea rows="3" maxlength="200" class="form-control form-control-sm sec1td" id="ActivityDeadline' + rowIndex + '" style="text-align:left; width:100%; color:black; padding-right:0px; padding-left:0px;"></textarea>');
+                                } else {
                                     data = data.replace(/["]/g, "");
-                                    var select = $('<input type="text" value="' + data + '" class="form-control form-control-sm sec1td" id="ActivityDeadline' + rowIndex + '" style="text-align:center; width:100%; color:black; padding-right:0px; padding-left:0px;">');
+                                    select = $('<textarea rows="3" maxlength="200" class="form-control form-control-sm sec1td" id="ActivityDeadline' + rowIndex + '" style="text-align:left; width:100%; color:black; padding-right:0px; padding-left:0px;">' + data + '</textarea>');
                                 }
 
                                 return select.prop("outerHTML");
@@ -1284,16 +1345,23 @@ function InitIDP(empId) {
                             data: "ActivityDeadline",
                             render: function (data, type, full, meta) {
                                 var rowIndex = (meta.row) + 1;
-                                if (data === null) {
+                                /*if (data === null) {
                                     data = ""
-                                    var select = $('<input type="text" value="' + data + '" class="form-control form-control-sm sec1td" id="ActivityDeadline' + rowIndex + '" style="text-align:center; width:100%; color:black; padding-right:0px; padding-left:0px;">');
+                                    var select = $('<input type="text" maxlength="200" value="' + data + '" class="form-control form-control-sm sec1td" id="ActivityDeadline' + rowIndex + '" style="text-align:center; width:100%; color:black; padding-right:0px; padding-left:0px;">');
                                 }
                                 else if (data === undefined) {
-                                    var select = $('<input type="text" value="" class="form-control form-control-sm sec1td" id="ActivityDeadline' + rowIndex + '" style="text-align:center; width:100%; color:black; padding-right:0px; padding-left:0px;">');
+                                    var select = $('<input type="text" maxlength="200" value="" class="form-control form-control-sm sec1td" id="ActivityDeadline' + rowIndex + '" style="text-align:center; width:100%; color:black; padding-right:0px; padding-left:0px;">');
                                 }
                                 else {
                                     data = data.replace(/["]/g, "");
-                                    var select = $('<input type="text" value="' + data + '" class="form-control form-control-sm sec1td" id="ActivityDeadline' + rowIndex + '" style="text-align:center; width:100%; color:black; padding-right:0px; padding-left:0px;">');
+                                    var select = $('<input type="text" maxlength="200" value="' + data + '" class="form-control form-control-sm sec1td" id="ActivityDeadline' + rowIndex + '" style="text-align:center; width:100%; color:black; padding-right:0px; padding-left:0px;">');
+                                }*/
+
+                                if (data === null || data === undefined) {
+                                    select = $('<textarea rows="3" maxlength="200" class="form-control form-control-sm sec1td" id="ActivityDeadline' + rowIndex + '" style="text-align:left; width:100%; color:black; padding-right:0px; padding-left:0px;"></textarea>');
+                                } else {
+                                    data = data.replace(/["]/g, "");
+                                    select = $('<textarea rows="3" maxlength="200" class="form-control form-control-sm sec1td" id="ActivityDeadline' + rowIndex + '" style="text-align:left; width:100%; color:black; padding-right:0px; padding-left:0px;">' + data + '</textarea>');
                                 }
 
                                 return select.prop("outerHTML");
@@ -1302,7 +1370,7 @@ function InitIDP(empId) {
                         }
                     ],
                     drawCallback: function () {
-                       
+
                     }
                 });
             }
@@ -1342,10 +1410,10 @@ function InitTblSection1Validation() {
     }
     else if ($jobLevel == 'DIRECTOR') {
         //$('#tdCorpGuide').text('10');
-        $('#tdDivDeptGuide').text('45');
-        $('#tdIndGuideDirector').text('45');
+        $('#tdDivDeptGuide').text('60');
+        $('#tdIndGuideDirector').text('30');
     }
-
+    GetDistByJobLvl($jobLevel);
     InitTblSection1(localStorage.getItem("pms_empId"));
 }
 
@@ -1355,7 +1423,7 @@ function InitTblSection1Validation() {
 ---------------------------------------------------------------------------
 */
 function InitWSGoalWeightValidation(rowIndex, totalRow) {
-   var weightValue;
+    var weightValue;
     var progressValue;
     var corpGuide = parseInt($('#tdCorpGuide').text());
     var divGuide = parseFloat($('#tdDivGuide').val());
@@ -1595,7 +1663,7 @@ function InitWSGoalWeightValidationDirector(rowIndex, totalRow) {
     });
     $('#prgDivDept').css('width', 0 + '%');
     $("#prgDivDept").text('');
-   
+
     $("#prgInd").attr({
         "class": "progress-bar progress-bar-striped progress-bar-animated bg-primary",
         "aria-valuenow": 0
@@ -2092,7 +2160,7 @@ function WSGoalTypeValidation(rowIndex, totalRow) {
             for (i = 1; i <= totalRow; i++) {
                 weightValue = parseFloat($('#GoalWeight' + i).val());
 
-                 if ($('#goalType' + i).val() == 'Corp') {
+                /* if ($('#goalType' + i).val() == 'Corp') {
                     existingWeightCorp = parseFloat($('#prgCorp').attr('aria-valuenow'));
 
                     tweight = weightValue + existingWeightCorp;
@@ -2126,107 +2194,108 @@ function WSGoalTypeValidation(rowIndex, totalRow) {
                     }
                 }
 
-                 else if ($('#goalType' + i).val() == 'Div') {
-                     existingWeightDiv = parseFloat($('#prgDiv').attr('aria-valuenow'));
+                 else */
 
-                     tweight = weightValue + existingWeightDiv;
-                     rweight = parseFloat(tweight).toFixed(2);
+                if ($('#goalType' + i).val() == 'Div') {
+                    existingWeightDiv = parseFloat($('#prgDiv').attr('aria-valuenow'));
 
-                     progressValue = parseFloat((tweight / divGuide) * 100);
+                    tweight = weightValue + existingWeightDiv;
+                    rweight = parseFloat(tweight).toFixed(2);
 
-                     if ((rweight) > divGuide) {
-                         $("#prgDiv").attr({
-                             "class": "progress-bar progress-bar-striped progress-bar-animated bg-danger",
-                             "aria-valuenow": rweight
-                         });
-                         $('#prgDiv').css('width', progressValue + '%');
-                         $("#prgDiv").text(rweight);
-                     }
-                     else if ((rweight) == divGuide) {
-                         $("#prgDiv").attr({
-                             "class": "progress-bar progress-bar-striped progress-bar-animated bg-success",
-                             "aria-valuenow": rweight
-                         });
-                         $('#prgDiv').css('width', progressValue + '%');
-                         $("#prgDiv").text(rweight);
-                     }
-                     else {
-                         $("#prgDiv").attr({
-                             "class": "progress-bar progress-bar-striped progress-bar-animated bg-primary",
-                             "aria-valuenow": rweight
-                         });
-                         $('#prgDiv').css('width', progressValue + '%');
-                         $("#prgDiv").text(rweight);
-                     }
-                 }
+                    progressValue = parseFloat((tweight / divGuide) * 100);
 
-                 else if ($('#goalType' + i).val() == 'Dept') {
-                     existingWeightDept = parseFloat($('#prgDept').attr('aria-valuenow'));
+                    if ((rweight) > divGuide) {
+                        $("#prgDiv").attr({
+                            "class": "progress-bar progress-bar-striped progress-bar-animated bg-danger",
+                            "aria-valuenow": rweight
+                        });
+                        $('#prgDiv').css('width', progressValue + '%');
+                        $("#prgDiv").text(rweight);
+                    }
+                    else if ((rweight) == divGuide) {
+                        $("#prgDiv").attr({
+                            "class": "progress-bar progress-bar-striped progress-bar-animated bg-success",
+                            "aria-valuenow": rweight
+                        });
+                        $('#prgDiv').css('width', progressValue + '%');
+                        $("#prgDiv").text(rweight);
+                    }
+                    else {
+                        $("#prgDiv").attr({
+                            "class": "progress-bar progress-bar-striped progress-bar-animated bg-primary",
+                            "aria-valuenow": rweight
+                        });
+                        $('#prgDiv').css('width', progressValue + '%');
+                        $("#prgDiv").text(rweight);
+                    }
+                }
+                else if ($('#goalType' + i).val() == 'Dept') {
+                    existingWeightDept = parseFloat($('#prgDept').attr('aria-valuenow'));
 
-                     tweight = weightValue + existingWeightDept;
-                     rweight = parseFloat(tweight).toFixed(2);
+                    tweight = weightValue + existingWeightDept;
+                    rweight = parseFloat(tweight).toFixed(2);
 
-                     progressValue = parseFloat((tweight / deptGuide) * 100);
+                    progressValue = parseFloat((tweight / deptGuide) * 100);
 
-                     if ((rweight) > deptGuide) {
-                         $("#prgDept").attr({
-                             "class": "progress-bar progress-bar-striped progress-bar-animated bg-danger",
-                             "aria-valuenow": rweight
-                         });
-                         $('#prgDept').css('width', progressValue + '%');
-                         $("#prgDept").text(rweight);
-                     }
-                     else if ((rweight) == deptGuide) {
-                         $("#prgDept").attr({
-                             "class": "progress-bar progress-bar-striped progress-bar-animated bg-success",
-                             "aria-valuenow": rweight
-                         });
-                         $('#prgDept').css('width', progressValue + '%');
-                         $("#prgDept").text(rweight);
-                     }
-                     else {
-                         $("#prgDept").attr({
-                             "class": "progress-bar progress-bar-striped progress-bar-animated bg-primary",
-                             "aria-valuenow": rweight
-                         });
-                         $('#prgDept').css('width', progressValue + '%');
-                         $("#prgDept").text(rweight);
-                     }
-                 }
+                    if ((rweight) > deptGuide) {
+                        $("#prgDept").attr({
+                            "class": "progress-bar progress-bar-striped progress-bar-animated bg-danger",
+                            "aria-valuenow": rweight
+                        });
+                        $('#prgDept').css('width', progressValue + '%');
+                        $("#prgDept").text(rweight);
+                    }
+                    else if ((rweight) == deptGuide) {
+                        $("#prgDept").attr({
+                            "class": "progress-bar progress-bar-striped progress-bar-animated bg-success",
+                            "aria-valuenow": rweight
+                        });
+                        $('#prgDept').css('width', progressValue + '%');
+                        $("#prgDept").text(rweight);
+                    }
+                    else {
+                        $("#prgDept").attr({
+                            "class": "progress-bar progress-bar-striped progress-bar-animated bg-primary",
+                            "aria-valuenow": rweight
+                        });
+                        $('#prgDept').css('width', progressValue + '%');
+                        $("#prgDept").text(rweight);
+                    }
+                }
 
-                 else if ($('#goalType' + i).val() == 'Ind') {
-                     existingWeightInd = parseFloat($('#prgInd').attr('aria-valuenow'));
+                else if ($('#goalType' + i).val() == 'Ind') {
+                    existingWeightInd = parseFloat($('#prgInd').attr('aria-valuenow'));
 
-                     tweight = weightValue + existingWeightInd;
-                     rweight = parseFloat(tweight).toFixed(2);
+                    tweight = weightValue + existingWeightInd;
+                    rweight = parseFloat(tweight).toFixed(2);
 
-                     progressValue = parseFloat((tweight / indGuide) * 100);
+                    progressValue = parseFloat((tweight / indGuide) * 100);
 
-                     if ((rweight) > indGuide) {
-                         $("#prgInd").attr({
-                             "class": "progress-bar progress-bar-striped progress-bar-animated bg-danger",
-                             "aria-valuenow": rweight
-                         });
-                         $('#prgInd').css('width', progressValue + '%');
-                         $("#prgInd").text(rweight);
-                     }
-                     else if ((rweight) == indGuide) {
-                         $("#prgInd").attr({
-                             "class": "progress-bar progress-bar-striped progress-bar-animated bg-success",
-                             "aria-valuenow": rweight
-                         });
-                         $('#prgInd').css('width', progressValue + '%');
-                         $("#prgInd").text(rweight);
-                     }
-                     else {
-                         $("#prgInd").attr({
-                             "class": "progress-bar progress-bar-striped progress-bar-animated bg-primary",
-                             "aria-valuenow": rweight
-                         });
-                         $('#prgInd').css('width', progressValue + '%');
-                         $("#prgInd").text(rweight);
-                     }
-                 }
+                    if ((rweight) > indGuide) {
+                        $("#prgInd").attr({
+                            "class": "progress-bar progress-bar-striped progress-bar-animated bg-danger",
+                            "aria-valuenow": rweight
+                        });
+                        $('#prgInd').css('width', progressValue + '%');
+                        $("#prgInd").text(rweight);
+                    }
+                    else if ((rweight) == indGuide) {
+                        $("#prgInd").attr({
+                            "class": "progress-bar progress-bar-striped progress-bar-animated bg-success",
+                            "aria-valuenow": rweight
+                        });
+                        $('#prgInd').css('width', progressValue + '%');
+                        $("#prgInd").text(rweight);
+                    }
+                    else {
+                        $("#prgInd").attr({
+                            "class": "progress-bar progress-bar-striped progress-bar-animated bg-primary",
+                            "aria-valuenow": rweight
+                        });
+                        $('#prgInd').css('width', progressValue + '%');
+                        $("#prgInd").text(rweight);
+                    }
+                }
 
             }
         }
@@ -2621,158 +2690,158 @@ function SavePMS() {
     idpcheck3 = $('#DevelopmentalActivity1').val();
     idpcheck4 = $('#ActivityDeadline1').val();
 
-   // if (($prgCorp == $corpGuide && $prgDivDept == $divdeptGuide && $prgInd == $indGuide) && (idpcheck1 != '' && idpcheck2 != '' && idpcheck3 != '' && idpcheck4 != '')) {
-        //for (i = 1; i <= rowCountGoals; i++) {
-        //    if (errorGoals == 0) {
-        //        $lineNumber = i + 5000;
-        //        $goalType = $('#goalType' + i).val();
-        //        $goalDesc = $('#GoalDesc' + i).val();
-        //        $goalMeasure = $('#GoalMeasure' + i).val();
-        //        $goalResult = $('#GoalResult' + i).val();
-        //        $compDate = $('#CompDate' + i).val();
-        //        $goalWeight = $('#GoalWeight' + i).val() / 100;
+    // if (($prgCorp == $corpGuide && $prgDivDept == $divdeptGuide && $prgInd == $indGuide) && (idpcheck1 != '' && idpcheck2 != '' && idpcheck3 != '' && idpcheck4 != '')) {
+    //for (i = 1; i <= rowCountGoals; i++) {
+    //    if (errorGoals == 0) {
+    //        $lineNumber = i + 5000;
+    //        $goalType = $('#goalType' + i).val();
+    //        $goalDesc = $('#GoalDesc' + i).val();
+    //        $goalMeasure = $('#GoalMeasure' + i).val();
+    //        $goalResult = $('#GoalResult' + i).val();
+    //        $compDate = $('#CompDate' + i).val();
+    //        $goalWeight = $('#GoalWeight' + i).val() / 100;
 
-        //        if ($goalType != 'None') {
-        //            errorGoals = SaveGoals($empId, $lineNumber, $jobLevel, $goalType, $goalDesc, $goalMeasure, $compDate, $goalWeight, i, rowCountGoals);
-        //        }
-        //    }
-        //    else {
-        //        errorGoals = 1;
-        //        break;
-        //    }
-        //}
-//        if (errorGoals == 0) {
-            var jsonstr = '';
-            var JsonGoals = {};
-            var strtbl = '';
-            var status = '';
-            var remarks = '';
-            tableGoals.rows().every(function (rowIdx, tableLoop, rowLoop) {
-                JsonGoals["EmpID"] = $empId;
-                JsonGoals["LineNumber"] = 5000 + parseInt(rowIdx + 1);
-                JsonGoals["goalType"] = ($('#goalType' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#goalType' + parseInt(rowIdx + 1)).val();
-                JsonGoals["GoalDesc"] = ($('#GoalDesc' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#GoalDesc' + parseInt(rowIdx + 1)).val();
-                JsonGoals["GoalMeasure"] = '';
-                JsonGoals["GoalResult"] = '';
-                status = $('#goalStatus' + parseInt(rowIdx + 1)).val();
-                if (status == undefined || status == null) {
-                    status = '';
-                    JsonGoals["GoalStatus"] = status;
-                } else {
-                    JsonGoals["GoalStatus"] = ($('#goalStatus' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#goalStatus' + parseInt(rowIdx + 1)).val();
-                }
-                remarks = $('#goalRemarks' + parseInt(rowIdx + 1)).val();
-                if (remarks == undefined || remarks == null) {
-                    remarks = '';
-                    JsonGoals["GoalRemarks"] = remarks;
-                } else {
-                    JsonGoals["GoalRemarks"] = ($('#goalRemarks' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#goalRemarks' + parseInt(rowIdx + 1)).val();
-                }
-                JsonGoals["CompDate"] = ($('#CompDate' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#CompDate' + parseInt(rowIdx + 1)).val();
-                JsonGoals["GoalWeight"] = ($('#GoalWeight' + parseInt(rowIdx + 1)).val().length == 0) ? 0 : $('#GoalWeight' + parseInt(rowIdx + 1)).val() / 100;
-                JsonGoals["SelfRate"] = 0;
-                JsonGoals["MgrRate"] = 0;
-                JsonGoals["GoalMeasure1"] = ($('#GoalMeasure1-' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#GoalMeasure1-' + parseInt(rowIdx + 1)).val();
-                JsonGoals["GoalMeasure2"] = ($('#GoalMeasure2-' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#GoalMeasure2-' + parseInt(rowIdx + 1)).val();
-                JsonGoals["GoalMeasure3"] = ($('#GoalMeasure3-' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#GoalMeasure3-' + parseInt(rowIdx + 1)).val();
-                JsonGoals["GoalMeasure4"] = ($('#GoalMeasure4-' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#GoalMeasure4-' + parseInt(rowIdx + 1)).val();
-                JsonGoals["GoalMeasure5"] = ($('#GoalMeasure5-' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#GoalMeasure5-' + parseInt(rowIdx + 1)).val();
-                JsonGoals["Others"] = '';
-                strtbl += JSON.stringify(JsonGoals) + ',';
-                jsonstr = '[' + strtbl.substring(0, strtbl.length - 1) + ']';
-            });
-            var resultEle = document.getElementById("json-result");
-            resultEle.value = jsonstr;
-            errorGoals = SaveGoalsJSON(resultEle.value);
-            resultEle.style.display = 'none';
-        //}
-        //else {
-        //    errorGoals = 1;
-        //}
+    //        if ($goalType != 'None') {
+    //            errorGoals = SaveGoals($empId, $lineNumber, $jobLevel, $goalType, $goalDesc, $goalMeasure, $compDate, $goalWeight, i, rowCountGoals);
+    //        }
+    //    }
+    //    else {
+    //        errorGoals = 1;
+    //        break;
+    //    }
+    //}
+    //        if (errorGoals == 0) {
+    var jsonstr = '';
+    var JsonGoals = {};
+    var strtbl = '';
+    var status = '';
+    var remarks = '';
+    tableGoals.rows().every(function (rowIdx, tableLoop, rowLoop) {
+        JsonGoals["EmpID"] = $empId;
+        JsonGoals["LineNumber"] = 5000 + parseInt(rowIdx + 1);
+        JsonGoals["goalType"] = ($('#goalType' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#goalType' + parseInt(rowIdx + 1)).val();
+        JsonGoals["GoalDesc"] = ($('#GoalDesc' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#GoalDesc' + parseInt(rowIdx + 1)).val();
+        JsonGoals["GoalMeasure"] = '';
+        JsonGoals["GoalResult"] = '';
+        status = $('#goalStatus' + parseInt(rowIdx + 1)).val();
+        if (status == undefined || status == null) {
+            status = '';
+            JsonGoals["GoalStatus"] = status;
+        } else {
+            JsonGoals["GoalStatus"] = ($('#goalStatus' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#goalStatus' + parseInt(rowIdx + 1)).val();
+        }
+        remarks = $('#goalRemarks' + parseInt(rowIdx + 1)).val();
+        if (remarks == undefined || remarks == null) {
+            remarks = '';
+            JsonGoals["GoalRemarks"] = remarks;
+        } else {
+            JsonGoals["GoalRemarks"] = ($('#goalRemarks' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#goalRemarks' + parseInt(rowIdx + 1)).val();
+        }
+        JsonGoals["CompDate"] = ($('#CompDate' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#CompDate' + parseInt(rowIdx + 1)).val();
+        JsonGoals["GoalWeight"] = ($('#GoalWeight' + parseInt(rowIdx + 1)).val().length == 0) ? 0 : $('#GoalWeight' + parseInt(rowIdx + 1)).val() / 100;
+        JsonGoals["SelfRate"] = 0;
+        JsonGoals["MgrRate"] = 0;
+        JsonGoals["GoalMeasure1"] = ($('#GoalMeasure1-' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#GoalMeasure1-' + parseInt(rowIdx + 1)).val();
+        JsonGoals["GoalMeasure2"] = ($('#GoalMeasure2-' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#GoalMeasure2-' + parseInt(rowIdx + 1)).val();
+        JsonGoals["GoalMeasure3"] = ($('#GoalMeasure3-' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#GoalMeasure3-' + parseInt(rowIdx + 1)).val();
+        JsonGoals["GoalMeasure4"] = ($('#GoalMeasure4-' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#GoalMeasure4-' + parseInt(rowIdx + 1)).val();
+        JsonGoals["GoalMeasure5"] = ($('#GoalMeasure5-' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#GoalMeasure5-' + parseInt(rowIdx + 1)).val();
+        JsonGoals["Others"] = '';
+        strtbl += JSON.stringify(JsonGoals) + ',';
+        jsonstr = '[' + strtbl.substring(0, strtbl.length - 1) + ']';
+    });
+    var resultEle = document.getElementById("json-result");
+    resultEle.value = jsonstr;
+    errorGoals = SaveGoalsJSON(resultEle.value);
+    resultEle.style.display = 'none';
+    //}
+    //else {
+    //    errorGoals = 1;
+    //}
 
-        //for (i = 1; i <= rowCountIDP; i++) {
-        //    if (errorIDP == 0) {
-        //        $lineNumber = i + 4000;
-        //        $PerformanceExpectation = $('#PerformanceExpectation' + i).val();
-        //        $CompetencyFunctional = $('#CompetencyFunctional' + i).val();
-        //        $DevelopmentalActivity = $('#DevelopmentalActivity' + i).val();
-        //        $ActivityDeadline = $('#ActivityDeadline' + i).val();
+    //for (i = 1; i <= rowCountIDP; i++) {
+    //    if (errorIDP == 0) {
+    //        $lineNumber = i + 4000;
+    //        $PerformanceExpectation = $('#PerformanceExpectation' + i).val();
+    //        $CompetencyFunctional = $('#CompetencyFunctional' + i).val();
+    //        $DevelopmentalActivity = $('#DevelopmentalActivity' + i).val();
+    //        $ActivityDeadline = $('#ActivityDeadline' + i).val();
 
-        //        errorIDP = SaveIDP($empId, $lineNumber, $jobLevel, $PerformanceExpectation, $CompetencyFunctional, $DevelopmentalActivity, $ActivityDeadline);
-        //    }
-        //    else {
-        //        errorIDP = 1;
-        //        break;
-        //    }
-        //}
-        
-   //     if (errorIDP == 0) {
-            var jsonstr = '';
-            var JsonGoals = {};
-            var strtbl = '';
-            var checkOthers = '';
-            tableIDP.rows().every(function (rowIdx, tableLoop, rowLoop) {
-                checkOthers = $('#CompentencyOthers' + parseInt(rowIdx + 1)).val();
-                JsonGoals["EmpID"] = $empId;
-                JsonGoals["LineNumber"] = 4000 + parseInt(rowIdx + 1);
-                JsonGoals["goalType"] = 'IDP';
-                JsonGoals["GoalDesc"] = ($('#PerformanceExpectation' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#PerformanceExpectation' + parseInt(rowIdx + 1)).val();
-                JsonGoals["GoalMeasure"] = ($('#CompetencyFunctional' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#CompetencyFunctional' + parseInt(rowIdx + 1)).val();
-                JsonGoals["GoalResult"] = ($('#DevelopmentalActivity' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#DevelopmentalActivity' + parseInt(rowIdx + 1)).val();
-                status = $('#goalStatus' + parseInt(rowIdx + 1)).val();
-                if (status == undefined || status == null) {
-                    status = '';
-                    JsonGoals["GoalStatus"] = status;
-                } else {
-                    JsonGoals["GoalStatus"] = ($('#goalStatus' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#goalStatus' + parseInt(rowIdx + 1)).val();
-                }
-                remarks = $('#goalRemarks' + parseInt(rowIdx + 1)).val();
-                if (remarks == undefined || remarks == null) {
-                    remarks = '';
-                    JsonGoals["GoalRemarks"] = remarks;
-                } else {
-                    JsonGoals["GoalRemarks"] = ($('#goalRemarks' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#goalRemarks' + parseInt(rowIdx + 1)).val();
-                }
-                JsonGoals["CompDate"] = ($('#ActivityDeadline' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#ActivityDeadline' + parseInt(rowIdx + 1)).val();
-                JsonGoals["GoalWeight"] = 0;
-                JsonGoals["SelfRate"] = 0;
-                JsonGoals["MgrRate"] = 0;
-                JsonGoals["GoalMeasure1"] = '';
-                JsonGoals["GoalMeasure2"] = '';
-                JsonGoals["GoalMeasure3"] = '';
-                JsonGoals["GoalMeasure4"] = '';
-                JsonGoals["GoalMeasure5"] = '';
-                if (checkOthers == undefined || checkOthers == '') {
-                    JsonGoals["Others"] = '';
-                } else {
-                    JsonGoals["Others"] = ($('#CompentencyOthers' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#CompentencyOthers' + parseInt(rowIdx + 1)).val();
-                }
-                strtbl += JSON.stringify(JsonGoals) + ',';
-                jsonstr = '[' + strtbl.substring(0, strtbl.length - 1) + ']';
-            });
-            var resultEle = document.getElementById("json-result");
-            resultEle.value = jsonstr;
-            errorIDP = SaveGoalsJSON(resultEle.value);
-            resultEle.style.display = 'none';
-        //}
-        //else {
-        //    errorIDP = 1;
-        //}
+    //        errorIDP = SaveIDP($empId, $lineNumber, $jobLevel, $PerformanceExpectation, $CompetencyFunctional, $DevelopmentalActivity, $ActivityDeadline);
+    //    }
+    //    else {
+    //        errorIDP = 1;
+    //        break;
+    //    }
+    //}
 
-        //if (errorGoals == 0 && errorIDP == 0) {
-            swal({
-                type: "success",
-                text: "Goals and IDP have been successfully saved."
-            });
-            UpdatePMSStatusNoMail($empId, 'Saved');
-            AddTrail('Saved PMR', localStorage.getItem('pms_empId'), localStorage.getItem('pms_username'));
-        //}
-        //else {
-        //    swal({
-        //        type: "error",
-        //        text: "Goals and IDP are not saved properly. Please click save button again."
-        //    });
-        //}
+    //     if (errorIDP == 0) {
+    var jsonstr = '';
+    var JsonGoals = {};
+    var strtbl = '';
+    var checkOthers = '';
+    tableIDP.rows().every(function (rowIdx, tableLoop, rowLoop) {
+        checkOthers = $('#CompentencyOthers' + parseInt(rowIdx + 1)).val();
+        JsonGoals["EmpID"] = $empId;
+        JsonGoals["LineNumber"] = 4000 + parseInt(rowIdx + 1);
+        JsonGoals["goalType"] = 'IDP';
+        JsonGoals["GoalDesc"] = ($('#PerformanceExpectation' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#PerformanceExpectation' + parseInt(rowIdx + 1)).val();
+        JsonGoals["GoalMeasure"] = ($('#CompetencyFunctional' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#CompetencyFunctional' + parseInt(rowIdx + 1)).val();
+        JsonGoals["GoalResult"] = ($('#DevelopmentalActivity' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#DevelopmentalActivity' + parseInt(rowIdx + 1)).val();
+        status = $('#goalStatus' + parseInt(rowIdx + 1)).val();
+        if (status == undefined || status == null) {
+            status = '';
+            JsonGoals["GoalStatus"] = status;
+        } else {
+            JsonGoals["GoalStatus"] = ($('#goalStatus' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#goalStatus' + parseInt(rowIdx + 1)).val();
+        }
+        remarks = $('#goalRemarks' + parseInt(rowIdx + 1)).val();
+        if (remarks == undefined || remarks == null) {
+            remarks = '';
+            JsonGoals["GoalRemarks"] = remarks;
+        } else {
+            JsonGoals["GoalRemarks"] = ($('#goalRemarks' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#goalRemarks' + parseInt(rowIdx + 1)).val();
+        }
+        JsonGoals["CompDate"] = ($('#ActivityDeadline' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#ActivityDeadline' + parseInt(rowIdx + 1)).val();
+        JsonGoals["GoalWeight"] = 0;
+        JsonGoals["SelfRate"] = 0;
+        JsonGoals["MgrRate"] = 0;
+        JsonGoals["GoalMeasure1"] = '';
+        JsonGoals["GoalMeasure2"] = '';
+        JsonGoals["GoalMeasure3"] = '';
+        JsonGoals["GoalMeasure4"] = '';
+        JsonGoals["GoalMeasure5"] = '';
+        if (checkOthers == undefined || checkOthers == '') {
+            JsonGoals["Others"] = '';
+        } else {
+            JsonGoals["Others"] = ($('#CompentencyOthers' + parseInt(rowIdx + 1)).val().length == 0) ? ' ' : $('#CompentencyOthers' + parseInt(rowIdx + 1)).val();
+        }
+        strtbl += JSON.stringify(JsonGoals) + ',';
+        jsonstr = '[' + strtbl.substring(0, strtbl.length - 1) + ']';
+    });
+    var resultEle = document.getElementById("json-result");
+    resultEle.value = jsonstr;
+    errorIDP = SaveGoalsJSON(resultEle.value);
+    resultEle.style.display = 'none';
+    //}
+    //else {
+    //    errorIDP = 1;
+    //}
+
+    //if (errorGoals == 0 && errorIDP == 0) {
+    swal({
+        type: "success",
+        text: "Goals and IDP have been successfully saved."
+    });
+    UpdatePMSStatusNoMail($empId, 'Saved');
+    AddTrail('Saved PMR', localStorage.getItem('pms_empId'), localStorage.getItem('pms_username'));
+    //}
+    //else {
+    //    swal({
+    //        type: "error",
+    //        text: "Goals and IDP are not saved properly. Please click save button again."
+    //    });
+    //}
     //}
     //else {
     //    swal({
@@ -2825,6 +2894,7 @@ function AutoSavePMS(empId, pmsStatus, mailTo, mailCcArray, mailBody, mailSubjec
     idpcheck4 = $('#ActivityDeadline1').val();
 
     if ($jobLevel == 'DIRECTOR') {
+        $indGuide = parseFloat($('#tdIndGuideDirector').val());
         if ($prgDivDept == $divdeptGuide) {
             $checkGuide = 'success'
         } else {
