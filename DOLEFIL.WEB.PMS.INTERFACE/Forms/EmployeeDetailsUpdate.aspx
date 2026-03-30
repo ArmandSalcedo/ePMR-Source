@@ -494,6 +494,7 @@
                 </div>
                 <div class="modal-body" style="font-size: 10px;">
                     <div class="container-fluid">
+                        <div class="form-group">Per Employee</div>
                         <div class="form-group" style="margin-bottom: 10px">
                             <input type="text" id="txtEmployeeId" class="form-control form-control-sm" placeholder="Employee ID#" />
                         </div>
@@ -517,6 +518,40 @@
                                 <input type="button" id="btnUpdatePMRStatus" class="btn btn-sm btn-primary" value="Update Status" style="font-size: 11px;" />
                             </div>
                         </div>
+
+                        <br>
+                        <hr>
+                        <br>
+
+                        <div class="form-group">Per Department</div>
+                        <div class="form-group" style="margin-bottom: 10px">
+                            <select class='custom-select form-control-sm' id="cbxDepartment" style="font-size: 11px; width: 100%;">
+                                <option value="1">Applications</option>
+                                <option value="1">Agri</option>
+                                <option value="1">Industrial Operations</option>
+                                <option value="1">Laboratory</option>
+                            </select>
+                        </div>
+                    
+                        <div class="form-group" style="margin-bottom: 10px">
+                            <select class='custom-select form-control-sm' id="cbxDeptStatus" style="font-size: 11px;">
+                                <option value='Updated'>Updated</option>
+                                <option value='Saved'>Saved</option>
+                                <option value='Sent2Ratee'>Sent2Ratee</option>
+                                <option value='Sent2App1'>Sent2App1</option>
+                                <option value='Sent2App2'>Sent2App2</option>
+                                <option value='Sent2HR'>Sent2HR</option>
+                            </select>
+                        </div>
+
+                         <div class="form-group row">
+                             <div class="col-6">
+                                 <input type="button" id="btnCheckPMRStatusDept" class="btn btn-sm btn-primary" value="Check Status" style="font-size: 11px;" />
+                             </div>
+                             <div class="col-6">
+                                 <input type="button" id="btnUpdatePMRStatusDept" class="btn btn-sm btn-primary" value="Update Status" style="font-size: 11px;" />
+                             </div>
+                         </div>
                     </div>
                 </div>
             </div>

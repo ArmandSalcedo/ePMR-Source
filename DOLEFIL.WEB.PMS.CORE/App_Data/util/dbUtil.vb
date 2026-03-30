@@ -4,7 +4,7 @@ Public Class Settings
 
     Public Shared ReadOnly Property ServerConnection() As String
         Get
-            Return "Data Source=206.101.216.183;Initial Catalog=PMRPRD;User ID=hrpro;PWD=D0l3philippines"
+            Return "Data Source=206.101.216.183;Initial Catalog=PMRPRDDTA;User ID=hrpro;PWD=D0l3philippines"
             'Return "Server=pol-dfl-sql2\MSSQLPRD; Database=PMRPRD; Integrated Security=SSPI;"
         End Get
     End Property
